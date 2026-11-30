@@ -1,0 +1,68 @@
+import { useEffect } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
+import { projectBySlug } from '@/projects/registry'
+import { NotFound } from './NotFound'
+import { SlideStage } from './SlideStage'
+import { useProjectModule } from './useProjectModule'
+
+/**
+ * One slide at a time, scaled to fit the window. Arrow keys move between slides. The exporter
+ * opens the same address with `?export` to drop the controls and fill a 1920 x 1080 window.
+ */
+export function SlidesPage() {
+  const { slug, id } = useParams()
+  const navigate = useNavigate()
+  const project = projectBySlug(slug)
+  const module = useProjectModule(project)
+  const exporting = typeof window !== 'undefined' && window.location.search.includes('export')
+
+  const slides = module?.slides ?? []
+  const index = slides.findIndex((s) => s.id === id)
+  const prev = index > 0 ? slides[index - 1] : undefined
+  const next = index >= 0 && index < slides.length - 1 ? slides[index + 1] : undefined
+
+  useEffect(() => {
+    if (!project) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' && next) navigate(`/p/${project.slug}/slides/${next.id}`)
+      if (e.key === 'ArrowLeft' && prev) navigate(`/p/${project.slug}/slides/${prev.id}`)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [project, prev, next, navigate])
+
+  if (!project) return <NotFound />
+  if (!module) return <div className="slides" aria-busy="true" />
+  const slide = slides[index]
+  if (!slide) return <NotFound />
+
+  return (
+    <div className={`slides ${exporting ? 'slides-export' : ''}`}>
+      {!exporting && (
+        <nav className="slides-bar" aria-label="Slides">
+          <Link to={`/p/${project.slug}`} className="frame-back">
+            Back to {project.client}
+          </Link>
+          <span className="slides-count">
+            {slide.title}, {index + 1} of {slides.length}
+          </span>
+          <span className="slides-nav">
+            {prev ? (
+              <Link to={`/p/${project.slug}/slides/${prev.id}`} className="frame-button">
+                Previous slide
+              </Link>
+            ) : null}
+            {next ? (
+              <Link to={`/p/${project.slug}/slides/${next.id}`} className="frame-button">
+                Next slide
+              </Link>
+            ) : null}
+          </span>
+        </nav>
+      )}
+      <div className="slides-area" data-brand={project.brand}>
+        <SlideStage key={slide.id}>{slide.render()}</SlideStage>
+      </div>
+    </div>
+  )
+}

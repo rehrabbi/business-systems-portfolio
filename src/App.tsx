@@ -1,10 +1,16 @@
 import { Route, Routes } from 'react-router'
+import { HomePage } from './frame/HomePage'
+import { NotFound } from './frame/NotFound'
+import { ProjectPage } from './frame/ProjectPage'
+import { SlidesPage } from './frame/SlidesPage'
 
 export function App() {
   return (
     <Routes>
-      <Route path="/" element={<h1>Business Systems Portfolio</h1>} />
-      <Route path="*" element={<h1>Project not found</h1>} />
+      <Route path="/" element={<HomePage />} />
+      <Route path="/p/:slug" element={<ProjectPage />} />
+      <Route path="/p/:slug/slides/:id" element={<SlidesPage />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }

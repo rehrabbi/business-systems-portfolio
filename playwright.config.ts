@@ -24,6 +24,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     // Never reuse a server already on the port; it could be another build.
     reuseExistingServer: false,
+    env: { VITE_FIXTURE: '1' },
     timeout: 120_000,
   },
 })
