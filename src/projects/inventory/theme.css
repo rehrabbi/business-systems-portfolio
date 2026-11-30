@@ -1,0 +1,574 @@
+/* Vialine Pharmacy: clinical and precise. Mint on deep ink, IBM Plex, numbers in Plex Mono. */
+
+[data-brand="inventory"] {
+  --vl-ink: #0d2629;
+  --vl-ink-2: #133539;
+  --vl-paper: #f3f8f6;
+  --vl-card: #ffffff;
+  --vl-line: #d6e4df;
+  --vl-text: #0f2a2c;
+  --vl-mute: #5c7470;
+  --vl-mint: #45c9a0;
+  --vl-mint-deep: #1d8c6b;
+  --vl-amber: #e0a43c;
+  --vl-red: #d9534a;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--vl-text);
+}
+
+[data-brand="inventory"] .vl-mono,
+[data-brand="inventory"] .vl-count {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.vl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.vl-app {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 640px;
+  background: var(--vl-paper);
+}
+
+.vl-side {
+  background: var(--vl-ink);
+  color: #d9ece6;
+  padding: 24px 18px;
+  display: grid;
+  align-content: start;
+  gap: 32px;
+}
+
+.vl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The mark: a pill split by a line, drawn in brand colours. */
+.vl-mark {
+  width: 26px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--vl-mint) 50%, #e8f6f1 50%);
+  display: grid;
+  place-items: center;
+  transform: rotate(-30deg);
+}
+
+.vl-mark span {
+  width: 2px;
+  height: 100%;
+  background: var(--vl-ink);
+}
+
+.vl-nav {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.vl-nav span {
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #9fbcb5;
+}
+
+.vl-nav .vl-nav-on {
+  background: var(--vl-ink-2);
+  color: #ffffff;
+  box-shadow: inset 2px 0 0 var(--vl-mint);
+}
+
+.vl-main {
+  padding: 28px 32px;
+  min-width: 0;
+}
+
+.vl-head {
+  margin-bottom: 20px;
+}
+
+.vl-h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.vl-sub {
+  margin: 6px 0 0;
+  color: var(--vl-mute);
+  font-size: 14px;
+}
+
+.vl-h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.vl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .vl-app {
+    grid-template-columns: 1fr;
+  }
+  .vl-side {
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+  }
+  .vl-nav {
+    display: none;
+  }
+  .vl-main {
+    padding: 20px 16px;
+  }
+  .vl-grid {
+    grid-template-columns: 1fr;
+  }
+  .vl-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.vl-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--vl-card);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--vl-line);
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.vl-table thead th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--vl-mute);
+  font-size: 12.5px;
+  padding: 12px 14px;
+  background: #f8fbfa;
+  border-bottom: 1px solid var(--vl-line);
+}
+
+.vl-table td,
+.vl-table tbody th {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.vl-table tbody tr + tr {
+  border-top: 1px solid #edf3f1;
+}
+
+.vl-product {
+  display: block;
+  font-weight: 500;
+}
+
+.vl-form {
+  display: block;
+  color: var(--vl-mute);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.vl-expiry {
+  display: grid;
+  gap: 6px;
+  min-width: 120px;
+}
+
+.vl-bar {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: #e8f0ed;
+  overflow: hidden;
+}
+
+.vl-bar-fill {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  border-radius: inherit;
+}
+
+.vl-bar-mint {
+  background: var(--vl-mint);
+}
+.vl-bar-amber {
+  background: var(--vl-amber);
+}
+.vl-bar-red {
+  background: var(--vl-red);
+}
+
+.vl-table .vl-num {
+  text-align: right;
+}
+
+.vl-table .vl-count {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.vl-low {
+  display: block;
+  color: #b4422f;
+  font-size: 12px;
+}
+
+.vl-table .vl-row-low .vl-count {
+  color: #b4422f;
+}
+
+.vl-right {
+  display: grid;
+  gap: 20px;
+}
+
+.vl-receive {
+  background: var(--vl-card);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--vl-line);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.vl-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.vl-field select,
+.vl-field input {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--vl-text);
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #c4d6d0;
+  background: #ffffff;
+  transition: border-color 150ms ease;
+}
+
+.vl-field select:focus-visible,
+.vl-field input:focus-visible {
+  outline: 2px solid var(--vl-mint-deep);
+  outline-offset: 1px;
+}
+
+.vl-error {
+  margin: 0;
+  color: #b4422f;
+  font-size: 13px;
+}
+
+.vl-button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--vl-ink);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+@media (hover: hover) {
+  .vl-button:hover {
+    background: var(--vl-ink-2);
+  }
+}
+
+.vl-button:active {
+  transform: scale(0.98);
+}
+
+.vl-done {
+  margin: 0;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vl-mint-deep);
+  font-size: 13px;
+}
+
+.vl-alerts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.vl-alert {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--vl-card);
+  box-shadow: 0 0 0 1px var(--vl-line);
+  font-size: 13px;
+}
+
+.vl-alert span {
+  display: grid;
+  gap: 2px;
+}
+
+.vl-alert strong {
+  font-weight: 500;
+}
+
+.vl-alert-red svg {
+  color: var(--vl-red);
+}
+.vl-alert-amber svg {
+  color: var(--vl-amber);
+}
+.vl-alert-red > span > span {
+  color: #b4422f;
+}
+.vl-alert-amber > span > span {
+  color: #8a6115;
+}
+
+/* The before: a spreadsheet nobody trusts. */
+.vl-before-wrap {
+  height: 100%;
+  background: #e9ecef;
+  display: grid;
+  place-items: center;
+  padding: 3%;
+}
+
+.vl-sheet {
+  margin: 0;
+  width: 100%;
+  background: #ffffff;
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: #222;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.18);
+}
+
+.vl-sheet-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #217346;
+  color: #fff;
+  font-size: 12px;
+}
+
+.vl-sheet-warn {
+  opacity: 0.85;
+}
+
+.vl-sheet-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.vl-sheet .vl-sheet-grid th,
+.vl-sheet .vl-sheet-grid td {
+  border: 1px solid #d4d4d4;
+  padding: 5px 7px;
+  height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vl-sheet .vl-sheet-grid th {
+  background: #f3f3f3;
+  color: #666;
+  font-weight: 400;
+  width: 34px;
+}
+
+.vl-sheet .vl-sheet-labels td {
+  font-weight: 700;
+  background: #fafafa;
+}
+
+.vl-sheet-bad {
+  background: #fde2df;
+  color: #a12a1c;
+}
+
+.vl-sheet-maybe {
+  background: #fff4c2;
+}
+
+/* The after, at a glance. */
+.vl-after {
+  height: 100%;
+  background: var(--vl-paper);
+  padding: 3% 3.5%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.vl-after-head .vl-brand {
+  color: var(--vl-ink);
+}
+.vl-after-head .vl-mark span {
+  background: var(--vl-paper);
+}
+
+.vl-after-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .vl-after-body {
+    grid-template-columns: 1fr;
+  }
+  .vl-after .vl-alerts {
+    display: none;
+  }
+}
+
+/* Slides: 1920 x 1080 compositions on a deep-ink backdrop. */
+.vl-slide {
+  width: 1920px;
+  height: 1080px;
+  background:
+    radial-gradient(1200px 700px at 85% 10%, rgb(69 201 160 / 0.18), transparent 60%), var(--vl-ink);
+  display: grid;
+  place-items: center;
+}
+
+.vl-slide-window {
+  width: 1480px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 60px 140px rgb(0 0 0 / 0.45);
+  zoom: 1.12;
+}
+
+.vl-slide-split {
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 96px;
+  place-items: stretch;
+}
+
+.vl-slide-half {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e9ecef;
+  box-shadow: 0 50px 120px rgb(0 0 0 / 0.4);
+}
+
+.vl-slide-half > :not(.vl-slide-tag) {
+  height: 100%;
+}
+
+.vl-slide-after {
+  background: var(--vl-paper);
+}
+
+.vl-slide-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--vl-ink);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.vl-slide-after .vl-slide-tag {
+  left: auto;
+  right: 20px;
+  background: var(--vl-mint);
+  color: var(--vl-ink);
+}
+
+.vl-slide-split .vl-sheet {
+  font-size: 17px;
+}
+.vl-slide-split .vl-sheet .vl-sheet-grid th,
+.vl-slide-split .vl-sheet .vl-sheet-grid td {
+  height: 38px;
+}
+.vl-slide-split .vl-before-wrap,
+.vl-slide-half > .vl-sheet {
+  padding: 0;
+}
+.vl-slide-half .vl-sheet {
+  margin-top: 90px;
+}
+.vl-slide-half .vl-after {
+  padding-top: 90px;
+}
+
+.vl-slide-focus {
+  grid-template-columns: 480px 1fr;
+  gap: 48px;
+  padding: 0 110px;
+  place-items: center stretch;
+}
+
+.vl-slide-card {
+  background: var(--vl-paper);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 50px 120px rgb(0 0 0 / 0.4);
+  display: grid;
+  gap: 28px;
+  zoom: 1.25;
+}
+
+.vl-slide-card .vl-brand {
+  color: var(--vl-ink);
+  font-size: 18px;
+}
+.vl-slide-card .vl-mark span {
+  background: var(--vl-paper);
+}
+.vl-slide-card-wide {
+  zoom: 1.1;
+}
