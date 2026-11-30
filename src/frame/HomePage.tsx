@@ -47,7 +47,12 @@ export function HomePage() {
     <div className="frame">
       <header className="frame-bar">
         <h1 className="wordmark">Business Systems Portfolio</h1>
-        <ContactButton />
+        <span className="frame-bar-actions">
+          <Link to="/slides" className="frame-back">
+            All slides
+          </Link>
+          <ContactButton />
+        </span>
       </header>
       <main>
         <section className="hero" aria-label="Introduction">
