@@ -1,0 +1,23 @@
+name: Feature request
+description: A new project, screen or improvement for the portfolio.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who it hurts, the moment it hurts and what it costs them.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should be added or changed, and which project it belongs to.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: References, sketches or anything else that helps.

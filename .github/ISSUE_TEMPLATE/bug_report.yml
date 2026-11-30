@@ -1,0 +1,34 @@
+name: Bug report
+description: Something on the site or in a demo does not work or look right.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or project
+      description: The address or the project name, for example /p/inventory.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Phone
+        - Tablet
+        - Desktop
+        - Slide view (1920 x 1080)
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Paste any screenshots that show the problem.
