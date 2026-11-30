@@ -1,0 +1,611 @@
+/*
+ * Harbor & Hearth Cafes: warm and hospitable. The app borrows a cafe order ticket: latte paper,
+ * brick terracotta and espresso ink, DM Serif Display headings over Work Sans.
+ */
+
+[data-brand="attendance"] {
+  --hh-paper: #f7ead9;
+  --hh-ticket: #fffaf2;
+  --hh-ink: #2e221c;
+  --hh-mute: #7a6658;
+  --hh-brick: #b9502f;
+  --hh-brick-soft: #f1d3c4;
+  --hh-sage: #4f7a5c;
+  --hh-sage-soft: #dcebdd;
+  --hh-line: #e6d3bd;
+  font-family: "Work Sans Variable", system-ui, sans-serif;
+  color: var(--hh-ink);
+}
+
+.hh-app {
+  background: var(--hh-paper);
+  min-height: 600px;
+}
+
+.hh-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px dashed var(--hh-line);
+}
+
+.hh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 22px;
+  color: var(--hh-ink);
+}
+
+/* The mark: a cup with a brick saucer. */
+.hh-mark {
+  position: relative;
+  width: 22px;
+  height: 18px;
+  border-radius: 0 0 9px 9px;
+  background: var(--hh-ink);
+}
+
+.hh-mark span {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -5px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--hh-brick);
+}
+
+.hh-place {
+  color: var(--hh-mute);
+  font-size: 14px;
+}
+
+.hh-body {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 28px;
+  padding: 28px;
+}
+
+@media (max-width: 900px) {
+  .hh-body {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  .hh-place {
+    display: none;
+  }
+}
+
+/* The clock-in card is a ticket with a torn top edge. */
+.hh-ticket {
+  position: relative;
+  background: var(--hh-ticket);
+  padding: 30px 24px 22px;
+  display: grid;
+  gap: 16px;
+  justify-items: stretch;
+  box-shadow: 0 18px 40px -24px rgb(46 34 28 / 0.45);
+}
+
+.hh-ticket-cut {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  margin: 0;
+  background: radial-gradient(circle at 6px 0, transparent 6px, var(--hh-ticket) 6.5px) repeat-x;
+  background-size: 12px 12px;
+}
+
+.hh-clock {
+  position: relative;
+  justify-self: center;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: var(--hh-paper);
+  box-shadow:
+    inset 0 0 0 6px var(--hh-ink),
+    inset 0 0 0 9px var(--hh-paper),
+    inset 0 0 0 10px var(--hh-line);
+}
+
+.hh-tick {
+  position: absolute;
+  inset: 14px;
+}
+
+.hh-tick::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 9px;
+  margin-left: -1px;
+  background: var(--hh-mute);
+}
+
+.hh-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 3px;
+}
+
+/* The sweep: the minute hand travels to the new time. */
+.hh-hand[data-sweep="on"] {
+  transition: transform 700ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.hh-hand-hour {
+  width: 6px;
+  height: 44px;
+  margin-left: -3px;
+  background: var(--hh-ink);
+}
+
+.hh-hand-minute {
+  width: 3px;
+  height: 64px;
+  margin-left: -1.5px;
+  background: var(--hh-brick);
+}
+
+.hh-pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--hh-ink);
+  box-shadow: 0 0 0 3px var(--hh-ticket);
+}
+
+.hh-now {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.hh-step {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hh-line);
+  background: transparent;
+  color: var(--hh-mute);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+@media (hover: hover) {
+  .hh-step:hover {
+    background: var(--hh-paper);
+    color: var(--hh-ink);
+  }
+}
+
+.hh-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hh-field select,
+.hh-field input {
+  font: inherit;
+  font-weight: 450;
+  font-size: 15px;
+  padding: 10px 12px;
+  border: 1px solid #d8c4ad;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--hh-ink);
+}
+
+.hh-field select:focus-visible,
+.hh-field input:focus-visible {
+  outline: 2px solid var(--hh-brick);
+  outline-offset: 2px;
+}
+
+.hh-button {
+  font: inherit;
+  font-weight: 650;
+  font-size: 14px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--hh-ink);
+  color: var(--hh-ticket);
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+
+.hh-button-big {
+  padding: 15px;
+  font-size: 17px;
+  background: var(--hh-brick);
+}
+
+.hh-button-quiet {
+  background: transparent;
+  color: var(--hh-ink);
+  box-shadow: inset 0 0 0 1.5px var(--hh-ink);
+}
+
+.hh-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hh-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .hh-button-big:hover:not(:disabled) {
+    background: #a4462a;
+  }
+}
+
+.hh-done {
+  margin: 0;
+  min-height: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--hh-sage);
+}
+
+.hh-side {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  min-width: 0;
+}
+
+.hh-h3 {
+  margin: 0 0 12px;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 24px;
+}
+
+.hh-board,
+.hh-fixes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.hh-person {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--hh-ticket);
+  border-radius: 8px;
+}
+
+.hh-initials {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--hh-paper);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.hh-who {
+  display: grid;
+  min-width: 0;
+}
+
+.hh-who strong {
+  font-weight: 600;
+}
+
+.hh-who span {
+  color: var(--hh-mute);
+  font-size: 13px;
+}
+
+.hh-status {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.hh-st-ok {
+  background: var(--hh-sage-soft);
+  color: #2f5a3c;
+}
+.hh-st-late {
+  background: var(--hh-brick-soft);
+  color: #8e3a20;
+}
+.hh-st-warn {
+  background: #f7e2b3;
+  color: #7a5410;
+}
+.hh-st-quiet {
+  background: var(--hh-paper);
+  color: var(--hh-mute);
+}
+
+.hh-fix {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: var(--hh-ticket);
+  border-radius: 8px;
+}
+
+.hh-fix-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.hh-fix-head span,
+.hh-fix-note {
+  color: var(--hh-mute);
+  font-size: 13px;
+}
+
+.hh-fix-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.hh-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #8e3a20;
+  font-size: 13px;
+}
+
+/* The before: a group chat and a paper logbook. */
+.hh-before-wrap {
+  height: 100%;
+  background: #ddd6cd;
+  padding: 3%;
+}
+
+.hh-before {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4%;
+  align-items: center;
+}
+
+.hh-chat {
+  margin: 0;
+  background: #e9eef2;
+  border-radius: 18px;
+  padding: 14px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.16);
+}
+
+.hh-chat-title {
+  margin: 0 0 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hh-chat ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.hh-msg {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fff;
+  max-width: 88%;
+}
+
+.hh-msg:nth-child(even) {
+  justify-self: end;
+  background: #d7f2cf;
+}
+
+.hh-msg-who {
+  font-weight: 700;
+  font-size: 12px;
+  color: #3b6fb6;
+}
+
+.hh-msg-photo {
+  height: 46px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #b9a48c, #6f6152);
+}
+
+.hh-msg-time {
+  justify-self: end;
+  font-size: 11px;
+  color: #8a8a8a;
+}
+
+.hh-log {
+  margin: 0;
+  background: #fdfbf4;
+  padding: 14px 16px;
+  transform: rotate(-2deg);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.18);
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: 14px;
+  background-image: repeating-linear-gradient(transparent 0 25px, #c9d8e8 25px 26px);
+}
+
+.hh-log-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hh-log table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.hh-log td {
+  height: 26px;
+  padding: 0 6px;
+  color: #283c6e;
+}
+
+.hh-log td.hh-log-q {
+  color: #b23a2a;
+}
+
+/* The after, at a glance. */
+.hh-after {
+  height: 100%;
+  background: var(--hh-paper);
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  padding: 4% 4.5%;
+  align-items: center;
+}
+
+.hh-after-clock {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.hh-after-time {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+@media (max-width: 700px) {
+  .hh-after {
+    grid-template-columns: 1fr;
+  }
+  .hh-after-clock {
+    display: none;
+  }
+}
+
+/* Slides */
+.hh-slide {
+  width: 1920px;
+  height: 1080px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(900px 600px at 15% 90%, rgb(185 80 47 / 0.22), transparent 60%), #2e221c;
+}
+
+.hh-slide-window {
+  width: 1440px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 60px 140px rgb(0 0 0 / 0.5);
+  zoom: 1.15;
+}
+
+.hh-slide-split {
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 100px;
+  place-items: stretch;
+}
+
+.hh-slide-half {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ddd6cd;
+  box-shadow: 0 50px 120px rgb(0 0 0 / 0.45);
+}
+
+.hh-slide-half > .hh-before {
+  padding: 120px 40px 40px;
+  zoom: 1.2;
+}
+
+.hh-slide-after {
+  background: var(--hh-paper);
+}
+
+.hh-slide-after > .hh-after {
+  padding-top: 110px;
+  grid-template-columns: 1fr;
+  align-content: start;
+  zoom: 1.1;
+}
+
+.hh-slide-tag {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 1;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--hh-ink);
+  color: var(--hh-ticket);
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 22px;
+}
+
+.hh-slide-after .hh-slide-tag {
+  left: auto;
+  right: 22px;
+  background: var(--hh-brick);
+}
+
+/* Focus rings for the controls, after their base rules. */
+.hh-app .hh-button:focus-visible,
+.hh-app .hh-step:focus-visible {
+  outline: 2px solid var(--hh-brick);
+  outline-offset: 2px;
+}
