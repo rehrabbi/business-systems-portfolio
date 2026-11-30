@@ -1,0 +1,432 @@
+/*
+ * Kiln & Clay: earthy and handmade. Fired clay and sage on unglazed bisque, Young Serif with
+ * Manrope. Cards have the soft, slightly irregular corners of thrown pottery.
+ */
+
+[data-brand="orders"] {
+  --kc-bisque: #efe6da;
+  --kc-slip: #f8f3ec;
+  --kc-clay: #a65f3d;
+  --kc-clay-soft: #e8cdb9;
+  --kc-sage: #6e8a6a;
+  --kc-sage-soft: #d6e0d1;
+  --kc-ink: #33291f;
+  --kc-mute: #7d6f61;
+  --kc-line: #ddd0c0;
+  font-family: "Manrope Variable", system-ui, sans-serif;
+  color: var(--kc-ink);
+}
+
+.kc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+.kc-app {
+  background: var(--kc-bisque);
+  min-height: 620px;
+}
+
+.kc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 26px;
+}
+
+.kc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 22px;
+}
+
+/* The mark: a bowl seen from the side. */
+.kc-mark {
+  width: 24px;
+  height: 13px;
+  border-radius: 2px 2px 13px 13px;
+  background: var(--kc-clay);
+  box-shadow: inset 0 3px 0 var(--kc-sage);
+}
+
+.kc-stock {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.kc-stock li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--kc-slip);
+  color: var(--kc-mute);
+}
+
+.kc-stock .kc-out {
+  background: var(--kc-clay);
+  color: #fff;
+}
+
+.kc-body {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+  padding: 0 26px 26px;
+}
+
+@media (max-width: 960px) {
+  .kc-body {
+    grid-template-columns: 1fr;
+    padding: 0 14px 18px;
+  }
+}
+
+.kc-h3 {
+  margin: 0 0 12px;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.kc-inbox ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.kc-msg {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: var(--kc-slip);
+  border-radius: 14px 16px 12px 15px;
+  font-size: 13.5px;
+}
+
+.kc-msg p {
+  margin: 0;
+  color: var(--kc-mute);
+}
+
+.kc-msg-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.kc-stock-note {
+  font-size: 12px;
+  color: var(--kc-mute);
+}
+
+.kc-make,
+.kc-move {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+
+.kc-make {
+  background: var(--kc-ink);
+  color: var(--kc-slip);
+}
+
+.kc-move {
+  background: var(--kc-sage-soft);
+  color: #344a31;
+}
+
+@media (hover: hover) {
+  .kc-make:hover {
+    background: #4b3c2e;
+  }
+  .kc-move:hover {
+    background: #c6d4bf;
+  }
+}
+
+.kc-make:active,
+.kc-move:active {
+  transform: scale(0.96);
+}
+
+.kc-msg .kc-error {
+  color: #8e3e1f;
+  font-weight: 600;
+}
+
+.kc-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .kc-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kc-col {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  min-height: 220px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.kc-col-head {
+  margin: 2px 4px 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.kc-count {
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--kc-clay-soft);
+  color: #7a3f22;
+}
+
+.kc-card {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  background: var(--kc-slip);
+  border-radius: 14px 17px 13px 16px;
+  box-shadow: 0 6px 16px -10px rgb(51 41 31 / 0.45);
+}
+
+.kc-card-top,
+.kc-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.kc-id {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--kc-clay);
+}
+
+.kc-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--kc-mute);
+}
+
+.kc-customer {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.kc-items {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--kc-mute);
+}
+
+.kc-total {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* The before: three inboxes, three unread counts. */
+.kc-before-wrap {
+  height: 100%;
+  background: #d9d4cf;
+  padding: 4%;
+}
+
+.kc-before {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3%;
+  align-items: center;
+  font-family: system-ui, sans-serif;
+}
+
+.kc-b-inbox {
+  margin: 0;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgb(0 0 0 / 0.16);
+  font-size: 12.5px;
+}
+
+.kc-b-inbox figcaption {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.kc-b-blue figcaption {
+  background: #3b74d6;
+}
+.kc-b-pink figcaption {
+  background: #c94a86;
+}
+.kc-b-green figcaption {
+  background: #3e8f5a;
+}
+
+.kc-b-unread {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e5392f;
+  text-align: center;
+}
+
+.kc-b-inbox ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.kc-b-inbox li {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+  font-weight: 600;
+}
+
+.kc-b-note {
+  position: absolute;
+  right: 4%;
+  bottom: 6%;
+  margin: 0;
+  padding: 6px 12px;
+  background: #ffe14d;
+  transform: rotate(3deg);
+  font-family: "Segoe Print", "Comic Sans MS", cursive;
+  font-size: 13px;
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.18);
+}
+
+/* The after, at a glance. */
+.kc-after {
+  height: 100%;
+  background: var(--kc-bisque);
+  padding: 3% 3.5%;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+/* Slides: stacked bands, before over after. */
+.kc-slide {
+  width: 1920px;
+  height: 1080px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1000px 700px at 80% 100%, rgb(110 138 106 / 0.3), transparent 60%), #3b2f24;
+}
+
+.kc-slide-window {
+  width: 1500px;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 60px 140px rgb(0 0 0 / 0.45);
+  zoom: 1.1;
+}
+
+.kc-slide-stack {
+  grid-template-rows: 1fr 1fr;
+  gap: 32px;
+  padding: 64px 140px;
+  place-items: stretch;
+}
+
+.kc-slide-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #d9d4cf;
+  box-shadow: 0 40px 100px rgb(0 0 0 / 0.4);
+}
+
+.kc-slide-band > .kc-before {
+  padding: 30px 60px 30px 190px;
+  zoom: 1.15;
+}
+
+.kc-slide-after {
+  background: var(--kc-bisque);
+}
+
+.kc-slide-after > .kc-after {
+  padding: 26px 40px 26px 190px;
+}
+
+.kc-slide-tag {
+  position: absolute;
+  top: 50%;
+  left: 36px;
+  z-index: 1;
+  transform: translateY(-50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--kc-ink);
+  color: var(--kc-slip);
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 24px;
+}
+
+.kc-slide-after .kc-slide-tag {
+  background: var(--kc-clay);
+}
+
+/* Focus rings, after the base rules. */
+.kc-app .kc-make:focus-visible,
+.kc-app .kc-move:focus-visible {
+  outline: 2px solid var(--kc-clay);
+  outline-offset: 2px;
+}
