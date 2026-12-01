@@ -42,6 +42,28 @@ describe('home page', () => {
     }
   })
 
+  test('a tile loads its preview only when it comes near the screen', async () => {
+    // An observer that never reports anything in view: no tile is near the screen.
+    class NeverInView {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return []
+      }
+    }
+    vi.stubGlobal('IntersectionObserver', NeverInView)
+    const loads = projects.map((p) => vi.spyOn(p, 'load'))
+    try {
+      renderAt('/')
+      await screen.findByRole('link', { name: new RegExp(fixture().title) })
+      for (const load of loads) expect(load).not.toHaveBeenCalled()
+    } finally {
+      for (const load of loads) load.mockRestore()
+      vi.unstubAllGlobals()
+    }
+  })
+
   test('has one email contact button and no other contact', () => {
     renderAt('/')
     const email = screen.getByRole('link', { name: 'Email' })

@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
 import { Link } from 'react-router'
 import { labelFor, projects } from '@/projects/registry'
 import type { Project } from '@/projects/types'
@@ -6,11 +7,14 @@ import { ContactButton } from './ContactButton'
 import { SlideStage } from './SlideStage'
 import { useProjectModule } from './useProjectModule'
 
+/** A tile's live preview, loaded only once the tile comes near the screen. */
 function Preview({ project }: { project: Project }) {
-  const module = useProjectModule(project)
+  const box = useRef<HTMLDivElement>(null)
+  const near = useInView(box, { once: true, margin: '400px 0px' })
+  const module = useProjectModule(near ? project : undefined)
   const first = module?.slides[0]
   return (
-    <div className="tile-preview" aria-hidden="true" inert data-brand={project.brand}>
+    <div ref={box} className="tile-preview" aria-hidden="true" inert data-brand={project.brand}>
       {first ? <SlideStage>{first.render()}</SlideStage> : <div className="tile-preview-wait" />}
     </div>
   )
