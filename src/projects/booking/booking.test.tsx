@@ -89,7 +89,7 @@ describe('Fernleaf Dental day book', () => {
     expect(book('Ravi Anand')).toHaveTextContent('Book into 15:30 with Noor Haddad')
     expect(
       within(waitlist()).getByText(
-        "Freed 15:30 with Noor Haddad. Patrick Doyle's $20 moves to his next visit.",
+        "Freed 15:30 with Noor Haddad. Patrick Doyle's $20 deposit moves to their next visit.",
       ),
     ).toBeInTheDocument()
 

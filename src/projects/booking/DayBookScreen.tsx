@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '../shared/usePrefersReducedMotion'
 import { ChairColumns } from './ChairColumns'
-import { clock, seedDay, WAITLIST, type WaitingPatient } from './data'
+import { clock, DEPOSIT, seedDay, WAITLIST, type WaitingPatient } from './data'
 import { bookInto, chairById, daySummary, freeSlot, type LogEntry, stamp } from './dayBook'
 import { TopBar } from './TopBar'
 import { Waitlist } from './Waitlist'
@@ -61,7 +61,7 @@ export function DayBookScreen() {
     setDay(freeSlot(day, id))
     setFreshId(null)
     addLog(
-      `Freed ${clock(b.start)} with ${chairById(b.chair).name}. ${b.patient}'s $20 moves to his next visit.`,
+      `Freed ${clock(b.start)} with ${chairById(b.chair).name}. ${b.patient}'s $${DEPOSIT} deposit moves to their next visit.`,
     )
     waitHeading.current?.focus()
   }
