@@ -15,6 +15,8 @@ test.skip(({ isMobile }) => isMobile, 'the exporter runs once, on desktop')
 test('every slide is saved as an exact 1920 x 1080 PNG, after it is marked ready', async ({
   baseURL,
 }) => {
+  // Every slide waits for fonts and motion to settle, so a full export takes about two seconds a slide.
+  test.setTimeout(180_000)
   const outDir = mkdtempSync(join(tmpdir(), 'slides-'))
   const saved = await exportSlides({ baseURL: baseURL ?? '', outDir })
   const files = readdirSync(outDir).sort()
