@@ -25,14 +25,16 @@ describe('home page', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: /Business Systems Portfolio/ }),
     ).toBeInTheDocument()
+    // The tile's preview is a picture of the demo (hidden from assistive tech); read the caption only.
+    const ignore = '.tile-preview *, script, style'
     for (const p of projects) {
       const link = await screen.findByRole('link', { name: new RegExp(p.title) })
       expect(link).toHaveAttribute('href', `/p/${p.slug}`)
-      expect(within(link).getByText(p.client)).toBeInTheDocument()
-      expect(within(link).getByText(p.title)).toBeInTheDocument()
+      expect(within(link).getByText(p.client, { ignore })).toBeInTheDocument()
+      expect(within(link).getByText(p.title, { ignore })).toBeInTheDocument()
       const label =
         p.status === 'real' ? 'Based on a system built for a real company' : 'Concept project'
-      expect(within(link).getByText(label)).toBeInTheDocument()
+      expect(within(link).getByText(label, { ignore })).toBeInTheDocument()
     }
   })
 
