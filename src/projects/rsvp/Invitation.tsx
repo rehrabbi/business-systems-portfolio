@@ -53,11 +53,11 @@ export function Invitation() {
       <Lantern />
       <p className="rv-for">For {SEED.hostFull} and guest</p>
       <p className="rv-together">Together with their families</p>
-      <h1 className="rv-names">
+      <h2 className="rv-names">
         {first}
         <span> and </span>
         {second}
-      </h1>
+      </h2>
       <p className="rv-invites">invite you to celebrate their wedding</p>
       <div className="rv-div" aria-hidden="true" />
       <p className="rv-when">{WEDDING.date}</p>

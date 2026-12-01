@@ -65,7 +65,7 @@ export function QuoteBook() {
         <section className="qb-main" aria-labelledby={titleId}>
           <div className="qb-head">
             <div>
-              <h1 id={titleId}>Quote book, June</h1>
+              <h2 id={titleId}>Quote book, June</h2>
               <p>
                 {quotes.length} quotes since 1 June, no number used twice.{' '}
                 <b className="qb-fig">{whole(waiting)}</b> waiting on a yes,{' '}

@@ -38,7 +38,7 @@ describe('Loop Internet shared queue', () => {
 
   test('shows the queue grouped by reply deadline at the fixed demo clock', async () => {
     await demo()
-    expect(screen.getByRole('heading', { level: 1, name: 'Shared queue' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Shared queue' })).toBeInTheDocument()
     expect(screen.getByText('10:42:00')).toBeInTheDocument()
     expect(within(group('Past the deadline')).getAllByRole('listitem')).toHaveLength(1)
     expect(within(group('Due in the next 30 minutes')).getAllByRole('listitem')).toHaveLength(4)

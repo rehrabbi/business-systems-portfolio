@@ -213,6 +213,19 @@ describe('project page', () => {
     }
   })
 
+  test('every project page has one main heading, the project title', async () => {
+    for (const p of projects) {
+      const { unmount } = renderAt(`/p/${p.slug}`)
+      await screen.findByRole('region', { name: 'The fix, working' })
+      const h1s = screen.getAllByRole('heading', { level: 1 })
+      expect(
+        h1s.map((h) => h.textContent),
+        p.slug,
+      ).toEqual([p.title])
+      unmount()
+    }
+  }, 30_000)
+
   test('an unknown project shows the not-found page', () => {
     renderAt('/p/missing')
     expect(screen.getByRole('heading', { name: 'Project not found' })).toBeInTheDocument()
