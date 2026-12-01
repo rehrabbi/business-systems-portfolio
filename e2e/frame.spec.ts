@@ -49,3 +49,29 @@ test('the page never scrolls sideways on a phone', async ({ page }) => {
     expect(overflow, path).toBeLessThanOrEqual(0)
   }
 })
+
+test('a swipe that starts on the compare box can still scroll the page', async ({ page }) => {
+  await page.goto('/p/fixture')
+  const box = page.locator('.compare-box')
+  await expect(box).toBeVisible()
+  // pan-y hands vertical swipes to the browser; sideways drags still reach the divider.
+  expect(await box.evaluate((el) => getComputedStyle(el).touchAction)).toBe('pan-y')
+})
+
+test('on a phone the demo opens full size with no accessibility problems', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'wide screens show the demo near full size, with no button')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/p/tickets')
+  await page.getByRole('button', { name: 'Open full size' }).click()
+  const full = page.getByRole('dialog', { name: 'Full size demo' })
+  await expect(full.locator('.design-canvas')).toBeVisible()
+  // Three quarters of the 1440 px design: wider than the phone, so the view scrolls sideways.
+  expect((await full.locator('.design-canvas').boundingBox())?.width).toBe(1080)
+  const results = await new AxeBuilder({ page }).analyze()
+  expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(full).toHaveCount(0)
+})

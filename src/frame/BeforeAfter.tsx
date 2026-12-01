@@ -71,13 +71,25 @@ export function BeforeAfter({
         style={{ '--split': `${split}%`, '--accent': accent } as CSSProperties}
         onPointerDown={(e) => {
           dragging.current = true
-          e.currentTarget.setPointerCapture?.(e.pointerId)
-          fromPointer(e)
+          // A mouse press jumps the divider at once. A finger may be starting a page scroll, so a
+          // touch only moves the divider once it drags sideways (the browser keeps vertical swipes
+          // and cancels the pointer) or lifts as a tap.
+          if (e.pointerType === 'mouse') {
+            e.currentTarget.setPointerCapture?.(e.pointerId)
+            fromPointer(e)
+          }
         }}
         onPointerMove={(e) => {
           if (dragging.current) fromPointer(e)
         }}
-        onPointerUp={() => {
+        onPointerUp={(e) => {
+          if (dragging.current && e.pointerType !== 'mouse') fromPointer(e)
+          dragging.current = false
+        }}
+        onPointerCancel={() => {
+          dragging.current = false
+        }}
+        onLostPointerCapture={() => {
           dragging.current = false
         }}
       >

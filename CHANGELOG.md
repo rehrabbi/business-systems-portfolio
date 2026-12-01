@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Open full size: on a phone or tablet the demo opens in a full screen view at three quarters of its design size, keeping what the visitor did in it, so its text can be read and its buttons tapped.
+
+### Fixed
+
+- A swipe that starts on the before-and-after box now scrolls the page on a touch screen; a sideways drag or a tap still moves the divider.
+- Opening a project from lower down the gallery now starts the page at the top.
+- The unit test run no longer ends with errors from project previews still loading after the home page tests finish.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added

@@ -25,3 +25,6 @@ class TestIntersectionObserver {
 }
 globalThis.IntersectionObserver ??=
   TestIntersectionObserver as unknown as typeof IntersectionObserver
+
+// jsdom does not implement scrolling and logs an error for every call; pages scroll to the top on open.
+window.scrollTo = () => {}
