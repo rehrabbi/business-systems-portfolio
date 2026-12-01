@@ -1,0 +1,1106 @@
+/*
+ * Ironclad Roofing: the quote book. White and steel, Chivo with Chivo Mono for numbers and money.
+ * Rust appears only on follow-ups that are overdue.
+ */
+
+[data-brand="quotes"] {
+  --qb-paper: #ffffff;
+  --qb-steel: #4b5a67;
+  --qb-steel-lt: #eef1f4;
+  --qb-line: #d7dde2;
+  --qb-ink: #151b21;
+  --qb-rust: #a23f1b;
+  --qb-mute: #56626e;
+  --qb-glow: #dfe6ec;
+  --qb-rail: #c7d0d7;
+  --qb-late-edge: #e2b8a8;
+  --qb-focus: #2d6fa8;
+  /* The word processor and the desktop behind it. */
+  --qb-b-wall: #2f4858;
+  --qb-b-wall-2: #4f6d7a;
+  --qb-b-chrome: #f3f3f3;
+  --qb-b-blue: #2b579a;
+  --qb-b-grey: #e6e6e6;
+  --qb-b-mark: #fff200;
+  --qb-b-com: #fdf0d5;
+  --qb-b-com-edge: #e3c88d;
+  --qb-font: "Chivo Variable", "Chivo", system-ui, sans-serif;
+  --qb-mono: "Chivo Mono Variable", "Chivo Mono", ui-monospace, monospace;
+  --qb-b-font: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+}
+
+[data-brand="quotes"].qb-fill {
+  position: absolute;
+  inset: 0;
+}
+
+[data-brand="quotes"].qb-fill-before {
+  background: var(--qb-b-wall);
+}
+
+[data-brand="quotes"].qb-fill-after {
+  background: var(--qb-paper);
+}
+
+[data-brand="quotes"] .qb-still {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- The quote book ---------- */
+
+[data-brand="quotes"] .qb-app {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 60px minmax(0, 1fr);
+  background: var(--qb-paper);
+  color: var(--qb-ink);
+  font-family: var(--qb-font);
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: left;
+  overflow: hidden;
+}
+
+[data-brand="quotes"] .qb-app *,
+[data-brand="quotes"] .qb-b * {
+  box-sizing: border-box;
+}
+
+[data-brand="quotes"] .qb-top {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 0 36px;
+  border-bottom: 1px solid var(--qb-line);
+  font-size: 15px;
+}
+
+[data-brand="quotes"] .qb-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+[data-brand="quotes"] .qb-nav {
+  display: flex;
+  gap: 4px;
+}
+
+[data-brand="quotes"] .qb-navi {
+  padding: 7px 12px;
+  border-radius: 5px;
+  color: var(--qb-mute);
+}
+
+[data-brand="quotes"] .qb-navi.qb-on {
+  color: var(--qb-ink);
+  background: var(--qb-steel-lt);
+  font-weight: 500;
+}
+
+[data-brand="quotes"] .qb-whoami {
+  margin-left: auto;
+  color: var(--qb-mute);
+}
+
+[data-brand="quotes"] .qb-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  min-height: 0;
+}
+
+[data-brand="quotes"] .qb-main {
+  padding: 26px 32px 0 36px;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+[data-brand="quotes"] .qb-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+[data-brand="quotes"] .qb-head h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+[data-brand="quotes"] .qb-head p {
+  margin: 6px 0 0;
+  color: var(--qb-mute);
+  font-size: 15.5px;
+}
+
+[data-brand="quotes"] .qb-fig {
+  color: var(--qb-ink);
+  font-weight: 500;
+}
+
+[data-brand="quotes"] .qb-new {
+  margin-left: auto;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--qb-mute);
+}
+
+[data-brand="quotes"] .qb-next {
+  font-family: var(--qb-mono);
+}
+
+[data-brand="quotes"] .qb-btn {
+  font: inherit;
+  font-family: var(--qb-font);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 5px;
+  border: 1px solid var(--qb-steel);
+  background: var(--qb-steel);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 140ms ease-out;
+}
+
+[data-brand="quotes"] .qb-btn:active {
+  transform: scale(0.97);
+}
+
+[data-brand="quotes"] .qb-tabs {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--qb-line);
+}
+
+[data-brand="quotes"] .qb-tab {
+  font: inherit;
+  font-size: 15px;
+  color: var(--qb-mute);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 6px 10px 10px;
+  margin-bottom: -1px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  transition:
+    color 160ms ease-out,
+    border-color 160ms ease-out,
+    transform 140ms ease-out;
+}
+
+[data-brand="quotes"] .qb-count {
+  font-family: var(--qb-mono);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+[data-brand="quotes"] .qb-tab:hover {
+  color: var(--qb-ink);
+}
+
+[data-brand="quotes"] .qb-tab[aria-pressed="true"] {
+  color: var(--qb-ink);
+  border-bottom-color: var(--qb-ink);
+  font-weight: 500;
+}
+
+[data-brand="quotes"] .qb-tab:active {
+  transform: scale(0.97);
+}
+
+[data-brand="quotes"] .qb-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  table-layout: fixed;
+}
+
+[data-brand="quotes"] .qb-tbl th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--qb-mute);
+  padding: 0 12px 8px 0;
+  border-bottom: 1.5px solid var(--qb-ink);
+}
+
+[data-brand="quotes"] .qb-tbl td {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--qb-line);
+  vertical-align: top;
+  line-height: 1.3;
+}
+
+[data-brand="quotes"] .qb-sub {
+  display: block;
+  font-family: var(--qb-font);
+  font-size: 14px;
+  color: var(--qb-mute);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-brand="quotes"] .qb-tbl .qb-no {
+  font-family: var(--qb-mono);
+  font-size: 14.5px;
+}
+
+[data-brand="quotes"] .qb-tbl .qb-val {
+  font-family: var(--qb-mono);
+  text-align: right;
+  padding-right: 22px;
+}
+
+[data-brand="quotes"] .qb-tbl th.qb-val {
+  font-family: var(--qb-font);
+}
+
+[data-brand="quotes"] .qb-name {
+  font-weight: 500;
+}
+
+[data-brand="quotes"] .qb-mute {
+  color: var(--qb-mute);
+}
+
+[data-brand="quotes"] .qb-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-brand="quotes"] .qb-st svg {
+  flex: none;
+}
+
+[data-brand="quotes"] .qb-st.qb-acc {
+  font-weight: 700;
+}
+
+[data-brand="quotes"] .qb-views {
+  font-family: var(--qb-mono);
+}
+
+/* Sent to Viewed: the old word rolls up out of the cell and the new one settles in its place. */
+[data-brand="quotes"] .qb-roll {
+  display: inline-block;
+  height: 20px;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+[data-brand="quotes"] .qb-roll i {
+  display: grid;
+  font-style: normal;
+  transform: translateY(-20px);
+  animation: qb-tick 520ms 1600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+[data-brand="quotes"] .qb-roll i > * {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes qb-tick {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-20px);
+  }
+}
+
+[data-brand="quotes"] .qb-just > td {
+  background-color: var(--qb-steel-lt);
+  animation: qb-glow 1400ms 1600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes qb-glow {
+  from {
+    background-color: var(--qb-glow);
+  }
+}
+
+[data-brand="quotes"] .qb-fresh > td {
+  animation: qb-arrive 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes qb-arrive {
+  from {
+    background-color: var(--qb-glow);
+    opacity: 0;
+  }
+}
+
+[data-brand="quotes"] .qb-due-what {
+  font-weight: 500;
+}
+
+[data-brand="quotes"] .qb-due.qb-late,
+[data-brand="quotes"] .qb-due.qb-late .qb-sub {
+  color: var(--qb-rust);
+}
+
+[data-brand="quotes"] .qb-due.qb-late .qb-due-what {
+  font-weight: 700;
+}
+
+[data-brand="quotes"] .qb-due.qb-done {
+  color: var(--qb-mute);
+}
+
+/* ---------- Follow-ups this week ---------- */
+
+[data-brand="quotes"] .qb-side {
+  background: var(--qb-steel-lt);
+  border-left: 1px solid var(--qb-line);
+  padding: 20px 28px 12px;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+[data-brand="quotes"] .qb-side h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+[data-brand="quotes"] .qb-side > p {
+  margin: -6px 0 0;
+  color: var(--qb-mute);
+  font-size: 15px;
+}
+
+[data-brand="quotes"] .qb-side-fig {
+  color: var(--qb-ink);
+  font-weight: 500;
+}
+
+[data-brand="quotes"] .qb-side-fig.qb-side-late {
+  color: var(--qb-rust);
+}
+
+[data-brand="quotes"] .qb-line {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  padding-left: 18px;
+}
+
+[data-brand="quotes"] .qb-line::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--qb-rail);
+}
+
+[data-brand="quotes"] .qb-group,
+[data-brand="quotes"] .qb-group ul {
+  display: grid;
+  gap: 5px;
+}
+
+[data-brand="quotes"] .qb-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-brand="quotes"] .qb-day {
+  position: relative;
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--qb-ink);
+  line-height: 1.3;
+}
+
+[data-brand="quotes"] .qb-day::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--qb-steel-lt);
+  border: 2px solid var(--qb-steel);
+}
+
+[data-brand="quotes"] .qb-day.qb-day-today::before {
+  background: var(--qb-steel);
+}
+
+[data-brand="quotes"] .qb-day.qb-day-late {
+  color: var(--qb-rust);
+}
+
+[data-brand="quotes"] .qb-day.qb-day-late::before {
+  border-color: var(--qb-rust);
+  background: var(--qb-rust);
+}
+
+[data-brand="quotes"] .qb-day-date {
+  font-weight: 400;
+  color: var(--qb-mute);
+}
+
+[data-brand="quotes"] .qb-fu {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 2px 10px;
+  align-items: start;
+  background: var(--qb-paper);
+  border: 1px solid var(--qb-line);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 15px;
+  line-height: 1.28;
+  cursor: pointer;
+  transition: border-color 200ms ease-out;
+}
+
+[data-brand="quotes"] .qb-fu.qb-fu-late {
+  border-color: var(--qb-late-edge);
+}
+
+[data-brand="quotes"] .qb-box {
+  grid-row: span 2;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+}
+
+[data-brand="quotes"] .qb-box input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 2px solid var(--qb-steel);
+  background: var(--qb-paper);
+  cursor: pointer;
+  transition:
+    transform 140ms ease-out,
+    background-color 160ms ease-out,
+    border-color 160ms ease-out;
+}
+
+[data-brand="quotes"] .qb-fu-late .qb-box input {
+  border-color: var(--qb-rust);
+}
+
+[data-brand="quotes"] .qb-box input:active {
+  transform: scale(0.9);
+}
+
+[data-brand="quotes"] .qb-tick {
+  position: relative;
+  width: 10px;
+  height: 5px;
+  border-left: 2.5px solid #fff;
+  border-bottom: 2.5px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px) scale(0);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+[data-brand="quotes"] .qb-fu-what {
+  font-weight: 500;
+  position: relative;
+  width: fit-content;
+}
+
+[data-brand="quotes"] .qb-fu-what::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 55%;
+  height: 1.5px;
+  background: var(--qb-mute);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 360ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-brand="quotes"] .qb-fu-note {
+  font-size: 14px;
+  color: var(--qb-mute);
+}
+
+[data-brand="quotes"] .qb-fu-late .qb-fu-note {
+  color: var(--qb-rust);
+}
+
+[data-brand="quotes"] .qb-fu.qb-fu-done {
+  border-color: var(--qb-line);
+}
+
+[data-brand="quotes"] .qb-fu.qb-fu-done .qb-box input {
+  background: var(--qb-steel);
+  border-color: var(--qb-steel);
+}
+
+[data-brand="quotes"] .qb-fu.qb-fu-done .qb-tick {
+  transform: rotate(-45deg) translate(1px, -1px) scale(1);
+}
+
+[data-brand="quotes"] .qb-fu-done .qb-fu-what::after {
+  transform: scaleX(1);
+}
+
+[data-brand="quotes"] .qb-fu-done .qb-fu-what,
+[data-brand="quotes"] .qb-fu-done .qb-fu-note {
+  color: var(--qb-mute);
+}
+
+/* ---------- Before: the retyped quote in a word processor ---------- */
+
+[data-brand="quotes"] .qb-b {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 600px at 18% 20%, var(--qb-b-wall-2), transparent 70%),
+    linear-gradient(150deg, #3a5a6a, var(--qb-b-wall) 60%, #22343f);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #1f1f1f;
+  text-align: left;
+}
+
+[data-brand="quotes"] .qb-b-desk {
+  list-style: none;
+  margin: 0;
+  padding: 22px 0 0 14px;
+  width: 270px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 6px;
+}
+
+[data-brand="quotes"] .qb-b-desk li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+[data-brand="quotes"] .qb-b-fname {
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.8),
+    0 0 1px rgb(0 0 0 / 0.9);
+  word-break: break-word;
+}
+
+[data-brand="quotes"] .qb-b-desk li.qb-b-sel {
+  background: rgb(120 170 230 / 0.35);
+  border-color: rgb(160 200 245 / 0.7);
+}
+
+[data-brand="quotes"] .qb-b-win {
+  position: absolute;
+  left: 292px;
+  top: 26px;
+  right: 30px;
+  bottom: 26px;
+  display: grid;
+  grid-template-rows: 40px 92px minmax(0, 1fr) 28px;
+  background: var(--qb-b-grey);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 70px -20px rgb(0 0 0 / 0.65),
+    0 0 0 1px rgb(0 0 0 / 0.25);
+}
+
+[data-brand="quotes"] .qb-b-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 0 0 16px;
+  background: var(--qb-b-blue);
+  color: #fff;
+  font-size: 14px;
+}
+
+[data-brand="quotes"] .qb-b-save {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 2px;
+  opacity: 0.85;
+}
+
+[data-brand="quotes"] .qb-b-saved {
+  opacity: 0.8;
+  font-size: 13px;
+}
+
+[data-brand="quotes"] .qb-b-ctrl {
+  margin-left: auto;
+  display: flex;
+  height: 100%;
+}
+
+[data-brand="quotes"] .qb-b-ctrl i {
+  width: 46px;
+  display: grid;
+  place-items: center;
+}
+
+[data-brand="quotes"] .qb-b-ctrl i::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid #fff;
+}
+
+[data-brand="quotes"] .qb-b-ctrl i:first-child::before {
+  height: 0;
+  border-width: 1.5px 0 0;
+}
+
+[data-brand="quotes"] .qb-b-ribbon {
+  background: var(--qb-b-chrome);
+  border-bottom: 1px solid #d0d0d0;
+  display: grid;
+  grid-template-rows: 36px 1fr;
+}
+
+[data-brand="quotes"] .qb-b-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 10px;
+  background: var(--qb-b-blue);
+  font-size: 13.5px;
+}
+
+[data-brand="quotes"] .qb-b-tab {
+  display: grid;
+  place-items: center;
+  padding: 0 14px;
+  color: #fff;
+}
+
+[data-brand="quotes"] .qb-b-tab.qb-b-tab-on {
+  background: var(--qb-b-chrome);
+  color: var(--qb-b-blue);
+  border-radius: 4px 4px 0 0;
+  margin-top: 4px;
+}
+
+[data-brand="quotes"] .qb-b-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+[data-brand="quotes"] .qb-b-field {
+  background: #fff;
+  border: 1px solid #c8c8c8;
+  padding: 3px 8px;
+}
+
+[data-brand="quotes"] .qb-b-font {
+  width: 150px;
+}
+
+[data-brand="quotes"] .qb-b-size {
+  width: 44px;
+}
+
+[data-brand="quotes"] .qb-b-btn {
+  width: 28px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+[data-brand="quotes"] .qb-b-marker {
+  font-family: var(--qb-b-font);
+  border-bottom: 4px solid var(--qb-b-mark);
+}
+
+[data-brand="quotes"] .qb-b-color {
+  border-bottom: 4px solid #c00000;
+}
+
+[data-brand="quotes"] .qb-b-sep {
+  width: 1px;
+  height: 30px;
+  background: #d0d0d0;
+  margin: 0 6px;
+}
+
+[data-brand="quotes"] .qb-b-style {
+  background: #fff;
+  border: 1px solid #d6d6d6;
+  padding: 6px 14px;
+  font-family: var(--qb-b-font);
+  font-size: 13px;
+}
+
+[data-brand="quotes"] .qb-b-h1 {
+  color: #2f5496;
+  font-size: 15px;
+}
+
+[data-brand="quotes"] .qb-b-track {
+  margin-left: auto;
+  color: #a4262c;
+  font-weight: 600;
+}
+
+[data-brand="quotes"] .qb-b-work {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 0 0 70px;
+}
+
+[data-brand="quotes"] .qb-b-page {
+  position: relative;
+  width: 600px;
+  min-height: 900px;
+  background: #fff;
+  padding: 34px 52px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  font-family: var(--qb-b-font);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+[data-brand="quotes"] .qb-b-letter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 3px double #7f7f7f;
+  padding-bottom: 8px;
+}
+
+[data-brand="quotes"] .qb-b-letter strong {
+  display: block;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: #7f1d1d;
+}
+
+[data-brand="quotes"] .qb-b-motto {
+  font-style: italic;
+  color: #595959;
+  font-size: 12px;
+}
+
+[data-brand="quotes"] .qb-b-addr {
+  text-align: right;
+  font-size: 11.5px;
+  color: #595959;
+}
+
+[data-brand="quotes"] .qb-b-page h1 {
+  margin: 14px 0 6px;
+  font-family: Cambria, Georgia, serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: #262626;
+}
+
+[data-brand="quotes"] .qb-b-meta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 1px 10px;
+}
+
+[data-brand="quotes"] .qb-b-meta dt {
+  font-weight: 700;
+}
+
+[data-brand="quotes"] .qb-b-meta dd {
+  margin: 0;
+}
+
+[data-brand="quotes"] .qb-b-hl {
+  background: var(--qb-b-mark);
+  color: inherit;
+  padding: 0 1px;
+  outline: 1.5px solid #e0a800;
+}
+
+[data-brand="quotes"] .qb-b-stale {
+  color: #1f1f1f;
+}
+
+[data-brand="quotes"] .qb-b-intro {
+  margin: 12px 0 10px;
+}
+
+[data-brand="quotes"] .qb-b-lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+[data-brand="quotes"] .qb-b-lines th {
+  background: #d9d9d9;
+  border: 1px solid #a6a6a6;
+  padding: 3px 6px;
+  text-align: left;
+}
+
+[data-brand="quotes"] .qb-b-lines td {
+  border: 1px solid #a6a6a6;
+  padding: 3px 6px;
+}
+
+[data-brand="quotes"] .qb-b-lines .qb-b-num,
+[data-brand="quotes"] .qb-b-lines .qb-b-tcell {
+  text-align: right;
+}
+
+[data-brand="quotes"] .qb-b-lines .qb-b-gapcell {
+  border: 0;
+  height: 6px;
+  padding: 0;
+}
+
+[data-brand="quotes"] .qb-b-lines .qb-b-tcell {
+  border: 0;
+  padding: 1px 6px;
+}
+
+[data-brand="quotes"] .qb-b-lines .qb-b-gcell {
+  font-weight: 700;
+  border-top: 1px solid #262626;
+}
+
+[data-brand="quotes"] .qb-b-terms {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  color: #404040;
+}
+
+[data-brand="quotes"] .qb-b-sign {
+  margin: 26px 0 0;
+  font-size: 12.5px;
+  color: #404040;
+}
+
+[data-brand="quotes"] .qb-b-comments {
+  position: absolute;
+  left: 735px;
+  right: 18px;
+  top: 0;
+}
+
+[data-brand="quotes"] .qb-b-com {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--qb-b-com);
+  border: 1px solid var(--qb-b-com-edge);
+  border-left: 4px solid #c27c0e;
+  border-radius: 4px;
+  padding: 9px 12px 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+}
+
+[data-brand="quotes"] .qb-b-com p {
+  margin: 4px 0 6px;
+}
+
+[data-brand="quotes"] .qb-b-com-1 {
+  top: 66px;
+}
+
+[data-brand="quotes"] .qb-b-com-2 {
+  top: 456px;
+}
+
+[data-brand="quotes"] .qb-b-com-3 {
+  top: 262px;
+  border-left-color: #6b4fa0;
+}
+
+[data-brand="quotes"] .qb-b-com-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-brand="quotes"] .qb-b-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #c27c0e;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+[data-brand="quotes"] .qb-b-com-3 .qb-b-avatar {
+  background: #6b4fa0;
+}
+
+[data-brand="quotes"] .qb-b-when {
+  margin-left: auto;
+  color: #6a5a3a;
+  font-size: 12px;
+}
+
+[data-brand="quotes"] .qb-b-reply {
+  font-size: 12.5px;
+  color: #6a6a6a;
+  border-top: 1px solid var(--qb-b-com-edge);
+  padding-top: 5px;
+}
+
+[data-brand="quotes"] .qb-b-leads {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+[data-brand="quotes"] .qb-b-leads path {
+  fill: none;
+  stroke: #c27c0e;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+[data-brand="quotes"] .qb-b-status {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 16px;
+  background: var(--qb-b-blue);
+  color: #fff;
+  font-size: 12.5px;
+}
+
+[data-brand="quotes"] .qb-b-zoom {
+  margin-left: auto;
+}
+
+/* ---------- Slides ---------- */
+
+[data-brand="quotes"].qb-slide {
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  background:
+    radial-gradient(1100px 760px at 85% 115%, rgb(75 90 103 / 0.55), transparent 62%), #1b232b;
+}
+
+[data-brand="quotes"] .qb-slide-panel {
+  display: grid;
+  gap: 18px;
+}
+
+[data-brand="quotes"] .qb-slide-word {
+  font-family: var(--qb-font);
+  font-size: 22px;
+  font-weight: 600;
+  color: #d3dbe2;
+  letter-spacing: 0.02em;
+}
+
+[data-brand="quotes"] .qb-slide-box {
+  position: relative;
+  width: 880px;
+  height: 495px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 50px 110px -30px rgb(0 0 0 / 0.6);
+}
+
+[data-brand="quotes"] .qb-slide-screen {
+  width: 1600px;
+  height: 900px;
+  transform: scale(0.55);
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-brand="quotes"] .qb-roll i,
+  [data-brand="quotes"] .qb-just > td,
+  [data-brand="quotes"] .qb-fresh > td {
+    animation: none;
+  }
+
+  [data-brand="quotes"] .qb-btn,
+  [data-brand="quotes"] .qb-tab,
+  [data-brand="quotes"] .qb-fu,
+  [data-brand="quotes"] .qb-box input,
+  [data-brand="quotes"] .qb-tick,
+  [data-brand="quotes"] .qb-fu-what::after {
+    transition: none;
+  }
+}
+
+[data-brand="quotes"] .qb-app .qb-btn:focus-visible,
+[data-brand="quotes"] .qb-app .qb-tab:focus-visible,
+[data-brand="quotes"] .qb-app .qb-box input:focus-visible {
+  outline: 3px solid var(--qb-focus);
+  outline-offset: 2px;
+}
