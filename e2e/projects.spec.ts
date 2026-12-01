@@ -1,8 +1,21 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-/** Every real project page: it loads, its demo shows, and it passes an accessibility scan. */
-const SLUGS = ['inventory', 'attendance', 'orders', 'rsvp', 'partner-prices']
+/** Every project page: it loads, its demo shows, and it passes an accessibility scan. */
+const SLUGS = [
+  'inventory',
+  'attendance',
+  'orders',
+  'rsvp',
+  'partner-prices',
+  'booking',
+  'leave',
+  'quotes',
+  'dispatch',
+  'purchasing',
+  'tickets',
+  'assets',
+]
 
 for (const slug of SLUGS) {
   test(`the ${slug} project page loads its demo with no accessibility problems`, async ({

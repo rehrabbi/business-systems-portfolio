@@ -18,6 +18,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - Kiln & Clay: one inbox for three sales channels, where a message fills an order slip and making the order takes the piece off shared stock.
   - Lantern Events: the guest's invitation and reply card, with a meal for each person and the card sent into its envelope.
   - Brightwell Supply: a live price sheet at the reseller's tier, marking every price that moved this month.
+- The seven concept projects, built the same way:
+  - Fernleaf Dental: a day book with one column per chair, a deposit on every booking and a waitlist that fills a cancelled slot.
+  - Quarry Studio: the approver's desk, each leave request shown against team coverage and project deadlines, approved or declined with a reason.
+  - Ironclad Roofing: a quote book that numbers every quote, shows whether it was opened and lists this week's follow-ups.
+  - Swiftbox Couriers: the rider's run on three phones, from the next stop to proof at the door to the rest of the run.
+  - Halden School: the budget year, each department's spending, orders and waiting requests against its budget with a forecast.
+  - Loop Internet: a shared queue sorted by reply deadline, where taking a ticket locks it to you.
+  - Atlas Field Labs: the equipment cage drawn as its shelves, where every empty slot shows who has the item and when it is due.
 - A shared screen canvas: every demo is designed at 1440 x 900 and scaled to fit, so it looks the same on a phone, a laptop and a slide.
 - Browser tests that load every project page and its slides, scan each page for accessibility problems and check nothing scrolls sideways on a phone.
 - Repository setup: React, Vite, TypeScript and Tailwind CSS; Biome, Lefthook and commitlint; Vitest and Playwright with axe; continuous integration on a self-hosted runner; pull request and issue templates; the design and the build plan in `docs/`.

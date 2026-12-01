@@ -1,9 +1,16 @@
+import { assetsProject } from './assets'
 import { attendanceProject } from './attendance'
+import { bookingProject } from './booking'
+import { dispatchProject } from './dispatch'
 import { fixtureProject } from './fixture'
 import { inventoryProject } from './inventory'
+import { leaveProject } from './leave'
 import { ordersProject } from './orders'
 import { partnerPricesProject } from './partner-prices'
+import { purchasingProject } from './purchasing'
+import { quotesProject } from './quotes'
 import { rsvpProject } from './rsvp'
+import { ticketsProject } from './tickets'
 import type { Project } from './types'
 
 /** Projects are added here as their folders land (one per project, see docs/plans). */
@@ -13,6 +20,13 @@ const live: Project[] = [
   ordersProject,
   rsvpProject,
   partnerPricesProject,
+  bookingProject,
+  leaveProject,
+  quotesProject,
+  dispatchProject,
+  purchasingProject,
+  ticketsProject,
+  assetsProject,
 ]
 
 /** The stand-in project is only listed in tests and in the browser tests' build. */
