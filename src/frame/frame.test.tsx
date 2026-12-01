@@ -112,6 +112,44 @@ describe('project page', () => {
     })
   })
 
+  describe('full size demo', () => {
+    test('opens the same demo full size, keeping what was done in it', async () => {
+      renderAt(`/p/${fixture().slug}`)
+      await userEvent.click(await screen.findByRole('button', { name: 'Add one' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Open full size' }))
+      const full = screen.getByRole('dialog', { name: 'Full size demo' })
+      expect(full).toHaveAttribute('aria-modal', 'true')
+      expect(within(full).getByText('Count 1')).toBeInTheDocument()
+      expect(within(full).getByRole('button', { name: 'Close full size' })).toHaveFocus()
+      await userEvent.click(within(full).getByRole('button', { name: 'Add one' }))
+      expect(within(full).getByText('Count 2')).toBeInTheDocument()
+    })
+
+    test('the rest of the page cannot be reached while it is open', async () => {
+      renderAt(`/p/${fixture().slug}`)
+      await userEvent.click(await screen.findByRole('button', { name: 'Open full size' }))
+      expect(screen.getByRole('link', { name: 'All projects' }).closest('[inert]')).not.toBeNull()
+      expect(
+        screen.getByRole('slider', { name: 'Compare before and after' }).closest('[inert]'),
+      ).not.toBeNull()
+    })
+
+    test('Escape or Close returns to the page with the demo as it was', async () => {
+      renderAt(`/p/${fixture().slug}`)
+      await userEvent.click(await screen.findByRole('button', { name: 'Open full size' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Add one' }))
+      await userEvent.keyboard('{Escape}')
+      expect(screen.queryByRole('dialog')).toBeNull()
+      expect(screen.getByText('Count 1')).toBeInTheDocument()
+      const open = screen.getByRole('button', { name: 'Open full size' })
+      expect(open).toHaveFocus()
+      await userEvent.click(open)
+      await userEvent.click(screen.getByRole('button', { name: 'Close full size' }))
+      expect(screen.queryByRole('dialog')).toBeNull()
+      expect(screen.getByRole('link', { name: 'All projects' }).closest('[inert]')).toBeNull()
+    })
+  })
+
   test('leaving a project and coming back starts the demo fresh', async () => {
     renderAt(`/p/${fixture().slug}`)
     const add = await screen.findByRole('button', { name: 'Add one' })
