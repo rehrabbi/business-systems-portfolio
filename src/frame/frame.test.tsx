@@ -1,7 +1,7 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, test } from 'vitest'
+import { beforeAll, describe, expect, test, vi } from 'vitest'
 import { App } from '@/App'
 import { projects } from '@/projects/registry'
 
@@ -12,6 +12,10 @@ function renderAt(path: string) {
     </MemoryRouter>,
   )
 }
+
+// The home page previews every project, which loads each project's folder lazily. Load them all up
+// front so no import is still resolving when the test file ends (Vitest reports that as an error).
+beforeAll(() => Promise.all(projects.map((p) => p.load())), 60_000)
 
 const fixture = () => {
   const p = projects.find((x) => x.slug === 'fixture')
@@ -69,6 +73,83 @@ describe('project page', () => {
     expect(Number(slider.getAttribute('aria-valuenow'))).toBeGreaterThan(50)
   })
 
+  describe('dragging the compare divider', () => {
+    // jsdom has no layout; give the compare box a 400 px width starting at x = 0.
+    async function compareBox() {
+      renderAt(`/p/${fixture().slug}`)
+      const slider = await screen.findByRole('slider', { name: 'Compare before and after' })
+      const box = slider.parentElement as HTMLElement
+      vi.spyOn(box, 'getBoundingClientRect').mockReturnValue({
+        left: 0,
+        width: 400,
+      } as DOMRect)
+      return { slider, box }
+    }
+
+    test('a mouse press moves the divider to the pointer', async () => {
+      const { slider, box } = await compareBox()
+      fireEvent.pointerDown(box, { pointerType: 'mouse', pointerId: 1, clientX: 100 })
+      expect(slider).toHaveAttribute('aria-valuenow', '25')
+    })
+
+    test('a touch that turns into a page scroll leaves the divider where it was', async () => {
+      const { slider, box } = await compareBox()
+      fireEvent.pointerDown(box, { pointerType: 'touch', pointerId: 2, clientX: 300 })
+      fireEvent.pointerCancel(box, { pointerType: 'touch', pointerId: 2 })
+      fireEvent.pointerMove(box, { pointerType: 'touch', pointerId: 2, clientX: 360 })
+      expect(slider).toHaveAttribute('aria-valuenow', '50')
+    })
+
+    test('a sideways touch drag moves the divider, and a tap moves it too', async () => {
+      const { slider, box } = await compareBox()
+      fireEvent.pointerDown(box, { pointerType: 'touch', pointerId: 3, clientX: 200 })
+      fireEvent.pointerMove(box, { pointerType: 'touch', pointerId: 3, clientX: 300 })
+      expect(slider).toHaveAttribute('aria-valuenow', '75')
+      fireEvent.pointerUp(box, { pointerType: 'touch', pointerId: 3, clientX: 300 })
+      fireEvent.pointerDown(box, { pointerType: 'touch', pointerId: 4, clientX: 40 })
+      fireEvent.pointerUp(box, { pointerType: 'touch', pointerId: 4, clientX: 40 })
+      expect(slider).toHaveAttribute('aria-valuenow', '10')
+    })
+  })
+
+  describe('full size demo', () => {
+    test('opens the same demo full size, keeping what was done in it', async () => {
+      renderAt(`/p/${fixture().slug}`)
+      await userEvent.click(await screen.findByRole('button', { name: 'Add one' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Open full size' }))
+      const full = screen.getByRole('dialog', { name: 'Full size demo' })
+      expect(full).toHaveAttribute('aria-modal', 'true')
+      expect(within(full).getByText('Count 1')).toBeInTheDocument()
+      expect(within(full).getByRole('button', { name: 'Close full size' })).toHaveFocus()
+      await userEvent.click(within(full).getByRole('button', { name: 'Add one' }))
+      expect(within(full).getByText('Count 2')).toBeInTheDocument()
+    })
+
+    test('the rest of the page cannot be reached while it is open', async () => {
+      renderAt(`/p/${fixture().slug}`)
+      await userEvent.click(await screen.findByRole('button', { name: 'Open full size' }))
+      expect(screen.getByRole('link', { name: 'All projects' }).closest('[inert]')).not.toBeNull()
+      expect(
+        screen.getByRole('slider', { name: 'Compare before and after' }).closest('[inert]'),
+      ).not.toBeNull()
+    })
+
+    test('Escape or Close returns to the page with the demo as it was', async () => {
+      renderAt(`/p/${fixture().slug}`)
+      await userEvent.click(await screen.findByRole('button', { name: 'Open full size' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Add one' }))
+      await userEvent.keyboard('{Escape}')
+      expect(screen.queryByRole('dialog')).toBeNull()
+      expect(screen.getByText('Count 1')).toBeInTheDocument()
+      const open = screen.getByRole('button', { name: 'Open full size' })
+      expect(open).toHaveFocus()
+      await userEvent.click(open)
+      await userEvent.click(screen.getByRole('button', { name: 'Close full size' }))
+      expect(screen.queryByRole('dialog')).toBeNull()
+      expect(screen.getByRole('link', { name: 'All projects' }).closest('[inert]')).toBeNull()
+    })
+  })
+
   test('leaving a project and coming back starts the demo fresh', async () => {
     renderAt(`/p/${fixture().slug}`)
     const add = await screen.findByRole('button', { name: 'Add one' })
@@ -77,6 +158,16 @@ describe('project page', () => {
     await userEvent.click(screen.getByRole('link', { name: 'All projects' }))
     await userEvent.click(await screen.findByRole('link', { name: new RegExp(fixture().title) }))
     expect(await screen.findByText('Count 0')).toBeInTheDocument()
+  })
+
+  test('opening a project from the gallery starts at the top of the page', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    renderAt('/')
+    scrollTo.mockClear()
+    await userEvent.click(await screen.findByRole('link', { name: new RegExp(fixture().title) }))
+    await screen.findByRole('region', { name: 'Before and after' })
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    scrollTo.mockRestore()
   })
 
   test('an unknown project shows the not-found page', () => {
