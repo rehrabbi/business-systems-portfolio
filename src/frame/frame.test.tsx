@@ -1,0 +1,97 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { describe, expect, test } from 'vitest'
+import { App } from '@/App'
+import { projects } from '@/projects/registry'
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  )
+}
+
+const fixture = () => {
+  const p = projects.find((x) => x.slug === 'fixture')
+  if (!p) throw new Error('fixture project missing in test mode')
+  return p
+}
+
+describe('home page', () => {
+  test('lists every project with its client, title and label', async () => {
+    renderAt('/')
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Business Systems Portfolio/ }),
+    ).toBeInTheDocument()
+    for (const p of projects) {
+      const link = await screen.findByRole('link', { name: new RegExp(p.title) })
+      expect(link).toHaveAttribute('href', `/p/${p.slug}`)
+      expect(within(link).getByText(p.client)).toBeInTheDocument()
+      expect(within(link).getByText(p.title)).toBeInTheDocument()
+      const label =
+        p.status === 'real' ? 'Based on a system built for a real company' : 'Concept project'
+      expect(within(link).getByText(label)).toBeInTheDocument()
+    }
+  })
+
+  test('has one email contact button and no other contact', () => {
+    renderAt('/')
+    const email = screen.getByRole('link', { name: 'Email' })
+    expect(email).toHaveAttribute('href', 'mailto:bernardojirehrabbi@gmail.com')
+    expect(screen.queryByRole('link', { name: /messenger/i })).toBeNull()
+  })
+})
+
+describe('project page', () => {
+  test('shows the before-and-after, then the problem story, then the demo', async () => {
+    const p = fixture()
+    renderAt(`/p/${p.slug}`)
+    const compare = await screen.findByRole('region', { name: 'Before and after' })
+    const story = screen.getByRole('region', { name: 'The problem' })
+    const demo = screen.getByRole('region', { name: 'The fix, working' })
+    expect(compare.compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(story.compareDocumentPosition(demo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(story).getByText(p.problem.who)).toBeInTheDocument()
+    expect(within(story).getByText(p.problem.moment)).toBeInTheDocument()
+    expect(within(story).getByText(p.problem.cost)).toBeInTheDocument()
+  })
+
+  test('the compare slider moves with the keyboard', async () => {
+    renderAt(`/p/${fixture().slug}`)
+    const slider = await screen.findByRole('slider', { name: 'Compare before and after' })
+    expect(slider).toHaveAttribute('aria-valuenow', '50')
+    slider.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(Number(slider.getAttribute('aria-valuenow'))).toBeGreaterThan(50)
+  })
+
+  test('leaving a project and coming back starts the demo fresh', async () => {
+    renderAt(`/p/${fixture().slug}`)
+    const add = await screen.findByRole('button', { name: 'Add one' })
+    await userEvent.click(add)
+    expect(screen.getByText('Count 1')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('link', { name: 'All projects' }))
+    await userEvent.click(await screen.findByRole('link', { name: new RegExp(fixture().title) }))
+    expect(await screen.findByText('Count 0')).toBeInTheDocument()
+  })
+
+  test('an unknown project shows the not-found page', () => {
+    renderAt('/p/missing')
+    expect(screen.getByRole('heading', { name: 'Project not found' })).toBeInTheDocument()
+  })
+})
+
+describe('slides', () => {
+  test('a slide renders inside a 1920 by 1080 stage with next and previous', async () => {
+    const p = fixture()
+    renderAt(`/p/${p.slug}/slides/before-after`)
+    const stage = await screen.findByTestId('slide-stage')
+    expect(stage).toHaveStyle({ width: '1920px', height: '1080px' })
+    expect(screen.getByRole('link', { name: 'Next slide' })).toHaveAttribute(
+      'href',
+      `/p/${p.slug}/slides/screen`,
+    )
+  })
+})
