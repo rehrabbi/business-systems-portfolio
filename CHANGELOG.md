@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Changed
+
+- A new design for the site around the projects, called One line. A single vertical line runs down every page: left of it the page is dark and shows each business's mess, right of it the page is light and shows the system that replaced it. On the home page the line cuts the headline and a full-width band for each project, so one drag compares all twelve. On a project page it cuts a large before-and-after, with the story on the dark side and the fix on the light side, followed by the live demo.
+- Instrument Sans is the frame's typeface, condensed for project titles.
+- Each project page links to the previous and next project.
+
 ## [1.0.2] - 2026-12-01
 
 ### Added
@@ -66,7 +74,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Browser tests that load every project page and its slides, scan each page for accessibility problems and check nothing scrolls sideways on a phone.
 - Repository setup: React, Vite, TypeScript and Tailwind CSS; Biome, Lefthook and commitlint; Vitest and Playwright with axe; continuous integration on a self-hosted runner; pull request and issue templates; the design and the build plan in `docs/`.
 
-[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/rehrabbi/business-systems-portfolio/releases/tag/v1.0.0

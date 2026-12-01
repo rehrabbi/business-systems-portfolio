@@ -50,12 +50,36 @@ test('the page never scrolls sideways on a phone', async ({ page }) => {
   }
 })
 
-test('a swipe that starts on the compare box can still scroll the page', async ({ page }) => {
+test('a swipe that starts on the compare picture or the line can still scroll the page', async ({
+  page,
+}) => {
   await page.goto('/p/fixture')
-  const box = page.locator('.compare-box')
+  // The real page, not its dark before copy.
+  const box = page.locator('.ol-after .op-pic')
   await expect(box).toBeVisible()
-  // pan-y hands vertical swipes to the browser; sideways drags still reach the divider.
+  // pan-y hands vertical swipes to the browser; sideways drags still reach the line.
   expect(await box.evaluate((el) => getComputedStyle(el).touchAction)).toBe('pan-y')
+  const grab = page.locator('.ol-grab')
+  expect(await grab.evaluate((el) => getComputedStyle(el).touchAction)).toBe('pan-y')
+})
+
+test('dragging the line on the home page moves it for every band', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a mouse drag; touch is covered by the unit tests')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const handle = page.getByRole('slider', { name: 'Compare before and after' })
+  await expect(handle).toHaveAttribute('aria-valuenow', '46')
+  const box = await handle.boundingBox()
+  if (!box) throw new Error('no handle')
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width / 2 + 288, box.y + box.height / 2, { steps: 6 })
+  await page.mouse.up()
+  // 1440 wide: 288 px is 20 percent.
+  await expect(handle).toHaveAttribute('aria-valuenow', '66')
+  // The dark before copy now reaches further right over the bands.
+  const before = page.locator('.ol-before')
+  await expect.poll(() => before.evaluate((el) => getComputedStyle(el).clipPath)).toContain('34%')
 })
 
 test('on a phone the demo opens full size with no accessibility problems', async ({

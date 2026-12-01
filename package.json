@@ -1,7 +1,7 @@
 {
   "name": "business-systems-portfolio",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.1.0",
   "type": "module",
   "description": "Business Systems Portfolio: twelve business problems and the frontend systems that fix them.",
   "license": "UNLICENSED",
@@ -36,6 +36,7 @@
     "@fontsource-variable/geologica": "^5.3.0",
     "@fontsource-variable/golos-text": "^5.3.0",
     "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
     "@fontsource-variable/lexend": "^5.3.0",
     "@fontsource-variable/martian-mono": "^5.3.0",
     "@fontsource-variable/mulish": "^5.3.0",

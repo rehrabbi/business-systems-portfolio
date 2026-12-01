@@ -1,23 +1,32 @@
 @import "tailwindcss";
-@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/instrument-sans/wdth.css";
 @import "./frame/frame.css";
 
 @theme {
-  --font-frame: "Schibsted Grotesk Variable", system-ui, sans-serif;
-  --color-night: #0f141b;
-  --color-night-2: #161d26;
-  --color-night-3: #1f2833;
-  --color-line: #2a3542;
-  --color-ink: #e6eaee;
-  --color-mute: #8b97a4;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-frame: "Instrument Sans Variable", system-ui, sans-serif;
+  /* The before side: ink. */
+  --color-night: #1b1f24;
+  --color-night-2: #22272e;
+  --color-night-3: #2b3139;
+  --color-line: #353c45;
+  --color-ink: #eceef1;
+  --color-mute: #a7afb9;
+  /* The after side: paper. */
+  --color-paper: #fafbfc;
+  --color-paper-ink: #15181c;
+  --color-paper-mute: #59616b;
+  --color-paper-line: #e1e5ea;
+  /* The line, and every action. */
+  --color-cobalt: #2f54ff;
+  --color-cobalt-deep: #2445e0;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* The registered property lets the compare slider's divider glide with a CSS animation. */
-@property --split {
-  syntax: "<percentage>";
+/* The registered property lets the line glide in with a CSS animation (0 to 100 across the page). */
+@property --line {
+  syntax: "<number>";
   inherits: true;
-  initial-value: 50%;
+  initial-value: 46;
 }
 
 html {
@@ -34,7 +43,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 3px solid var(--color-cobalt);
   outline-offset: 3px;
 }
 
@@ -44,6 +53,7 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

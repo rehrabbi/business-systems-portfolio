@@ -24,25 +24,51 @@ const fixture = () => {
 }
 
 describe('home page', () => {
-  test('lists every project with its client, title and label', async () => {
+  test('lists every project as a band with its client, title, label and fix', async () => {
     renderAt('/')
     expect(
       screen.getByRole('heading', { level: 1, name: /Business Systems Portfolio/ }),
     ).toBeInTheDocument()
-    // The tile's preview is a picture of the demo (hidden from assistive tech); read the caption only.
-    const ignore = '.tile-preview *, script, style'
+    const bands = screen.getByRole('list', { name: 'Projects' })
     for (const p of projects) {
-      const link = await screen.findByRole('link', { name: new RegExp(p.title) })
+      const link = within(bands).getByRole('link', { name: new RegExp(p.title) })
       expect(link).toHaveAttribute('href', `/p/${p.slug}`)
-      expect(within(link).getByText(p.client, { ignore })).toBeInTheDocument()
-      expect(within(link).getByText(p.title, { ignore })).toBeInTheDocument()
+      const band = link.closest('li') as HTMLElement
+      // The band's picture is a still of the demo, hidden from assistive tech; read the words only.
+      const ignore = '.ol-pic *, script, style'
+      expect(within(band).getByText(p.client, { ignore })).toBeInTheDocument()
       const label =
         p.status === 'real' ? 'Based on a system built for a real company' : 'Concept project'
-      expect(within(link).getByText(label, { ignore })).toBeInTheDocument()
+      expect(within(band).getByText(label, { ignore })).toBeInTheDocument()
+      expect(within(band).getByText(p.fix, { ignore })).toBeInTheDocument()
+      expect(band.querySelector('.ol-pic')).toHaveAttribute('aria-hidden', 'true')
     }
   })
 
-  test('a tile loads its preview only when it comes near the screen', async () => {
+  test('one line splits the headline and every band, and moves with the keyboard', async () => {
+    renderAt('/')
+    const lines = screen.getAllByRole('slider', { name: 'Compare before and after' })
+    expect(lines).toHaveLength(1)
+    const line = lines[0] as HTMLElement
+    expect(line).toHaveAttribute('aria-valuenow', '46')
+    line.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(line).toHaveAttribute('aria-valuenow', '48')
+    const page = line.closest('.ol') as HTMLElement
+    expect(page.style.getPropertyValue('--line')).toBe('48')
+    await userEvent.keyboard('{End}')
+    expect(Number(line.getAttribute('aria-valuenow'))).toBeLessThan(80)
+  })
+
+  test('the dark before copy of the page is only a picture: hidden and inert', () => {
+    const { container } = renderAt('/')
+    const before = container.querySelector('.ol-before')
+    expect(before).toHaveAttribute('aria-hidden', 'true')
+    expect(before).toHaveAttribute('inert')
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  })
+
+  test('a band loads its pictures only when it comes near the screen', async () => {
     // An observer that never reports anything in view: no tile is near the screen.
     class NeverInView {
       observe() {}
@@ -58,6 +84,7 @@ describe('home page', () => {
       renderAt('/')
       await screen.findByRole('link', { name: new RegExp(fixture().title) })
       for (const load of loads) expect(load).not.toHaveBeenCalled()
+      expect(document.querySelectorAll('.ol-pic-wait').length).toBeGreaterThan(0)
     } finally {
       for (const load of loads) load.mockRestore()
       vi.unstubAllGlobals()
@@ -77,6 +104,8 @@ describe('project page', () => {
     const p = fixture()
     renderAt(`/p/${p.slug}`)
     const compare = await screen.findByRole('region', { name: 'Before and after' })
+    // The after side names the system, from the project's screen slide.
+    expect(screen.getByRole('heading', { level: 2, name: 'The main screen' })).toBeInTheDocument()
     const story = screen.getByRole('region', { name: 'The problem' })
     const demo = screen.getByRole('region', { name: 'The fix, working' })
     expect(compare.compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -84,27 +113,54 @@ describe('project page', () => {
     expect(within(story).getByText(p.problem.who)).toBeInTheDocument()
     expect(within(story).getByText(p.problem.moment)).toBeInTheDocument()
     expect(within(story).getByText(p.problem.cost)).toBeInTheDocument()
+    // The dark before copy repeats the words as a picture; read the real page.
+    expect(screen.getByText(p.fix, { ignore: '.ol-before *, script, style' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Try the system' })).toHaveAttribute('href', '#demo')
+    expect(screen.getByRole('link', { name: 'Open slides' })).toHaveAttribute(
+      'href',
+      `/p/${p.slug}/slides/before-after`,
+    )
+  })
+
+  test('links to the previous and next projects', async () => {
+    const i = projects.indexOf(fixture())
+    const prev = projects[(i - 1 + projects.length) % projects.length]
+    const next = projects[(i + 1) % projects.length]
+    renderAt(`/p/${fixture().slug}`)
+    await screen.findByRole('region', { name: 'Before and after' })
+    expect(screen.getByRole('link', { name: `Previous ${prev?.client}` })).toHaveAttribute(
+      'href',
+      `/p/${prev?.slug}`,
+    )
+    expect(screen.getByRole('link', { name: `Next ${next?.client}` })).toHaveAttribute(
+      'href',
+      `/p/${next?.slug}`,
+    )
   })
 
   test('the compare slider moves with the keyboard', async () => {
     renderAt(`/p/${fixture().slug}`)
     const slider = await screen.findByRole('slider', { name: 'Compare before and after' })
-    expect(slider).toHaveAttribute('aria-valuenow', '50')
+    expect(slider).toHaveAttribute('aria-valuenow', '46')
     slider.focus()
     await userEvent.keyboard('{ArrowRight}')
-    expect(Number(slider.getAttribute('aria-valuenow'))).toBeGreaterThan(50)
+    expect(Number(slider.getAttribute('aria-valuenow'))).toBeGreaterThan(46)
   })
 
   describe('dragging the compare divider', () => {
-    // jsdom has no layout; give the compare box a 400 px width starting at x = 0.
+    // jsdom has no layout; give the page a 400 px width starting at x = 0. The line is a share of
+    // the page's width, and pressing on the compare picture moves it.
     async function compareBox() {
       renderAt(`/p/${fixture().slug}`)
       const slider = await screen.findByRole('slider', { name: 'Compare before and after' })
-      const box = slider.parentElement as HTMLElement
-      vi.spyOn(box, 'getBoundingClientRect').mockReturnValue({
+      const page = slider.closest('.ol') as HTMLElement
+      vi.spyOn(page, 'getBoundingClientRect').mockReturnValue({
         left: 0,
         width: 400,
       } as DOMRect)
+      const box = screen
+        .getByRole('region', { name: 'Before and after' })
+        .querySelector('.op-pic') as HTMLElement
       return { slider, box }
     }
 
@@ -119,7 +175,7 @@ describe('project page', () => {
       fireEvent.pointerDown(box, { pointerType: 'touch', pointerId: 2, clientX: 300 })
       fireEvent.pointerCancel(box, { pointerType: 'touch', pointerId: 2 })
       fireEvent.pointerMove(box, { pointerType: 'touch', pointerId: 2, clientX: 360 })
-      expect(slider).toHaveAttribute('aria-valuenow', '50')
+      expect(slider).toHaveAttribute('aria-valuenow', '46')
     })
 
     test('a sideways touch drag moves the divider, and a tap moves it too', async () => {
@@ -128,9 +184,12 @@ describe('project page', () => {
       fireEvent.pointerMove(box, { pointerType: 'touch', pointerId: 3, clientX: 300 })
       expect(slider).toHaveAttribute('aria-valuenow', '75')
       fireEvent.pointerUp(box, { pointerType: 'touch', pointerId: 3, clientX: 300 })
-      fireEvent.pointerDown(box, { pointerType: 'touch', pointerId: 4, clientX: 40 })
-      fireEvent.pointerUp(box, { pointerType: 'touch', pointerId: 4, clientX: 40 })
-      expect(slider).toHaveAttribute('aria-valuenow', '10')
+      fireEvent.pointerDown(box, { pointerType: 'touch', pointerId: 4, clientX: 120 })
+      fireEvent.pointerUp(box, { pointerType: 'touch', pointerId: 4, clientX: 120 })
+      expect(slider).toHaveAttribute('aria-valuenow', '30')
+      // The line stays over the picture.
+      fireEvent.pointerDown(box, { pointerType: 'mouse', pointerId: 5, clientX: 4 })
+      expect(Number(slider.getAttribute('aria-valuenow'))).toBeGreaterThan(15)
     })
   })
 
