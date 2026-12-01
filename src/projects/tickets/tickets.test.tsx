@@ -42,7 +42,7 @@ describe('Loop Internet shared queue', () => {
     expect(screen.getByText('10:42:00')).toBeInTheDocument()
     expect(within(group('Past the deadline')).getAllByRole('listitem')).toHaveLength(1)
     expect(within(group('Due in the next 30 minutes')).getAllByRole('listitem')).toHaveLength(4)
-    expect(within(group('Due later')).getAllByRole('listitem')).toHaveLength(4)
+    expect(within(group('Due later')).getAllByRole('listitem')).toHaveLength(3)
     expect(ticketRow('LP-20388')).toHaveTextContent('Charged twice for May')
     expect(ticketRow('LP-20388')).toHaveTextContent('11:00 over')
     expect(ticketRow('LP-20394')).toHaveTextContent('7:00 left')
@@ -51,8 +51,9 @@ describe('Loop Internet shared queue', () => {
     expect(ticketRow('LP-20391')).toHaveTextContent('9:00 left')
     expect(ticketRow('LP-20391')).toHaveTextContent('Rosa Delgado')
     expect(ticketRow('LP-20405')).toHaveTextContent('49 min left')
-    expect(ticketRow('LP-20415')).toHaveTextContent('1 h 42 min left')
-    expect(takeButtons()).toHaveLength(5)
+    expect(ticketRow('LP-20412')).toHaveTextContent('1 h 34 min left')
+    expect(takeButtons()).toHaveLength(4)
+    expect(screen.getByText(/^12 more tickets, due between 12:24 and 12:40./)).toBeInTheDocument()
     expect(filter(/Everyone/)).toHaveTextContent('20')
     expect(filter(/Nobody yet/)).toHaveTextContent('9')
     expect(filter(/Taken/)).toHaveTextContent('11')
@@ -88,7 +89,7 @@ describe('Loop Internet shared queue', () => {
     expect(within(row).queryByRole('button')).not.toBeInTheDocument()
     expect(row).toHaveTextContent('Rosa Delgado')
     expect(within(row).getByRole('img', { name: 'Locked' })).toBeInTheDocument()
-    expect(takeButtons()).toHaveLength(4)
+    expect(takeButtons()).toHaveLength(3)
 
     expect(within(mine()).getByRole('heading', { name: 'Mine, 4' })).toBeInTheDocument()
     const first = within(screen.getByRole('list', { name: 'Locked to you' })).getAllByRole(
@@ -116,9 +117,9 @@ describe('Loop Internet shared queue', () => {
       if (!next) break
       await userEvent.click(next)
     }
-    expect(within(mine()).getByRole('heading', { name: 'Mine, 8' })).toBeInTheDocument()
-    expect(filter(/Nobody yet/)).toHaveTextContent('4')
-    expect(filter(/Taken/)).toHaveTextContent('16')
+    expect(within(mine()).getByRole('heading', { name: 'Mine, 7' })).toBeInTheDocument()
+    expect(filter(/Nobody yet/)).toHaveTextContent('5')
+    expect(filter(/Taken/)).toHaveTextContent('15')
   })
 
   test('the filters show only free or only taken tickets', async () => {
@@ -126,11 +127,11 @@ describe('Loop Internet shared queue', () => {
     await userEvent.click(filter(/Nobody yet/))
     expect(filter(/Nobody yet/)).toHaveAttribute('aria-pressed', 'true')
     expect(filter(/Everyone/)).toHaveAttribute('aria-pressed', 'false')
-    expect(within(queue()).getAllByRole('listitem')).toHaveLength(5)
-    expect(screen.getByText(/^4 more tickets nobody has yet/)).toBeInTheDocument()
+    expect(within(queue()).getAllByRole('listitem')).toHaveLength(4)
+    expect(screen.getByText(/^5 more tickets nobody has yet/)).toBeInTheDocument()
 
     await userEvent.click(takeButtons()[0] as HTMLElement)
-    expect(within(queue()).getAllByRole('listitem')).toHaveLength(4)
+    expect(within(queue()).getAllByRole('listitem')).toHaveLength(3)
 
     await userEvent.click(filter(/Taken/))
     expect(within(queue()).getAllByRole('listitem')).toHaveLength(5)
@@ -138,7 +139,7 @@ describe('Loop Internet shared queue', () => {
     expect(screen.queryByRole('list', { name: 'Past the deadline' })).toBeInTheDocument()
 
     await userEvent.click(filter(/Everyone/))
-    expect(within(queue()).getAllByRole('listitem')).toHaveLength(9)
+    expect(within(queue()).getAllByRole('listitem')).toHaveLength(8)
   })
 
   test('the held outage strip opens its details', async () => {

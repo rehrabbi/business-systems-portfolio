@@ -41,7 +41,7 @@ export interface Ticket {
 
 const at = (h: number, m: number) => h * 60 + m
 
-/** The nine tickets shown in the queue, earliest reply deadline first. */
+/** The eight tickets shown in the queue, earliest reply deadline first. */
 export const TICKETS: Ticket[] = [
   {
     id: 'LP-20388',
@@ -115,19 +115,10 @@ export const TICKETS: Ticket[] = [
     dueMinutes: at(12, 16),
     owner: null,
   },
-  {
-    id: 'LP-20415',
-    subject: 'Technician missed Saturday visit',
-    kind: 'visit, by phone message',
-    customer: 'Fatima Rahal',
-    area: 'Harrow Fields',
-    dueMinutes: at(12, 24),
-    owner: null,
-  },
 ]
 
-/** The eleven tickets below the fold, due between 12:31 and 12:40: four free, seven taken. */
-export const HIDDEN = { total: 11, free: 4, from: '12:31', to: '12:40' }
+/** The twelve tickets below the fold, due between 12:24 and 12:40: five free, seven taken. */
+export const HIDDEN = { total: 12, free: 5, from: '12:24', to: '12:40' }
 
 /**
  * Tickets each person holds in the queue of 20 at 10:42: the 11 taken ones. Rosa's other two
