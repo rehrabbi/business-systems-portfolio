@@ -31,7 +31,16 @@ const module: ProjectModule = {
   Demo,
   slides: [
     { id: 'before-after', title: 'Before and after', render: () => <p>Before and after</p> },
-    { id: 'screen', title: 'The main screen', render: () => <p>The main screen</p> },
+    {
+      id: 'screen',
+      title: 'The main screen',
+      render: () => (
+        <div>
+          <p>The main screen</p>
+          <button type="button">Inside the slide</button>
+        </div>
+      ),
+    },
   ],
 }
 

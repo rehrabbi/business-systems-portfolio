@@ -8,7 +8,7 @@ const SETTLE_MS = 1400
 /**
  * A 1920 x 1080 slide, scaled down to fit the space it is given so nothing is ever cut off.
  * `data-slide-ready` turns true once fonts have loaded and animations have settled, which is when
- * the slide exporter takes its picture.
+ * the slide exporter takes its picture. A slide is a still, so its contents are inert.
  */
 export function SlideStage({ children, fit = true }: { children: ReactNode; fit?: boolean }) {
   const outer = useRef<HTMLDivElement>(null)
@@ -33,12 +33,15 @@ export function SlideStage({ children, fit = true }: { children: ReactNode; fit?
 
   useEffect(() => {
     let live = true
-    const fonts = typeof document !== 'undefined' && document.fonts ? document.fonts.ready : null
-    Promise.resolve(fonts).then(() => {
-      setTimeout(() => {
+    // Read afresh each time: a font that starts loading during the settle time gives a new promise.
+    const fontsReady = () =>
+      Promise.resolve(typeof document !== 'undefined' ? document.fonts?.ready : undefined)
+    fontsReady()
+      .then(() => new Promise((resolve) => setTimeout(resolve, SETTLE_MS)))
+      .then(fontsReady)
+      .then(() => {
         if (live) setReady(true)
-      }, SETTLE_MS)
-    })
+      })
     return () => {
       live = false
     }
@@ -49,6 +52,8 @@ export function SlideStage({ children, fit = true }: { children: ReactNode; fit?
       <div
         data-testid="slide-stage"
         data-slide-ready={ready ? 'true' : 'false'}
+        // A slide is a still picture: nothing in it can be focused or clicked.
+        inert
         className="slide-stage"
         style={{
           width: `${SLIDE_W}px`,

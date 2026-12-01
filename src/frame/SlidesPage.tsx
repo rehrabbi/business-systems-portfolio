@@ -5,6 +5,10 @@ import { NotFound } from './NotFound'
 import { SlideStage } from './SlideStage'
 import { useProjectModule } from './useProjectModule'
 
+const typing = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+
 /**
  * One slide at a time, scaled to fit the window. Arrow keys move between slides. The exporter
  * opens the same address with `?export` to drop the controls and fill a 1920 x 1080 window.
@@ -24,6 +28,8 @@ export function SlidesPage() {
   useEffect(() => {
     if (!project) return
     const onKey = (e: KeyboardEvent) => {
+      // Arrow keys belong to a field being typed in, and to shortcuts with a modifier.
+      if (typing(e.target) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
       if (e.key === 'ArrowRight' && next) navigate(`/p/${project.slug}/slides/${next.id}`)
       if (e.key === 'ArrowLeft' && prev) navigate(`/p/${project.slug}/slides/${prev.id}`)
     }
