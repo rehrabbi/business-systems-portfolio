@@ -10,7 +10,7 @@ function Preview({ project }: { project: Project }) {
   const module = useProjectModule(project)
   const first = module?.slides[0]
   return (
-    <div className="tile-preview" aria-hidden="true" data-brand={project.brand}>
+    <div className="tile-preview" aria-hidden="true" inert data-brand={project.brand}>
       {first ? <SlideStage>{first.render()}</SlideStage> : <div className="tile-preview-wait" />}
     </div>
   )

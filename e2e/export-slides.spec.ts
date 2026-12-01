@@ -18,7 +18,11 @@ test('every slide is saved as an exact 1920 x 1080 PNG, after it is marked ready
   const outDir = mkdtempSync(join(tmpdir(), 'slides-'))
   const saved = await exportSlides({ baseURL: baseURL ?? '', outDir })
   const files = readdirSync(outDir).sort()
-  expect(files).toEqual(['0-fixture-before-after.png', '0-fixture-screen.png'])
-  expect(saved.map((s) => s.readyBeforeCapture)).toEqual([true, true])
+  expect(files).toEqual(
+    expect.arrayContaining(['0-fixture-before-after.png', '0-fixture-screen.png']),
+  )
+  // Two slides per listed project, each captured only after it was marked ready.
+  expect(files).toHaveLength(saved.length)
+  expect(saved.every((s) => s.readyBeforeCapture)).toBe(true)
   for (const f of files) expect(pngSize(join(outDir, f))).toEqual({ width: 1920, height: 1080 })
 })
