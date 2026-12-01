@@ -24,7 +24,7 @@ for (const slug of SLUGS) {
     // Scan the settled screen: entrance motion fades text in, which reads as low contrast mid-way.
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(`/p/${slug}`)
-    await expect(page.locator('h1.project-title')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const demo = page.getByRole('region', { name: 'The fix, working' })
     await expect(demo.locator('.design-canvas')).toBeVisible()
     const results = await new AxeBuilder({ page }).analyze()
@@ -44,7 +44,7 @@ test('no project page scrolls sideways on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 })
   for (const slug of SLUGS) {
     await page.goto(`/p/${slug}`)
-    await expect(page.locator('h1.project-title')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     )
