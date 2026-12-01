@@ -1,574 +1,659 @@
-/* Vialine Pharmacy: clinical and precise. Mint on deep ink, IBM Plex, numbers in Plex Mono. */
+/* Vialine Pharmacy, direction B: the runway. Every rule is scoped under [data-brand="inventory"]. */
 
 [data-brand="inventory"] {
-  --vl-ink: #0d2629;
-  --vl-ink-2: #133539;
-  --vl-paper: #f3f8f6;
-  --vl-card: #ffffff;
-  --vl-line: #d6e4df;
-  --vl-text: #0f2a2c;
-  --vl-mute: #5c7470;
-  --vl-mint: #45c9a0;
-  --vl-mint-deep: #1d8c6b;
-  --vl-amber: #e0a43c;
-  --vl-red: #d9534a;
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
-  color: var(--vl-text);
+  --vr-bg: #f6f7f8;
+  --vr-panel: #ffffff;
+  --vr-ink: #15181c;
+  --vr-mute: #59626d;
+  --vr-grid: #e2e5e9;
+  --vr-now: #c13d1b;
+  --vr-now-soft: #fbe3da;
+  --vr-now-edge: #e7a690;
+  --vr-soon: #9a6512;
+  --vr-soon-soft: #fbeed5;
+  --vr-soon-zone: #fdf6e9;
+  --vr-later: #2f5b8e;
+  --vr-later-soft: #e2ebf6;
+  --vr-btn-edge: #c9ced5;
+  --vr-focus: #2f5b8e;
+  --vr-label-w: 280px;
+  --vr-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --vr-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --vr-sans: "Geist Variable", "Geist", system-ui, sans-serif;
+  --vr-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
 }
 
-[data-brand="inventory"] .vl-mono,
-[data-brand="inventory"] .vl-count {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
+[data-brand="inventory"].vr-fill,
+[data-brand="inventory"] .vr-fill {
+  width: 100%;
+  height: 100%;
 }
 
-.vl-sr {
+/* The 16:10 screen centred in the 16:9 compare box, with the page colour on either side. */
+[data-brand="inventory"].vr-after {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inset: 0;
+  background: var(--vr-bg);
+}
+
+/* ---------- The screen ---------- */
+
+[data-brand="inventory"] .vr {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 64px auto 1fr auto;
+  background: var(--vr-bg);
+  color: var(--vr-ink);
+  font-family: var(--vr-sans);
+  font-size: 16px;
+  line-height: 1.55;
   overflow: hidden;
-  clip-path: inset(50%);
 }
 
-.vl-app {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  min-height: 640px;
-  background: var(--vl-paper);
+[data-brand="inventory"] .vr *,
+[data-brand="inventory"] .vr *::before,
+[data-brand="inventory"] .vr *::after {
+  box-sizing: border-box;
 }
 
-.vl-side {
-  background: var(--vl-ink);
-  color: #d9ece6;
-  padding: 24px 18px;
-  display: grid;
-  align-content: start;
-  gap: 32px;
+[data-brand="inventory"] .vr-top {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--vr-grid);
+  background: var(--vr-panel);
 }
 
-.vl-brand {
+[data-brand="inventory"] .vr-mark {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
 }
 
-/* The mark: a pill split by a line, drawn in brand colours. */
-.vl-mark {
-  width: 26px;
-  height: 14px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--vl-mint) 50%, #e8f6f1 50%);
-  display: grid;
-  place-items: center;
-  transform: rotate(-30deg);
+[data-brand="inventory"] .vr-mark i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 6px solid var(--vr-ink);
+  border-right-color: var(--vr-now);
 }
 
-.vl-mark span {
-  width: 2px;
-  height: 100%;
-  background: var(--vl-ink);
-}
-
-.vl-nav {
-  display: grid;
-  gap: 4px;
-  font-size: 14px;
-}
-
-.vl-nav span {
-  padding: 8px 10px;
-  border-radius: 8px;
-  color: #9fbcb5;
-}
-
-.vl-nav .vl-nav-on {
-  background: var(--vl-ink-2);
-  color: #ffffff;
-  box-shadow: inset 2px 0 0 var(--vl-mint);
-}
-
-.vl-main {
-  padding: 28px 32px;
-  min-width: 0;
-}
-
-.vl-head {
-  margin-bottom: 20px;
-}
-
-.vl-h2 {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.vl-sub {
-  margin: 6px 0 0;
-  color: var(--vl-mute);
-  font-size: 14px;
-}
-
-.vl-h3 {
-  margin: 0 0 12px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.vl-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 24px;
-  align-items: start;
-}
-
-@media (max-width: 900px) {
-  .vl-app {
-    grid-template-columns: 1fr;
-  }
-  .vl-side {
-    grid-auto-flow: column;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 16px;
-  }
-  .vl-nav {
-    display: none;
-  }
-  .vl-main {
-    padding: 20px 16px;
-  }
-  .vl-grid {
-    grid-template-columns: 1fr;
-  }
-  .vl-table {
-    display: block;
-    overflow-x: auto;
-  }
-}
-
-.vl-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--vl-card);
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--vl-line);
-  overflow: hidden;
-  font-size: 14px;
-}
-
-.vl-table thead th {
-  text-align: left;
-  font-weight: 500;
-  color: var(--vl-mute);
-  font-size: 12.5px;
-  padding: 12px 14px;
-  background: #f8fbfa;
-  border-bottom: 1px solid var(--vl-line);
-}
-
-.vl-table td,
-.vl-table tbody th {
-  padding: 12px 14px;
-  text-align: left;
-  vertical-align: middle;
-}
-
-.vl-table tbody tr + tr {
-  border-top: 1px solid #edf3f1;
-}
-
-.vl-product {
-  display: block;
-  font-weight: 500;
-}
-
-.vl-form {
-  display: block;
-  color: var(--vl-mute);
-  font-size: 12.5px;
-  font-weight: 400;
-}
-
-.vl-expiry {
-  display: grid;
-  gap: 6px;
-  min-width: 120px;
-}
-
-.vl-bar {
-  display: block;
-  height: 5px;
-  border-radius: 999px;
-  background: #e8f0ed;
-  overflow: hidden;
-}
-
-.vl-bar-fill {
-  display: block;
-  height: 100%;
-  transform-origin: left;
-  border-radius: inherit;
-}
-
-.vl-bar-mint {
-  background: var(--vl-mint);
-}
-.vl-bar-amber {
-  background: var(--vl-amber);
-}
-.vl-bar-red {
-  background: var(--vl-red);
-}
-
-.vl-table .vl-num {
-  text-align: right;
-}
-
-.vl-table .vl-count {
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.vl-low {
-  display: block;
-  color: #b4422f;
-  font-size: 12px;
-}
-
-.vl-table .vl-row-low .vl-count {
-  color: #b4422f;
-}
-
-.vl-right {
-  display: grid;
-  gap: 20px;
-}
-
-.vl-receive {
-  background: var(--vl-card);
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--vl-line);
-  padding: 18px;
-  display: grid;
-  gap: 12px;
-}
-
-.vl-field {
-  display: grid;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.vl-field select,
-.vl-field input {
-  font: inherit;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--vl-text);
-  padding: 9px 10px;
-  border-radius: 8px;
-  border: 1px solid #c4d6d0;
-  background: #ffffff;
-  transition: border-color 150ms ease;
-}
-
-.vl-field select:focus-visible,
-.vl-field input:focus-visible {
-  outline: 2px solid var(--vl-mint-deep);
-  outline-offset: 1px;
-}
-
-.vl-error {
-  margin: 0;
-  color: #b4422f;
-  font-size: 13px;
-}
-
-.vl-button {
-  font: inherit;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 11px 14px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--vl-ink);
-  color: #ffffff;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    transform 150ms ease;
-}
-
-@media (hover: hover) {
-  .vl-button:hover {
-    background: var(--vl-ink-2);
-  }
-}
-
-.vl-button:active {
-  transform: scale(0.98);
-}
-
-.vl-done {
-  margin: 0;
-  min-height: 20px;
+[data-brand="inventory"] .vr-nav {
   display: flex;
-  align-items: center;
   gap: 6px;
-  color: var(--vl-mint-deep);
-  font-size: 13px;
 }
 
-.vl-alerts ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
+[data-brand="inventory"] .vr-nav span {
+  padding: 7px 13px;
+  border-radius: 6px;
+  color: var(--vr-mute);
+  font-size: 15px;
 }
 
-.vl-alert {
+[data-brand="inventory"] .vr-nav span.vr-on {
+  background: var(--vr-ink);
+  color: #fff;
+}
+
+[data-brand="inventory"] .vr-ctl {
+  margin-left: auto;
   display: flex;
   gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--vl-card);
-  box-shadow: 0 0 0 1px var(--vl-line);
-  font-size: 13px;
+  align-items: center;
+  font-size: 15px;
+  color: var(--vr-mute);
 }
 
-.vl-alert span {
+[data-brand="inventory"] .vr-btn {
+  font: inherit;
+  font-family: var(--vr-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--vr-btn-edge);
+  background: var(--vr-panel);
+  color: var(--vr-ink);
+  cursor: pointer;
+  transition:
+    transform 140ms ease-out,
+    border-color 140ms ease-out,
+    opacity 140ms ease-out;
+}
+
+[data-brand="inventory"] .vr-btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+[data-brand="inventory"] .vr-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+[data-brand="inventory"] .vr-btn:hover:not(:disabled) {
+  border-color: var(--vr-ink);
+}
+
+[data-brand="inventory"] .vr-btn-main {
+  background: var(--vr-ink);
+  color: #fff;
+  border-color: var(--vr-ink);
+}
+
+[data-brand="inventory"] .vr-head {
+  display: grid;
+  grid-template-columns: var(--vr-label-w) minmax(0, 1fr);
+  padding: 28px 40px 0;
+  align-items: end;
+}
+
+[data-brand="inventory"] .vr-head h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+[data-brand="inventory"] .vr-head h2 small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--vr-mute);
+  letter-spacing: 0;
+  margin-top: 6px;
+}
+
+[data-brand="inventory"] .vr-months {
+  position: relative;
+  height: 28px;
+  font-family: var(--vr-mono);
+  font-size: 13px;
+  color: var(--vr-mute);
+}
+
+[data-brand="inventory"] .vr-months span {
+  position: absolute;
+  bottom: 6px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: left 700ms var(--vr-ease-move);
+}
+
+/* The runway grid: product labels on the left, one lane each on the right. */
+[data-brand="inventory"] .vr-grid {
+  position: relative;
+  margin: 0 40px;
+  display: grid;
+  grid-template-columns: var(--vr-label-w) minmax(0, 1fr);
+  background: var(--vr-panel);
+  border: 1px solid var(--vr-grid);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+[data-brand="inventory"] .vr-zones {
+  position: absolute;
+  left: var(--vr-label-w);
+  right: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+[data-brand="inventory"] .vr-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+[data-brand="inventory"] .vr-zone-now {
+  background: var(--vr-now-soft);
+  border-right: 1px dashed var(--vr-now-edge);
+}
+
+[data-brand="inventory"] .vr-zone-soon {
+  background: var(--vr-soon-zone);
+}
+
+[data-brand="inventory"] .vr-zone b {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--vr-now);
+}
+
+[data-brand="inventory"] .vr-zone-soon b {
+  color: var(--vr-soon);
+}
+
+[data-brand="inventory"] .vr-today {
+  position: absolute;
+  left: var(--vr-label-w);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--vr-ink);
+  z-index: 2;
+}
+
+[data-brand="inventory"] .vr-today-label {
+  position: absolute;
+  bottom: 10px;
+  left: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-brand="inventory"] .vr-row {
+  display: contents;
+}
+
+[data-brand="inventory"] .vr-label {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 2px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--vr-grid);
+  border-right: 1px solid var(--vr-grid);
+  background: var(--vr-panel);
 }
 
-.vl-alert strong {
+[data-brand="inventory"] .vr-label b {
+  font-weight: 600;
+  font-size: 15.5px;
+}
+
+[data-brand="inventory"] .vr-label span {
+  font-size: 13.5px;
+  color: var(--vr-mute);
+}
+
+[data-brand="inventory"] .vr-label span.vr-low {
+  color: var(--vr-now);
   font-weight: 500;
 }
 
-.vl-alert-red svg {
-  color: var(--vl-red);
-}
-.vl-alert-amber svg {
-  color: var(--vl-amber);
-}
-.vl-alert-red > span > span {
-  color: #b4422f;
-}
-.vl-alert-amber > span > span {
-  color: #8a6115;
+[data-brand="inventory"] .vr-lane {
+  position: relative;
+  min-height: 66px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--vr-grid);
 }
 
-/* The before: a spreadsheet nobody trusts. */
-.vl-before-wrap {
-  height: 100%;
-  background: #e9ecef;
+[data-brand="inventory"] .vr-row-last .vr-label,
+[data-brand="inventory"] .vr-row-last .vr-lane {
+  border-bottom: 0;
+}
+
+/* One batch: a pill at its expiry date, coloured by how soon that is. */
+[data-brand="inventory"] .vr-pill {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  height: 34px;
+  margin-top: -17px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--vr-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  border: 1.5px solid var(--vr-later);
+  border-left-width: 4px;
+  border-radius: 2px 6px 6px 2px;
+  background: var(--vr-later-soft);
+  color: var(--vr-ink);
+  transition:
+    left 700ms var(--vr-ease-move),
+    background-color 300ms ease-out,
+    border-color 300ms ease-out,
+    color 300ms ease-out;
+}
+
+[data-brand="inventory"] .vr-pill b {
+  font-family: var(--vr-sans);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+[data-brand="inventory"] .vr-pill-soon {
+  border-color: var(--vr-soon);
+  background: var(--vr-soon-soft);
+}
+
+[data-brand="inventory"] .vr-pill-now {
+  border-color: var(--vr-now);
+  background: var(--vr-now-soft);
+}
+
+[data-brand="inventory"] .vr-pill-gone {
+  border-color: var(--vr-ink);
+  background: var(--vr-ink);
+  color: #fff;
+}
+
+[data-brand="inventory"] .vr-pill-sel {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px var(--vr-now);
+}
+
+[data-brand="inventory"] .vr-pill-enter {
+  animation: vr-in 900ms var(--vr-ease-out) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+@keyframes vr-in {
+  from {
+    transform: translateX(160px);
+    opacity: 0;
+  }
+}
+
+[data-brand="inventory"] .vr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[data-brand="inventory"] .vr-foot {
   display: grid;
-  place-items: center;
-  padding: 3%;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+  padding: 22px 40px 28px;
 }
 
-.vl-sheet {
+[data-brand="inventory"] .vr-foot p {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+[data-brand="inventory"] .vr-foot p b {
+  font-weight: 600;
+}
+
+/* ---------- The before: a spreadsheet nobody trusts ---------- */
+
+[data-brand="inventory"].vr-before,
+[data-brand="inventory"] .vr-before {
+  width: 100%;
+  height: 100%;
+  background: #e9ebee;
+}
+
+[data-brand="inventory"] .vr-xl {
+  position: relative;
   margin: 0;
   width: 100%;
-  background: #ffffff;
-  font-family: Calibri, "Segoe UI", Arial, sans-serif;
-  font-size: 13px;
-  color: #222;
-  box-shadow: 0 12px 40px rgb(0 0 0 / 0.18);
+  height: 100%;
+  display: grid;
+  grid-template-rows: 44px 40px 38px 1fr 34px;
+  background: #fff;
+  color: #1f1f1f;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 17px;
+  overflow: hidden;
 }
 
-.vl-sheet-bar {
+[data-brand="inventory"] .vr-xl-title {
   display: flex;
-  justify-content: space-between;
-  padding: 8px 12px;
-  background: #217346;
+  align-items: center;
+  gap: 18px;
+  padding: 0 18px;
+  background: #1f6e43;
   color: #fff;
-  font-size: 12px;
+  font-size: 16px;
 }
 
-.vl-sheet-warn {
-  opacity: 0.85;
+[data-brand="inventory"] .vr-xl-dots {
+  display: inline-flex;
+  gap: 7px;
 }
 
-.vl-sheet-grid {
+[data-brand="inventory"] .vr-xl-dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+}
+
+[data-brand="inventory"] .vr-xl-warn {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #fbe08a;
+  color: #4a3500;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+[data-brand="inventory"] .vr-xl-menu {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 0 12px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #d4d4d4;
+  font-size: 15px;
+  color: #3b3b3b;
+}
+
+[data-brand="inventory"] .vr-xl-menu span {
+  padding: 0 12px 9px;
+}
+
+[data-brand="inventory"] .vr-xl-menu .vr-xl-menu-on {
+  color: #1f6e43;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 #1f6e43;
+}
+
+[data-brand="inventory"] .vr-xl-formula {
+  display: grid;
+  grid-template-columns: 90px 44px minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid #d4d4d4;
+  font-size: 16px;
+}
+
+[data-brand="inventory"] .vr-xl-ref {
+  padding: 0 12px;
+  border-right: 1px solid #d4d4d4;
+}
+
+[data-brand="inventory"] .vr-xl-fx {
+  text-align: center;
+  font-style: italic;
+  color: #6b6b6b;
+  border-right: 1px solid #d4d4d4;
+}
+
+[data-brand="inventory"] .vr-xl-expr {
+  padding: 0 12px;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+[data-brand="inventory"] .vr-xl-grid {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
+  align-self: start;
 }
 
-.vl-sheet .vl-sheet-grid th,
-.vl-sheet .vl-sheet-grid td {
-  border: 1px solid #d4d4d4;
-  padding: 5px 7px;
-  height: 26px;
+[data-brand="inventory"] .vr-xl-grid th,
+[data-brand="inventory"] .vr-xl-grid td {
+  height: 33px;
+  padding: 0 10px;
+  border: 1px solid #dcdcdc;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
 }
 
-.vl-sheet .vl-sheet-grid th {
+[data-brand="inventory"] .vr-xl-grid th {
+  width: 52px;
   background: #f3f3f3;
-  color: #666;
+  color: #555;
   font-weight: 400;
-  width: 34px;
+  font-size: 14px;
+  text-align: center;
 }
 
-.vl-sheet .vl-sheet-labels td {
+[data-brand="inventory"] .vr-xl-grid thead th:nth-child(2) {
+  width: 250px;
+}
+
+[data-brand="inventory"] .vr-xl-grid thead th:nth-child(3) {
+  width: 130px;
+}
+
+[data-brand="inventory"] .vr-xl-grid thead th:nth-child(4),
+[data-brand="inventory"] .vr-xl-grid thead th:nth-child(5),
+[data-brand="inventory"] .vr-xl-grid thead th:nth-child(6) {
+  width: 130px;
+}
+
+[data-brand="inventory"] .vr-xl-grid thead th:nth-child(7) {
+  width: 330px;
+}
+
+[data-brand="inventory"] .vr-xl-grid .vr-xl-col-on {
+  background: #d6e9dc;
+  color: #1f6e43;
   font-weight: 700;
-  background: #fafafa;
 }
 
-.vl-sheet-bad {
-  background: #fde2df;
-  color: #a12a1c;
+[data-brand="inventory"] .vr-xl-labels td {
+  font-weight: 700;
+  background: #f7f7f2;
 }
 
-.vl-sheet-maybe {
-  background: #fff4c2;
+[data-brand="inventory"] .vr-xl-grid td.vr-xl-bad {
+  color: #c4141b;
+  font-weight: 700;
 }
 
-/* The after, at a glance. */
-.vl-after {
-  height: 100%;
-  background: var(--vl-paper);
-  padding: 3% 3.5%;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 16px;
-  overflow: hidden;
+[data-brand="inventory"] .vr-xl-grid td.vr-xl-maybe {
+  background: #fff3b0;
 }
 
-.vl-after-head .vl-brand {
-  color: var(--vl-ink);
-}
-.vl-after-head .vl-mark span {
-  background: var(--vl-paper);
+[data-brand="inventory"] .vr-xl-grid td.vr-xl-fill {
+  background: #ffd9a8;
 }
 
-.vl-after-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 16px;
-  align-items: start;
+[data-brand="inventory"] .vr-xl-grid td.vr-xl-active {
+  outline: 2.5px solid #1f6e43;
+  outline-offset: -2px;
 }
 
-@media (max-width: 700px) {
-  .vl-after-body {
-    grid-template-columns: 1fr;
-  }
-  .vl-after .vl-alerts {
-    display: none;
-  }
+[data-brand="inventory"] .vr-xl-note {
+  position: absolute;
+  left: 560px;
+  top: 600px;
+  width: 300px;
+  padding: 12px 14px;
+  background: #fff7c2;
+  border: 1px solid #d8c86a;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
+  font-size: 15px;
+  line-height: 1.4;
+  transform: rotate(-1deg);
 }
 
-/* Slides: 1920 x 1080 compositions on a deep-ink backdrop. */
-.vl-slide {
+[data-brand="inventory"] .vr-xl-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 0 0 60px;
+  background: #f3f3f3;
+  border-top: 1px solid #d4d4d4;
+  font-size: 14px;
+}
+
+[data-brand="inventory"] .vr-xl-tabs span {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  color: #444;
+}
+
+[data-brand="inventory"] .vr-xl-tabs .vr-xl-tab-on {
+  background: #fff;
+  color: #1f6e43;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 #1f6e43;
+}
+
+/* ---------- Slides ---------- */
+
+[data-brand="inventory"].vr-slide {
   width: 1920px;
   height: 1080px;
-  background:
-    radial-gradient(1200px 700px at 85% 10%, rgb(69 201 160 / 0.18), transparent 60%), var(--vl-ink);
   display: grid;
-  place-items: center;
+  grid-template-columns: repeat(2, 860px);
+  justify-content: center;
+  align-content: center;
+  gap: 60px;
+  background: #15181c;
+  font-family: var(--vr-sans);
 }
 
-.vl-slide-window {
-  width: 1480px;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 60px 140px rgb(0 0 0 / 0.45);
-  zoom: 1.12;
+[data-brand="inventory"] .vr-slide-half {
+  display: grid;
+  gap: 18px;
 }
 
-.vl-slide-split {
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  padding: 96px;
-  place-items: stretch;
+[data-brand="inventory"] .vr-slide-tag {
+  color: #c9d0d8;
+  font-size: 22px;
+  font-weight: 500;
 }
 
-.vl-slide-half {
+[data-brand="inventory"] .vr-slide-box {
   position: relative;
-  border-radius: 20px;
   overflow: hidden;
-  background: #e9ecef;
-  box-shadow: 0 50px 120px rgb(0 0 0 / 0.4);
+  border-radius: 12px;
+  box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.7);
 }
 
-.vl-slide-half > :not(.vl-slide-tag) {
-  height: 100%;
+@media (prefers-reduced-motion: reduce) {
+  [data-brand="inventory"] .vr-pill,
+  [data-brand="inventory"] .vr-months span,
+  [data-brand="inventory"] .vr-btn {
+    transition: none;
+  }
+
+  [data-brand="inventory"] .vr-pill-enter {
+    animation: none;
+  }
 }
 
-.vl-slide-after {
-  background: var(--vl-paper);
-}
-
-.vl-slide-tag {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 1;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--vl-ink);
-  color: #fff;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.vl-slide-after .vl-slide-tag {
-  left: auto;
-  right: 20px;
-  background: var(--vl-mint);
-  color: var(--vl-ink);
-}
-
-.vl-slide-split .vl-sheet {
-  font-size: 17px;
-}
-.vl-slide-split .vl-sheet .vl-sheet-grid th,
-.vl-slide-split .vl-sheet .vl-sheet-grid td {
-  height: 38px;
-}
-.vl-slide-split .vl-before-wrap,
-.vl-slide-half > .vl-sheet {
-  padding: 0;
-}
-.vl-slide-half .vl-sheet {
-  margin-top: 90px;
-}
-.vl-slide-half .vl-after {
-  padding-top: 90px;
-}
-
-.vl-slide-focus {
-  grid-template-columns: 480px 1fr;
-  gap: 48px;
-  padding: 0 110px;
-  place-items: center stretch;
-}
-
-.vl-slide-card {
-  background: var(--vl-paper);
-  border-radius: 20px;
-  padding: 36px;
-  box-shadow: 0 50px 120px rgb(0 0 0 / 0.4);
-  display: grid;
-  gap: 28px;
-  zoom: 1.25;
-}
-
-.vl-slide-card .vl-brand {
-  color: var(--vl-ink);
-  font-size: 18px;
-}
-.vl-slide-card .vl-mark span {
-  background: var(--vl-paper);
-}
-.vl-slide-card-wide {
-  zoom: 1.1;
+/* Focus rules last, with a higher-specificity prefix. */
+[data-brand="inventory"] .vr .vr-btn:focus-visible {
+  outline: 3px solid var(--vr-focus);
+  outline-offset: 2px;
+  transition: none;
 }

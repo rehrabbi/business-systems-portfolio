@@ -12,8 +12,8 @@ export const inventoryProject: Project = {
       'Counting day, when Monday and Thursday counts disagree, nobody knows which is right, and an expired box gets sold because it was never flagged.',
     cost: 'Hours of recounting every week, sales lost to phantom stock, and expired medicine reaching a customer.',
   },
-  fix: 'An inventory system that tracks every batch with its expiry, updates stock the moment a delivery is received, and warns before a batch expires or runs low.',
+  fix: 'An expiry runway that places every batch on the calendar where it expires, so the stock to sell first is always on the left.',
   brand: 'inventory',
-  accent: '#45c9a0',
+  accent: '#e0603e',
   load: () => import('./module').then((m) => m.default),
 }

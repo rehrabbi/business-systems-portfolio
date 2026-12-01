@@ -1,48 +1,84 @@
-import '@fontsource/ibm-plex-sans/400.css'
-import '@fontsource/ibm-plex-sans/500.css'
-import '@fontsource/ibm-plex-sans/600.css'
-import '@fontsource/ibm-plex-mono/400.css'
-import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
 import './theme.css'
+import type { ReactNode } from 'react'
+import { DesignCanvas, SCREEN_H, SCREEN_W, ScreenSlide } from '../shared/DesignCanvas'
 import type { ProjectModule } from '../types'
-import { Before } from './Before'
-import { SEED } from './data'
-import { AlertList, Brand, InventoryApp, StockTable } from './InventoryApp'
+import { Before as Sheet } from './Before'
+import { RunwayApp, RunwayScreen } from './Runway'
 
-function After() {
+/** The spreadsheet is drawn at 16:9, the shape of the before-and-after box. */
+const SHEET_W = 1440
+const SHEET_H = 810
+
+function Before() {
   return (
-    <div className="vl-after" data-brand="inventory">
-      <div className="vl-after-head">
-        <Brand />
+    <DesignCanvas fill="contain" width={SHEET_W} height={SHEET_H}>
+      <div data-brand="inventory" className="vr-before">
+        <Sheet />
       </div>
-      <div className="vl-after-body">
-        <StockTable batches={SEED} />
-        <AlertList batches={SEED} />
-      </div>
-    </div>
+    </DesignCanvas>
   )
 }
 
-function BeforeView() {
+function After() {
   return (
-    <div data-brand="inventory" className="vl-before-wrap">
-      <Before />
+    <div data-brand="inventory" className="vr-after">
+      <DesignCanvas fill="contain">
+        <div className="vr-fill">
+          <RunwayScreen />
+        </div>
+      </DesignCanvas>
     </div>
   )
 }
 
 function Demo() {
   return (
-    <div data-brand="inventory">
-      <InventoryApp />
+    <DesignCanvas label="Expiry runway, working demo">
+      <div data-brand="inventory" className="vr-fill">
+        <RunwayApp />
+      </div>
+    </DesignCanvas>
+  )
+}
+
+/** A fixed-size picture for the slides, which scale the whole 1920 x 1080 stage themselves. */
+function Fitted({
+  children,
+  width,
+  height,
+  box,
+}: {
+  children: ReactNode
+  width: number
+  height: number
+  box: { w: number; h: number }
+}) {
+  const scale = Math.min(box.w / width, box.h / height)
+  return (
+    <div className="vr-slide-box" style={{ width: box.w, height: box.h }}>
+      <div
+        style={{
+          position: 'absolute',
+          width,
+          height,
+          left: (box.w - width * scale) / 2,
+          top: (box.h - height * scale) / 2,
+          transform: `scale(${scale})`,
+          transformOrigin: '0 0',
+        }}
+      >
+        {children}
+      </div>
     </div>
   )
 }
 
-const received = SEED.map((b) => (b.batch === 'AMX-2405' ? { ...b, onHand: 36 } : b))
+const BOX = { w: 860, h: 538 }
 
 const module: ProjectModule = {
-  Before: BeforeView,
+  Before,
   After,
   Demo,
   slides: [
@@ -50,42 +86,35 @@ const module: ProjectModule = {
       id: 'before-after',
       title: 'Before and after',
       render: () => (
-        <div className="vl-slide vl-slide-split" data-brand="inventory">
-          <div className="vl-slide-half">
-            <span className="vl-slide-tag">Before</span>
-            <Before />
+        <div className="vr-slide" data-brand="inventory">
+          <div className="vr-slide-half">
+            <span className="vr-slide-tag">Before</span>
+            <Fitted width={SHEET_W} height={SHEET_H} box={BOX}>
+              <div className="vr-before">
+                <Sheet />
+              </div>
+            </Fitted>
           </div>
-          <div className="vl-slide-half vl-slide-after">
-            <span className="vl-slide-tag">After</span>
-            <After />
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: 'stock',
-      title: 'Stock by batch and expiry',
-      render: () => (
-        <div className="vl-slide" data-brand="inventory">
-          <div className="vl-slide-window">
-            <InventoryApp />
+          <div className="vr-slide-half">
+            <span className="vr-slide-tag">After</span>
+            <Fitted width={SCREEN_W} height={SCREEN_H} box={BOX}>
+              <div className="vr-fill">
+                <RunwayScreen />
+              </div>
+            </Fitted>
           </div>
         </div>
       ),
     },
     {
-      id: 'alerts',
-      title: 'Alerts before it is too late',
+      id: 'screen',
+      title: 'The runway',
       render: () => (
-        <div className="vl-slide vl-slide-focus" data-brand="inventory">
-          <div className="vl-slide-card">
-            <Brand />
-            <AlertList batches={received} />
+        <ScreenSlide backdrop="#15181c">
+          <div data-brand="inventory" className="vr-fill">
+            <RunwayScreen />
           </div>
-          <div className="vl-slide-card vl-slide-card-wide">
-            <StockTable batches={received} />
-          </div>
-        </div>
+        </ScreenSlide>
       ),
     },
   ],
