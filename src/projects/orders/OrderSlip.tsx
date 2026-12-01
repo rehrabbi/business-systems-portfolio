@@ -4,6 +4,7 @@ import {
   firstName,
   type Message,
   money,
+  NEXT_FIRING,
   PACK_BY,
   POSTAGE,
   PRODUCT_IDS,
@@ -159,7 +160,7 @@ export function OrderSlip({ state, onQty, onMake, onNext }: SlipProps) {
             <b>Sold out, offer another glaze</b>
             <span>
               The last {p.name.toLowerCase()} went to {lastBuyer(state, m.item) ?? 'another buyer'}.
-              Offer the celadon vase at $135, or one from the 19 June firing.
+              Offer {p.instead}, or one from the {NEXT_FIRING.day} firing.
             </span>
           </div>
           <button type="button" className="ka-btn main wide" disabled>

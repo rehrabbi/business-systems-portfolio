@@ -17,20 +17,44 @@ export interface Product {
   many: string
   price: number
   sub: string
+  /** What to offer when it runs out, as "a celadon vase at $135". */
+  instead: string
 }
+
+/** The next firing, when every piece is made again, and the day it can post. */
+export const NEXT_FIRING = { day: '20 June', posts: '22 June' }
 
 export const PRODUCT_IDS: ProductId[] = ['mug', 'vase', 'bowl', 'plate']
 
 export const PRODUCTS: Record<ProductId, Product> = {
-  mug: { name: 'Speckled mug', many: 'speckled mugs', price: 28, sub: '350 ml, tenmoku rim' },
+  mug: {
+    name: 'Speckled mug',
+    many: 'speckled mugs',
+    price: 28,
+    sub: '350 ml, tenmoku rim',
+    instead: 'a plain white mug at $24',
+  },
   vase: {
     name: 'Ash glaze vase',
     many: 'ash glaze vases',
     price: 145,
     sub: '31 cm, one of a kind',
+    instead: 'a celadon vase at $135',
   },
-  bowl: { name: 'Moss bowl set', many: 'moss bowl sets', price: 96, sub: 'Four nesting bowls' },
-  plate: { name: 'Salt plate', many: 'salt plates', price: 42, sub: '27 cm, salt fired' },
+  bowl: {
+    name: 'Moss bowl set',
+    many: 'moss bowl sets',
+    price: 96,
+    sub: 'Four nesting bowls',
+    instead: 'a pair of moss bowls at $52',
+  },
+  plate: {
+    name: 'Salt plate',
+    many: 'salt plates',
+    price: 42,
+    sub: '27 cm, salt fired',
+    instead: 'a salt side plate at $30',
+  },
 }
 
 /** Pieces free to sell on every channel at the start of the day. */

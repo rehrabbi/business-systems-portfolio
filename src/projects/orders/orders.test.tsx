@@ -2,6 +2,8 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, test } from 'vitest'
 import { ordersProject } from '.'
+import { MESSAGES } from './data'
+import { initialState, replyFor } from './inbox'
 
 async function demo() {
   const { Demo } = await ordersProject.load()
@@ -83,6 +85,21 @@ describe('Kiln & Clay one inbox', () => {
     expect(within(slip()).getByText(/went to Hollis Grant/)).toBeInTheDocument()
     expect(within(slip()).getByRole('button', { name: 'Make order' })).toBeDisabled()
     expect(screen.getByText(/the last ash glaze vase has just gone/)).toBeInTheDocument()
+    expect(within(slip()).getByText(/from the 20 June firing/)).toBeInTheDocument()
+  })
+
+  test('the sold-out reply names the piece that ran out and the same next firing', () => {
+    const state = initialState()
+    state.stock.mug = 0
+    const wren = MESSAGES.find((m) => m.id === 'wren')
+    if (!wren) throw new Error('wren missing')
+    const reply = replyFor(state, { ...wren, order: undefined })
+    expect(reply).toMatch(/the last speckled mug has just gone/)
+    expect(reply).not.toMatch(/vase/)
+    state.stock.vase = 0
+    const vase = MESSAGES.find((m) => m.item === 'vase' && !m.order)
+    if (!vase) throw new Error('vase message missing')
+    expect(replyFor(state, vase)).toMatch(/kiln on 20 June/)
   })
 
   test('a question leaves the slip empty', async () => {
