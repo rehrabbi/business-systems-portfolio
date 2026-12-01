@@ -1,0 +1,782 @@
+/*
+ * Brightwell Supply: the live price sheet. Ink black on printed-sheet white, set dense like a
+ * trade catalogue, with one safety-yellow highlighter for prices that moved. Archivo for prices
+ * and headings, Archivo Narrow for codes and pack sizes.
+ */
+
+[data-brand="partner-prices"] {
+  --pp-paper: #ffffff;
+  --pp-ink: #141414;
+  --pp-soft: #4f4f4f;
+  --pp-rule: #cdcdcd;
+  --pp-rule-2: #e7e7e7;
+  --pp-hl: #ffd60a;
+  --pp-bar-mute: #c9c9c9;
+  --pp-bar-line: #6a6a6a;
+  --pp-focus: #ffd60a;
+  /* The old PDF and its viewer. */
+  --pp-b-chrome: #323639;
+  --pp-b-desk: #525659;
+  --pp-b-paper: #fbfaf6;
+  --pp-b-grey: #d9d9d9;
+  --pp-b-pen: #1d3f9a;
+  --pp-b-red: #b3261e;
+  --pp-font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --pp-narrow: "Archivo Narrow Variable", "Archivo Narrow", "Arial Narrow", sans-serif;
+}
+
+[data-brand="partner-prices"] .pp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+
+[data-brand="partner-prices"] .pp-fill {
+  position: absolute;
+  inset: 0;
+}
+
+[data-brand="partner-prices"] .pp-fill > .design-canvas {
+  background: var(--pp-ink);
+}
+
+[data-brand="partner-prices"] .pp-still {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Before: the February PDF in a viewer ---------- */
+
+[data-brand="partner-prices"] .pp-b {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 56px minmax(0, 1fr);
+  background: var(--pp-b-desk);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1a1a1a;
+  overflow: hidden;
+  text-align: left;
+}
+
+[data-brand="partner-prices"] .pp-b-tool {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 22px;
+  background: var(--pp-b-chrome);
+  color: #f1f1f1;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  font-size: 15px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+[data-brand="partner-prices"] .pp-b-file {
+  flex: 1;
+  white-space: nowrap;
+}
+
+[data-brand="partner-prices"] .pp-b-mid,
+[data-brand="partner-prices"] .pp-b-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-brand="partner-prices"] .pp-b-mid {
+  flex: 1;
+  justify-content: center;
+}
+
+[data-brand="partner-prices"] .pp-b-right {
+  flex: 1;
+  justify-content: flex-end;
+  gap: 22px;
+}
+
+[data-brand="partner-prices"] .pp-b-box {
+  background: #191b1c;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+[data-brand="partner-prices"] .pp-b-sep {
+  width: 1px;
+  height: 20px;
+  background: #6b6f72;
+  margin: 0 8px;
+}
+
+[data-brand="partner-prices"] .pp-b-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+[data-brand="partner-prices"] .pp-b-view {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding-top: 26px;
+}
+
+/* A scrollbar, as if the reader is still on page 1. */
+[data-brand="partner-prices"] .pp-b-view::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 8px;
+  width: 8px;
+  height: 170px;
+  border-radius: 4px;
+  background: #8b8f92;
+}
+
+[data-brand="partner-prices"] .pp-b-page {
+  position: relative;
+  width: 1000px;
+  height: 1400px;
+  flex: none;
+  background: var(--pp-b-paper);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.45);
+  padding: 60px 72px;
+  font-size: 18px;
+}
+
+[data-brand="partner-prices"] .pp-b-page p {
+  margin: 0;
+}
+
+[data-brand="partner-prices"] .pp-b-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 14px;
+  border-bottom: 3px double #333;
+}
+
+[data-brand="partner-prices"] .pp-b-co {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #22336b;
+  line-height: 1.1;
+}
+
+[data-brand="partner-prices"] .pp-b-addr,
+[data-brand="partner-prices"] .pp-b-ref {
+  font-size: 16px;
+  color: #444;
+}
+
+[data-brand="partner-prices"] .pp-b-valid {
+  position: relative;
+  margin-top: 18px;
+  width: max-content;
+}
+
+[data-brand="partner-prices"] .pp-b-valid p {
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--pp-b-red);
+}
+
+[data-brand="partner-prices"] .pp-b-valid small {
+  font-size: 14px;
+  color: #555;
+  font-style: italic;
+}
+
+[data-brand="partner-prices"] .pp-b-terms {
+  margin-top: 12px;
+  font-size: 15px;
+  font-style: italic;
+  color: #333;
+  max-width: 640px;
+}
+
+[data-brand="partner-prices"] .pp-b-table {
+  margin-top: 18px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+[data-brand="partner-prices"] .pp-b-table th,
+[data-brand="partner-prices"] .pp-b-table td {
+  border: 1px solid #9c9c9c;
+  padding: 5px 10px;
+  text-align: left;
+}
+
+[data-brand="partner-prices"] .pp-b-table th {
+  background: var(--pp-b-grey);
+  font-weight: 700;
+}
+
+[data-brand="partner-prices"] .pp-b-group td {
+  background: #eeeeee;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+[data-brand="partner-prices"] .pp-b-price {
+  width: 110px;
+  position: relative;
+}
+
+[data-brand="partner-prices"] .pp-b-table td.pp-b-price {
+  text-align: right;
+}
+
+/* Rings drawn round the date and round one price. */
+[data-brand="partner-prices"] .pp-b-ring {
+  position: absolute;
+  right: -18px;
+  top: -14px;
+  width: 116px;
+  height: 58px;
+  overflow: visible;
+}
+
+[data-brand="partner-prices"] .pp-b-valid .pp-b-ring-date {
+  left: -44px;
+  right: auto;
+  top: -22px;
+  width: calc(100% + 96px);
+  height: 82px;
+}
+
+[data-brand="partner-prices"] .pp-b-ring path,
+[data-brand="partner-prices"] .pp-b-arrow path {
+  fill: none;
+  stroke: var(--pp-b-pen);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-brand="partner-prices"] .pp-b-pageno {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+
+/* Pen notes, written over the PDF with a stylus. */
+[data-brand="partner-prices"] .pp-b-pen {
+  position: absolute;
+  font-family: "Caveat Variable", "Caveat", cursive;
+  color: var(--pp-b-pen);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+[data-brand="partner-prices"] .pp-b-page .pp-b-pen-top {
+  top: 138px;
+  left: 420px;
+  font-size: 38px;
+  transform: rotate(-5deg);
+}
+
+[data-brand="partner-prices"] .pp-b-page .pp-b-pen-side {
+  top: 560px;
+  right: -260px;
+  width: 280px;
+  font-size: 34px;
+  transform: rotate(-6deg);
+  background: #fff7a8;
+  padding: 16px 18px;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+}
+
+[data-brand="partner-prices"] .pp-b-arrow {
+  position: absolute;
+  top: 676px;
+  right: -6px;
+  width: 140px;
+  height: 80px;
+  overflow: visible;
+}
+
+/* ---------- The sheet ---------- */
+
+[data-brand="partner-prices"] .pp-app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--pp-paper);
+  color: var(--pp-ink);
+  font-family: var(--pp-font);
+  font-size: 16px;
+  line-height: 1.55;
+  display: grid;
+  grid-template-rows: 60px minmax(0, 1fr);
+  text-align: left;
+}
+
+[data-brand="partner-prices"] .pp-bar {
+  background: var(--pp-ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 48px;
+}
+
+[data-brand="partner-prices"] .pp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* The mark: a disc with a quarter lit in highlighter yellow. */
+[data-brand="partner-prices"] .pp-brand i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: conic-gradient(#fff 0 75%, var(--pp-hl) 0);
+}
+
+[data-brand="partner-prices"] .pp-nav {
+  display: flex;
+  gap: 24px;
+  font-size: 15px;
+}
+
+[data-brand="partner-prices"] .pp-nav span {
+  color: var(--pp-bar-mute);
+  padding: 18px 0 16px;
+  border-bottom: 2px solid transparent;
+}
+
+[data-brand="partner-prices"] .pp-nav span.pp-on {
+  color: #fff;
+  border-color: #fff;
+  font-weight: 600;
+}
+
+[data-brand="partner-prices"] .pp-tier {
+  margin-left: auto;
+  border: 0;
+  padding: 0;
+  margin-right: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+[data-brand="partner-prices"] .pp-tier > span {
+  color: var(--pp-bar-mute);
+  font-size: 15px;
+  margin-right: 12px;
+}
+
+[data-brand="partner-prices"] .pp-tier button,
+[data-brand="partner-prices"] .pp-print {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  padding: 7px 16px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 140ms ease-out,
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+[data-brand="partner-prices"] .pp-tier button {
+  border: 1px solid var(--pp-bar-line);
+  border-radius: 0;
+  margin-left: -1px;
+}
+
+[data-brand="partner-prices"] .pp-tier button:first-of-type {
+  border-radius: 4px 0 0 4px;
+}
+
+[data-brand="partner-prices"] .pp-tier button:last-of-type {
+  border-radius: 0 4px 4px 0;
+}
+
+[data-brand="partner-prices"] .pp-tier button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--pp-ink);
+  border-color: #fff;
+  position: relative;
+}
+
+[data-brand="partner-prices"] .pp-print {
+  border: 1px solid #fff;
+  border-radius: 4px;
+}
+
+[data-brand="partner-prices"] .pp-tier button:active,
+[data-brand="partner-prices"] .pp-print:active {
+  transform: scale(0.96);
+}
+
+[data-brand="partner-prices"] .pp-sheet {
+  padding: 24px 48px 20px;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: space-between;
+  gap: 14px;
+  min-height: 0;
+}
+
+/* Masthead: title and date, the account, and the key. */
+[data-brand="partner-prices"] .pp-mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px 340px;
+  gap: 40px;
+  align-items: end;
+  padding-bottom: 16px;
+  border-bottom: 4px solid var(--pp-ink);
+}
+
+[data-brand="partner-prices"] .pp-mast h1 {
+  margin: 0;
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+[data-brand="partner-prices"] .pp-asof {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+[data-brand="partner-prices"] .pp-asof i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pp-ink);
+  box-shadow:
+    0 0 0 4px var(--pp-paper),
+    0 0 0 5.5px var(--pp-ink);
+  margin-left: 6px;
+}
+
+[data-brand="partner-prices"] .pp-asof small {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--pp-soft);
+  letter-spacing: 0;
+}
+
+[data-brand="partner-prices"] .pp-acct {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 4px 14px;
+  font-size: 15px;
+}
+
+[data-brand="partner-prices"] .pp-acct dt {
+  color: var(--pp-soft);
+}
+
+[data-brand="partner-prices"] .pp-acct dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+[data-brand="partner-prices"] .pp-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 15px;
+}
+
+[data-brand="partner-prices"] .pp-key li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+[data-brand="partner-prices"] .pp-key-hl {
+  justify-self: start;
+  font-weight: 700;
+}
+
+[data-brand="partner-prices"] .pp-key s {
+  color: var(--pp-soft);
+  justify-self: start;
+}
+
+/* ---------- The tables ---------- */
+
+[data-brand="partner-prices"] .pp-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+}
+
+[data-brand="partner-prices"] .pp-col {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+[data-brand="partner-prices"] .pp-cat h2 {
+  margin: 0;
+  font-family: var(--pp-narrow);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--pp-ink);
+}
+
+[data-brand="partner-prices"] .pp-cat h2 small {
+  font-family: var(--pp-font);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--pp-soft);
+}
+
+[data-brand="partner-prices"] .pp-t {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  table-layout: fixed;
+}
+
+[data-brand="partner-prices"] .pp-t th {
+  font-family: var(--pp-narrow);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--pp-soft);
+  text-align: left;
+  padding: 5px 8px 4px 0;
+  border-bottom: 1px solid var(--pp-rule);
+}
+
+[data-brand="partner-prices"] .pp-t td {
+  padding: 3px 8px 3px 0;
+  height: 28px;
+  border-bottom: 1px solid var(--pp-rule-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-brand="partner-prices"] .pp-t .pp-n,
+[data-brand="partner-prices"] .pp-t th.pp-n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-brand="partner-prices"] .pp-t .pp-mark {
+  overflow: visible;
+}
+
+[data-brand="partner-prices"] .pp-t .pp-code {
+  font-family: var(--pp-narrow);
+  color: var(--pp-soft);
+  font-size: 14.5px;
+}
+
+[data-brand="partner-prices"] .pp-t .pp-pack {
+  font-family: var(--pp-narrow);
+  font-size: 15px;
+}
+
+[data-brand="partner-prices"] .pp-t .pp-was s {
+  color: var(--pp-soft);
+  font-size: 14.5px;
+  text-decoration-thickness: 1.5px;
+}
+
+[data-brand="partner-prices"] .pp-t .pp-pr {
+  font-weight: 700;
+  font-size: 16px;
+  padding-right: 2px;
+  overflow: visible;
+}
+
+[data-brand="partner-prices"] .pp-t tr.pp-moved td {
+  border-bottom-color: var(--pp-rule);
+}
+
+/* Change marks: a solid triangle up or down, a ring for a change announced. */
+[data-brand="partner-prices"] .pp-mk {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  vertical-align: 1px;
+}
+
+[data-brand="partner-prices"] .pp-mk-up {
+  border-bottom: 8px solid var(--pp-ink);
+}
+
+[data-brand="partner-prices"] .pp-mk-down {
+  border-top: 8px solid var(--pp-ink);
+}
+
+[data-brand="partner-prices"] .pp-mk-next {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--pp-ink);
+  border-radius: 50%;
+  vertical-align: 0;
+}
+
+/* The highlighter: a skewed, uneven yellow stroke drawn left to right, one price after another. */
+[data-brand="partner-prices"] .pp-hl {
+  position: relative;
+  isolation: isolate;
+  padding: 1px 5px;
+}
+
+[data-brand="partner-prices"] .pp-hl::before {
+  content: "";
+  position: absolute;
+  inset: 1px -3px 0 -4px;
+  z-index: -1;
+  background: var(--pp-hl);
+  border-radius: 3px 9px 4px 10px / 7px 4px 9px 4px;
+  transform: skewX(-10deg) rotate(-1.5deg);
+  animation: pp-hl 460ms cubic-bezier(0.3, 0.75, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * 85ms + 250ms);
+}
+
+@keyframes pp-hl {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- Footer notes ---------- */
+
+[data-brand="partner-prices"] .pp-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  padding-top: 12px;
+  border-top: 4px solid var(--pp-ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+[data-brand="partner-prices"] .pp-foot b {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+[data-brand="partner-prices"] .pp-foot p {
+  margin: 0;
+  color: var(--pp-soft);
+}
+
+[data-brand="partner-prices"] .pp-foot p + p {
+  margin-top: 2px;
+}
+
+[data-brand="partner-prices"] .pp-foot .pp-mk {
+  margin-right: 6px;
+}
+
+/* ---------- Slides ---------- */
+
+[data-brand="partner-prices"].pp-slide {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--pp-ink);
+  font-family: var(--pp-font);
+}
+
+[data-brand="partner-prices"] .pp-slide-panel {
+  position: absolute;
+  top: 270px;
+  display: grid;
+  gap: 18px;
+}
+
+[data-brand="partner-prices"] .pp-slide-tag {
+  justify-self: start;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+[data-brand="partner-prices"] .pp-slide-panel + .pp-slide-panel .pp-slide-tag {
+  color: var(--pp-ink);
+  background: var(--pp-hl);
+  padding: 0 8px;
+  border-radius: 2px;
+}
+
+[data-brand="partner-prices"] .pp-slide-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 40px 100px -30px rgb(0 0 0 / 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-brand="partner-prices"] .pp-hl::before {
+    animation: none;
+  }
+
+  [data-brand="partner-prices"] .pp-tier button,
+  [data-brand="partner-prices"] .pp-print {
+    transition: none;
+  }
+}
+
+/* Focus last, with a higher-specificity prefix: yellow on the black bar. */
+[data-brand="partner-prices"] .pp-app .pp-tier button:focus-visible,
+[data-brand="partner-prices"] .pp-app .pp-print:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+  transition: none;
+}
