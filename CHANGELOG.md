@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-01
+
 ### Added
 
 - Open full size: on a phone or tablet the demo opens in a full screen view at three quarters of its design size, keeping what the visitor did in it, so its text can be read and its buttons tapped.
@@ -42,5 +44,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Browser tests that load every project page and its slides, scan each page for accessibility problems and check nothing scrolls sideways on a phone.
 - Repository setup: React, Vite, TypeScript and Tailwind CSS; Biome, Lefthook and commitlint; Vitest and Playwright with axe; continuous integration on a self-hosted runner; pull request and issue templates; the design and the build plan in `docs/`.
 
-[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/rehrabbi/business-systems-portfolio/releases/tag/v1.0.0
