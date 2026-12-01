@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Business Systems Portfolio</title>
   <!-- The before-and-after divider: the mess on the left, the system on the right. -->
   <rect width="64" height="64" rx="14" fill="#0f141b"/>
   <rect x="8" y="10" width="24" height="44" rx="5" fill="#3a4554"/>
