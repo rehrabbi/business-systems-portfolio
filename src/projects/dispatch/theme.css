@@ -1,0 +1,1034 @@
+/*
+ * Swiftbox Couriers, the rider's run: three phones on dark asphalt. High-visibility for outdoor
+ * use: white screens, black ink, heavy Rubik, and one courier yellow for the action that matters.
+ */
+
+[data-brand="dispatch"] {
+  --sb-ink: #111111;
+  --sb-paper: #ffffff;
+  --sb-yellow: #ffd400;
+  --sb-asphalt: #1f1f1d;
+  --sb-grey: #5d5d5a;
+  --sb-wash: #f1f1ee;
+  --sb-rule: #e2e2dd;
+  --sb-seg: #dcdcd7;
+  --sb-cap: #cfcfca;
+  --sb-focus: #2b5bd1;
+  --sb-font: "Rubik Variable", system-ui, sans-serif;
+  --sb-chat-font: "Golos Text Variable", system-ui, sans-serif;
+  --sb-hand: "Caveat Variable", "Segoe Print", cursive;
+  --sb-ease-in: cubic-bezier(0.23, 1, 0.32, 1);
+  --sb-ease-out: cubic-bezier(0.55, 0, 0.75, 0.2);
+}
+
+[data-brand="dispatch"] .sb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- The screen, 1440 x 900: three phones ---------- */
+
+[data-brand="dispatch"] .sb {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+  background: var(--sb-asphalt);
+  color: var(--sb-ink);
+  font-family: var(--sb-font);
+  font-size: 16px;
+  line-height: 1.55;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 88px;
+  text-align: left;
+}
+
+[data-brand="dispatch"] .sb *,
+[data-brand="dispatch"] .sb *::before,
+[data-brand="dispatch"] .sb *::after {
+  box-sizing: border-box;
+}
+
+[data-brand="dispatch"] .sb-col {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+
+[data-brand="dispatch"] .sb-cap {
+  color: var(--sb-cap);
+  font-size: 16px;
+  margin: 0;
+}
+
+[data-brand="dispatch"] .sb-cap b {
+  color: #fff;
+  font-weight: 600;
+}
+
+[data-brand="dispatch"] .sb-phone {
+  position: relative;
+  width: 360px;
+  height: 780px;
+  border-radius: 46px;
+  background: var(--sb-paper);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 6px #0c0c0b,
+    0 40px 80px -30px rgb(0 0 0 / 0.8);
+  display: flex;
+  flex-direction: column;
+}
+
+[data-brand="dispatch"] .sb-status {
+  height: 44px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 30px 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+[data-brand="dispatch"] .sb-pad {
+  padding: 4px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+[data-brand="dispatch"] .sb h3,
+[data-brand="dispatch"] .sb p {
+  margin: 0;
+}
+
+/* Phone one: the next stop */
+
+[data-brand="dispatch"] .sb-run {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 15px;
+  color: var(--sb-grey);
+}
+
+[data-brand="dispatch"] .sb-run b {
+  color: var(--sb-ink);
+  font-weight: 600;
+}
+
+[data-brand="dispatch"] .sb-segs {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 4px;
+  margin: 10px 0 18px;
+}
+
+[data-brand="dispatch"] .sb-segs i {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--sb-seg);
+  transition: background-color 300ms ease-out;
+}
+
+[data-brand="dispatch"] .sb-segs i.done {
+  background: var(--sb-ink);
+}
+
+[data-brand="dispatch"] .sb-segs i.cur {
+  background: var(--sb-yellow);
+  box-shadow: inset 0 0 0 1.5px var(--sb-ink);
+}
+
+[data-brand="dispatch"] .sb-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+[data-brand="dispatch"] .sb-card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-brand="dispatch"] .sb-card.in {
+  animation: sb-in 460ms var(--sb-ease-in) 140ms both;
+}
+
+@keyframes sb-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+[data-brand="dispatch"] .sb-ghost {
+  position: absolute;
+  inset: 0;
+  background: var(--sb-paper);
+  z-index: 2;
+  pointer-events: none;
+  animation: sb-out 380ms var(--sb-ease-out) both;
+}
+
+@keyframes sb-out {
+  to {
+    transform: translateX(-115%);
+    opacity: 0.4;
+  }
+}
+
+[data-brand="dispatch"] .sb-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+}
+
+[data-brand="dispatch"] .sb-next span {
+  background: var(--sb-ink);
+  color: #fff;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-weight: 500;
+}
+
+[data-brand="dispatch"] .sb-next b {
+  font-weight: 600;
+}
+
+[data-brand="dispatch"] .sb .sb-addr {
+  margin: 12px 0 4px;
+  font-size: 46px;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  outline: none;
+}
+
+[data-brand="dispatch"] .sb .sb-extra {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+[data-brand="dispatch"] .sb-who {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 2px solid var(--sb-ink);
+  display: grid;
+  gap: 2px;
+}
+
+[data-brand="dispatch"] .sb-who b {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+[data-brand="dispatch"] .sb-who span {
+  font-size: 15px;
+  color: var(--sb-grey);
+}
+
+[data-brand="dispatch"] .sb-note {
+  margin: 14px 0 0;
+  background: var(--sb-wash);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  display: flex;
+  gap: 10px;
+}
+
+[data-brand="dispatch"] .sb-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+[data-brand="dispatch"] .sb-dir {
+  margin-top: 12px;
+  flex: 1;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-brand="dispatch"] .sb .sb-dir p {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-brand="dispatch"] .sb-dir div {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sb-wash);
+  position: relative;
+}
+
+[data-brand="dispatch"] .sb-mini {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+[data-brand="dispatch"] .sb-acts {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 14px;
+}
+
+[data-brand="dispatch"] .sb-btn {
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  height: 56px;
+  border-radius: 14px;
+  border: 2px solid var(--sb-ink);
+  background: var(--sb-paper);
+  color: var(--sb-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 140ms ease-out;
+}
+
+[data-brand="dispatch"] .sb-btn.dark {
+  background: var(--sb-ink);
+  color: #fff;
+}
+
+[data-brand="dispatch"] .sb-btn.go {
+  width: 100%;
+  height: 66px;
+  margin-top: 10px;
+  flex: none;
+  background: var(--sb-yellow);
+  font-size: 20px;
+  font-weight: 700;
+  border-color: var(--sb-ink);
+}
+
+[data-brand="dispatch"] .sb-btn:active {
+  transform: scale(0.97);
+}
+
+[data-brand="dispatch"] .sb-btn:disabled {
+  background: var(--sb-wash);
+  border-color: #c9c9c4;
+  color: var(--sb-grey);
+  cursor: default;
+  transform: none;
+}
+
+/* Phone two: proof of delivery */
+
+[data-brand="dispatch"] .sb .sb-title {
+  margin: 6px 0 2px;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+[data-brand="dispatch"] .sb .sb-sub {
+  font-size: 15px;
+  color: var(--sb-grey);
+}
+
+[data-brand="dispatch"] .sb-back {
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+[data-brand="dispatch"] .sb-photo {
+  position: relative;
+  margin: 16px 0 0;
+  height: 250px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--sb-wash);
+  overflow: hidden;
+}
+
+[data-brand="dispatch"] .sb-photo svg {
+  position: absolute;
+  inset: 0;
+}
+
+[data-brand="dispatch"] .sb-photo span {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: var(--sb-ink);
+  color: #fff;
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+[data-brand="dispatch"] .sb-photo em {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: #fff;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--sb-ink);
+}
+
+[data-brand="dispatch"] .sb .sb-lbl {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+[data-brand="dispatch"] .sb-handed {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+[data-brand="dispatch"] .sb-handed legend {
+  padding: 0;
+  margin: 16px 0 8px;
+  float: left;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+[data-brand="dispatch"] .sb-seg {
+  clear: both;
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 1.1fr;
+  border: 2px solid var(--sb-ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+[data-brand="dispatch"] .sb-seg button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+  padding: 9px 4px;
+  border: 0;
+  border-left: 2px solid var(--sb-ink);
+  background: var(--sb-paper);
+  color: var(--sb-ink);
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+
+[data-brand="dispatch"] .sb-seg button:first-child {
+  border-left: 0;
+}
+
+[data-brand="dispatch"] .sb-seg button.on {
+  background: var(--sb-ink);
+  color: #fff;
+}
+
+[data-brand="dispatch"] .sb-seg button:disabled {
+  color: var(--sb-grey);
+  background: var(--sb-wash);
+  cursor: default;
+}
+
+[data-brand="dispatch"] .sb-sign {
+  position: relative;
+  height: 128px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--sb-wash);
+}
+
+[data-brand="dispatch"] .sb-sign svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+[data-brand="dispatch"] .sb-sign i {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 30px;
+  border-top: 2px solid var(--sb-ink);
+}
+
+[data-brand="dispatch"] .sb-sign span {
+  position: absolute;
+  left: 16px;
+  bottom: 6px;
+  font-size: 14px;
+  color: var(--sb-grey);
+}
+
+/* Phone three: the rest of the run */
+
+[data-brand="dispatch"] .sb-list {
+  margin: 14px 0 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-brand="dispatch"] .sb-list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-brand="dispatch"] .sb-donebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--sb-wash);
+  border-radius: 10px;
+  font-size: 15px;
+  flex: none;
+}
+
+[data-brand="dispatch"] .sb-donebar b {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-brand="dispatch"] .sb-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) 32px;
+  gap: 0 10px;
+  align-items: center;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--sb-rule);
+  line-height: 1.35;
+}
+
+[data-brand="dispatch"] .sb-row time {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-brand="dispatch"] .sb-row b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-brand="dispatch"] .sb-row div span {
+  display: block;
+  font-size: 14px;
+  color: var(--sb-grey);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-brand="dispatch"] .sb-row em {
+  font-style: normal;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--sb-ink);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+[data-brand="dispatch"] .sb-row.cur {
+  background: var(--sb-yellow);
+  border-radius: 10px;
+  border-bottom-color: transparent;
+}
+
+[data-brand="dispatch"] .sb-row.cur div span {
+  color: var(--sb-ink);
+}
+
+[data-brand="dispatch"] .sb-row.cur em {
+  background: var(--sb-ink);
+  color: var(--sb-yellow);
+}
+
+[data-brand="dispatch"] .sb-row.ret span strong {
+  color: var(--sb-ink);
+  font-weight: 600;
+}
+
+[data-brand="dispatch"] .sb-row.hubrow em {
+  border-radius: 6px;
+  background: var(--sb-wash);
+  border-color: var(--sb-wash);
+}
+
+[data-brand="dispatch"] .sb-row.hubrow {
+  border-bottom: 0;
+}
+
+[data-brand="dispatch"] .sb-row.leave {
+  animation: sb-leave 340ms var(--sb-ease-out) both;
+}
+
+@keyframes sb-leave {
+  to {
+    transform: translateX(-40px);
+    opacity: 0;
+    margin-top: -64px;
+  }
+}
+
+[data-brand="dispatch"] .sb-hub {
+  margin-top: 12px;
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  padding: 12px 14px;
+  border: 2px solid var(--sb-ink);
+  border-radius: 12px;
+}
+
+[data-brand="dispatch"] .sb-hub b {
+  font-weight: 600;
+}
+
+/* ---------- The before: the riders' group chat and the dispatch phone ---------- */
+
+[data-brand="dispatch"] .sb-x-desk {
+  position: relative;
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  background: radial-gradient(900px 600px at 30% 20%, #3a3934 0%, transparent 70%), #262522;
+  font-family: var(--sb-chat-font);
+  color: #1b1b1b;
+  text-align: left;
+}
+
+[data-brand="dispatch"] .sb-x-desk *,
+[data-brand="dispatch"] .sb-x-desk *::before,
+[data-brand="dispatch"] .sb-x-desk *::after {
+  box-sizing: border-box;
+}
+
+[data-brand="dispatch"] .sb-x-chat {
+  position: absolute;
+  left: 64px;
+  top: 46px;
+  width: 840px;
+  height: 808px;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ebe6dc;
+  box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.7);
+  display: flex;
+  flex-direction: column;
+}
+
+[data-brand="dispatch"] .sb-x-bar {
+  height: 34px;
+  flex: none;
+  background: #dcd8d0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+[data-brand="dispatch"] .sb-x-bar i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f0605a;
+}
+
+[data-brand="dispatch"] .sb-x-bar i:nth-child(2) {
+  background: #f4bd3c;
+}
+
+[data-brand="dispatch"] .sb-x-bar i:nth-child(3) {
+  background: #4ec94a;
+}
+
+[data-brand="dispatch"] .sb-x-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  background: #f7f5f1;
+  border-bottom: 1px solid #d6d1c7;
+}
+
+[data-brand="dispatch"] .sb-x-group {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2f6f5e;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+[data-brand="dispatch"] .sb-x-head b {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+[data-brand="dispatch"] .sb-x-head small {
+  display: block;
+  font-size: 14px;
+  color: #5e5a52;
+}
+
+[data-brand="dispatch"] .sb-x-count {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: #2f8a4e;
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+[data-brand="dispatch"] .sb-x-msgs {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 22px 8px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow: hidden;
+}
+
+[data-brand="dispatch"] .sb-x-msgs li {
+  flex: none;
+  align-self: flex-start;
+  max-width: 60%;
+  background: #fff;
+  border-radius: 4px 12px 12px;
+  padding: 6px 12px 6px;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.1);
+  display: grid;
+  gap: 2px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+[data-brand="dispatch"] .sb-x-msgs li.mine {
+  align-self: flex-end;
+  background: #d9f2c6;
+  border-radius: 12px 4px 12px 12px;
+}
+
+[data-brand="dispatch"] .sb-x-msgs b {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+[data-brand="dispatch"] .sb-x-msgs svg {
+  display: block;
+  border-radius: 6px;
+  margin: 2px 0;
+}
+
+[data-brand="dispatch"] .sb-x-msgs time {
+  justify-self: end;
+  font-size: 12px;
+  color: #5e5a52;
+  margin-top: -2px;
+}
+
+[data-brand="dispatch"] .sb-x-typing {
+  flex: none;
+  padding: 0 24px 8px;
+  font-size: 14px;
+  font-style: italic;
+  color: #4f4b44;
+}
+
+[data-brand="dispatch"] .sb-x-compose {
+  flex: none;
+  padding: 12px 20px;
+  background: #f7f5f1;
+  border-top: 1px solid #d6d1c7;
+}
+
+[data-brand="dispatch"] .sb-x-field {
+  display: block;
+  background: #fff;
+  border-radius: 20px;
+  padding: 9px 18px;
+  color: #6b675f;
+  font-size: 15px;
+}
+
+[data-brand="dispatch"] .sb-x-phone {
+  position: absolute;
+  left: 1124px;
+  top: 58px;
+  width: 400px;
+  height: 790px;
+  margin: 0;
+  border-radius: 44px;
+  background: #fbfbfa;
+  overflow: hidden;
+  transform: rotate(3deg);
+  box-shadow:
+    0 0 0 7px #0d0d0c,
+    0 40px 90px -30px rgb(0 0 0 / 0.8);
+  padding: 0 22px;
+}
+
+[data-brand="dispatch"] .sb-x-pstatus {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+[data-brand="dispatch"] .sb-x-banner {
+  margin: 12px 0 0;
+  background: #2b2b2a;
+  color: #fff;
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: grid;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+[data-brand="dispatch"] .sb-x-bsub {
+  color: #d6d6d2;
+}
+
+[data-brand="dispatch"] .sb-x-recent {
+  margin: 18px 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+[data-brand="dispatch"] .sb-x-tabs {
+  display: inline-flex;
+  background: #ececea;
+  border-radius: 9px;
+  padding: 2px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+[data-brand="dispatch"] .sb-x-tab {
+  padding: 4px 16px;
+  border-radius: 7px;
+}
+
+[data-brand="dispatch"] .sb-x-tab.on {
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+}
+
+[data-brand="dispatch"] .sb-x-day {
+  margin: 14px 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #55534e;
+}
+
+[data-brand="dispatch"] .sb-x-calls {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-brand="dispatch"] .sb-x-calls li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 0 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e4e4e1;
+}
+
+[data-brand="dispatch"] .sb-x-dir {
+  font-style: normal;
+  font-size: 15px;
+  color: #77756f;
+}
+
+[data-brand="dispatch"] .sb-x-calls b {
+  display: block;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+[data-brand="dispatch"] .sb-x-calls small {
+  display: block;
+  font-size: 14px;
+  color: #67655f;
+}
+
+[data-brand="dispatch"] .sb-x-calls time {
+  font-size: 14px;
+  color: #67655f;
+}
+
+[data-brand="dispatch"] .sb-x-calls .sb-x-missed b,
+[data-brand="dispatch"] .sb-x-calls .sb-x-missed .sb-x-dir {
+  color: #c8221a;
+}
+
+[data-brand="dispatch"] .sb-x-note {
+  position: absolute;
+  left: 872px;
+  top: 300px;
+  width: 248px;
+  margin: 0;
+  padding: 22px 20px 26px;
+  background: #fff07a;
+  color: #2a2a2a;
+  font-family: var(--sb-hand);
+  font-size: 30px;
+  line-height: 1.15;
+  transform: rotate(-6deg);
+  box-shadow: 0 18px 30px -14px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- Frames: the before-and-after box and the slides ---------- */
+
+[data-brand="dispatch"].sb-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sb-asphalt);
+}
+
+[data-brand="dispatch"].sb-fill.before {
+  background: #262522;
+}
+
+[data-brand="dispatch"].sb-slide {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  background:
+    radial-gradient(1100px 700px at 85% 115%, rgb(255 212 0 / 0.28), transparent 62%), #161615;
+  font-family: var(--sb-font);
+}
+
+[data-brand="dispatch"] .sb-slide-panel {
+  display: grid;
+  gap: 18px;
+}
+
+[data-brand="dispatch"] .sb-slide-word {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--sb-cap);
+  letter-spacing: 0.02em;
+}
+
+[data-brand="dispatch"] .sb-slide-box {
+  position: relative;
+  width: 864px;
+  height: 540px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 50px 110px -30px rgb(0 0 0 / 0.7);
+  background: #262522;
+}
+
+[data-brand="dispatch"] .sb-slide-screen {
+  position: absolute;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-brand="dispatch"] .sb-card.in,
+  [data-brand="dispatch"] .sb-ghost,
+  [data-brand="dispatch"] .sb-row.leave {
+    animation: none;
+  }
+
+  [data-brand="dispatch"] .sb-segs i,
+  [data-brand="dispatch"] .sb-btn,
+  [data-brand="dispatch"] .sb-seg button {
+    transition: none;
+  }
+}
+
+/* Focus rings, after the base rules. */
+[data-brand="dispatch"] .sb .sb-btn:focus-visible,
+[data-brand="dispatch"] .sb .sb-seg button:focus-visible {
+  outline: 3px solid var(--sb-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+[data-brand="dispatch"] .sb .sb-seg button:focus-visible {
+  outline-offset: -6px;
+}
+
+[data-brand="dispatch"] .sb .sb-seg button.on:focus-visible {
+  outline-color: var(--sb-yellow);
+}
