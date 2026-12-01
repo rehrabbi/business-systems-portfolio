@@ -81,10 +81,10 @@ export function BeforeAfter({
           dragging.current = false
         }}
       >
-        <div className="compare-layer compare-before">
+        <div className="compare-layer compare-before" aria-hidden="true" inert>
           <Before />
         </div>
-        <div className="compare-layer compare-after">
+        <div className="compare-layer compare-after" aria-hidden="true" inert>
           <After />
         </div>
         <div
