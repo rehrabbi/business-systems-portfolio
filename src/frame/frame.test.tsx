@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, test } from 'vitest'
+import { beforeAll, describe, expect, test } from 'vitest'
 import { App } from '@/App'
 import { projects } from '@/projects/registry'
 
@@ -12,6 +12,10 @@ function renderAt(path: string) {
     </MemoryRouter>,
   )
 }
+
+// The home page previews every project, which loads each project's folder lazily. Load them all up
+// front so no import is still resolving when the test file ends (Vitest reports that as an error).
+beforeAll(() => Promise.all(projects.map((p) => p.load())), 60_000)
 
 const fixture = () => {
   const p = projects.find((x) => x.slug === 'fixture')
