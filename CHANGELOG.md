@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
 ### Added
 
 - The portfolio frame: a dark gallery home page whose tiles show a live, scaled render of each demo lit in its client's brand colour; a project page with a drag-to-compare before-and-after slider, the problem story (who it hurts, when it hurts, what it costs) and the working demo; one email contact button.
@@ -29,3 +31,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A shared screen canvas: every demo is designed at 1440 x 900 and scaled to fit, so it looks the same on a phone, a laptop and a slide.
 - Browser tests that load every project page and its slides, scan each page for accessibility problems and check nothing scrolls sideways on a phone.
 - Repository setup: React, Vite, TypeScript and Tailwind CSS; Biome, Lefthook and commitlint; Vitest and Playwright with axe; continuous integration on a self-hosted runner; pull request and issue templates; the design and the build plan in `docs/`.
+
+[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/rehrabbi/business-systems-portfolio/releases/tag/v1.0.0

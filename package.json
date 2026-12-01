@@ -1,7 +1,7 @@
 {
   "name": "business-systems-portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Business Systems Portfolio: twelve business problems and the frontend systems that fix them.",
   "license": "UNLICENSED",
