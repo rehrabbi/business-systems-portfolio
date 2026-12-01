@@ -49,3 +49,11 @@ test('the page never scrolls sideways on a phone', async ({ page }) => {
     expect(overflow, path).toBeLessThanOrEqual(0)
   }
 })
+
+test('a swipe that starts on the compare box can still scroll the page', async ({ page }) => {
+  await page.goto('/p/fixture')
+  const box = page.locator('.compare-box')
+  await expect(box).toBeVisible()
+  // pan-y hands vertical swipes to the browser; sideways drags still reach the divider.
+  expect(await box.evaluate((el) => getComputedStyle(el).touchAction)).toBe('pan-y')
+})

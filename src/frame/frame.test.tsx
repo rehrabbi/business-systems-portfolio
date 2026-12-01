@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeAll, describe, expect, test, vi } from 'vitest'
@@ -71,6 +71,45 @@ describe('project page', () => {
     slider.focus()
     await userEvent.keyboard('{ArrowRight}')
     expect(Number(slider.getAttribute('aria-valuenow'))).toBeGreaterThan(50)
+  })
+
+  describe('dragging the compare divider', () => {
+    // jsdom has no layout; give the compare box a 400 px width starting at x = 0.
+    async function compareBox() {
+      renderAt(`/p/${fixture().slug}`)
+      const slider = await screen.findByRole('slider', { name: 'Compare before and after' })
+      const box = slider.parentElement as HTMLElement
+      vi.spyOn(box, 'getBoundingClientRect').mockReturnValue({
+        left: 0,
+        width: 400,
+      } as DOMRect)
+      return { slider, box }
+    }
+
+    test('a mouse press moves the divider to the pointer', async () => {
+      const { slider, box } = await compareBox()
+      fireEvent.pointerDown(box, { pointerType: 'mouse', pointerId: 1, clientX: 100 })
+      expect(slider).toHaveAttribute('aria-valuenow', '25')
+    })
+
+    test('a touch that turns into a page scroll leaves the divider where it was', async () => {
+      const { slider, box } = await compareBox()
+      fireEvent.pointerDown(box, { pointerType: 'touch', pointerId: 2, clientX: 300 })
+      fireEvent.pointerCancel(box, { pointerType: 'touch', pointerId: 2 })
+      fireEvent.pointerMove(box, { pointerType: 'touch', pointerId: 2, clientX: 360 })
+      expect(slider).toHaveAttribute('aria-valuenow', '50')
+    })
+
+    test('a sideways touch drag moves the divider, and a tap moves it too', async () => {
+      const { slider, box } = await compareBox()
+      fireEvent.pointerDown(box, { pointerType: 'touch', pointerId: 3, clientX: 200 })
+      fireEvent.pointerMove(box, { pointerType: 'touch', pointerId: 3, clientX: 300 })
+      expect(slider).toHaveAttribute('aria-valuenow', '75')
+      fireEvent.pointerUp(box, { pointerType: 'touch', pointerId: 3, clientX: 300 })
+      fireEvent.pointerDown(box, { pointerType: 'touch', pointerId: 4, clientX: 40 })
+      fireEvent.pointerUp(box, { pointerType: 'touch', pointerId: 4, clientX: 40 })
+      expect(slider).toHaveAttribute('aria-valuenow', '10')
+    })
   })
 
   test('leaving a project and coming back starts the demo fresh', async () => {
