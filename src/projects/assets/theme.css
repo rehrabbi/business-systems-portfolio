@@ -1,0 +1,989 @@
+/*
+ * Atlas Field Labs: the equipment cage in room B04. Dark steel mesh, white shelf labels, items
+ * drawn as plain outlines, hazard yellow only on overdue slots. Martian Mono for slot and tag
+ * codes, Geologica for names. The before is a whiteboard in marker, set in Caveat.
+ */
+
+[data-brand="assets"] {
+  --afl-steel: #3c444a;
+  --afl-deep: #232a2f;
+  --afl-rail: #5d6870;
+  --afl-label: #f2f4f5;
+  --afl-ink: #1a2025;
+  --afl-hazard: #f2c230;
+  --afl-mute: #b9c3ca;
+  --afl-plate-out: #c9d0d5;
+  --afl-plate-tag: #47525a;
+  --afl-focus: #f0c04a;
+  /* The item drawings. */
+  --o-body: #dde3e7;
+  --o-line: #12171b;
+  --o-screen: #55636d;
+  /* The whiteboard by the cage door. */
+  --afl-b-wall: #d8d4cb;
+  --afl-b-mortar: #c6c1b6;
+  --afl-b-board: #fbfbf8;
+  --afl-b-frame: #b9bfc4;
+  --afl-b-black: #23262b;
+  --afl-b-blue: #1f4fa8;
+  --afl-b-red: #c4271f;
+  --afl-b-green: #1f7a45;
+  --afl-font: "Geologica Variable", "Geologica", system-ui, sans-serif;
+  --afl-mono: "Martian Mono Variable", "Martian Mono", ui-monospace, monospace;
+  --afl-hand: "Caveat Variable", "Caveat", cursive;
+}
+
+/* ---------- Frame helpers ---------- */
+
+[data-brand="assets"].afl-fill {
+  position: absolute;
+  inset: 0;
+}
+
+[data-brand="assets"].afl-fill-before {
+  background: var(--afl-b-wall);
+}
+
+[data-brand="assets"].afl-fill-after {
+  background: var(--afl-steel);
+}
+
+[data-brand="assets"] .afl-still {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- The screen ---------- */
+
+[data-brand="assets"] .afl-screen {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 64px minmax(0, 1fr);
+  background: var(--afl-steel);
+  color: #fff;
+  font-family: var(--afl-font);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-brand="assets"] .afl-screen *,
+[data-brand="assets"] .afl-screen *::before,
+[data-brand="assets"] .afl-screen *::after {
+  box-sizing: border-box;
+}
+
+[data-brand="assets"] .afl-top {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 0 32px;
+  background: var(--afl-deep);
+}
+
+[data-brand="assets"] .afl-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+[data-brand="assets"] .afl-mark svg {
+  width: 28px;
+  height: 28px;
+}
+
+[data-brand="assets"] .afl-nav {
+  display: flex;
+  gap: 4px;
+}
+
+[data-brand="assets"] .afl-nav span {
+  padding: 7px 13px;
+  border-radius: 4px;
+  font-size: 15px;
+  color: var(--afl-mute);
+}
+
+[data-brand="assets"] .afl-nav span.on {
+  background: var(--afl-steel);
+  color: #fff;
+}
+
+[data-brand="assets"] .afl-search {
+  flex: 0 1 380px;
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid #4d5860;
+  color: var(--afl-mute);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+}
+
+[data-brand="assets"] .afl-date {
+  margin-left: auto;
+  color: var(--afl-mute);
+  font-size: 15px;
+}
+
+[data-brand="assets"] .afl-body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 336px;
+  gap: 26px;
+  padding: 18px 28px 22px 32px;
+  min-height: 0;
+}
+
+[data-brand="assets"] .afl-main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+
+[data-brand="assets"] .afl-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+[data-brand="assets"] .afl-head h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+[data-brand="assets"] .afl-head p {
+  margin: 6px 0 0;
+  color: var(--afl-mute);
+  font-size: 15px;
+}
+
+[data-brand="assets"] .afl-key {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--afl-mute);
+}
+
+[data-brand="assets"] .afl-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-brand="assets"] .afl-key i {
+  width: 22px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--afl-label);
+}
+
+[data-brand="assets"] .afl-key i.k-out {
+  background: transparent;
+  border: 1.5px dashed #9aa6ae;
+}
+
+[data-brand="assets"] .afl-key i.k-late {
+  background: var(--afl-hazard);
+}
+
+/* The cage: steel frame round a diamond mesh, four shelves of seven slots. */
+[data-brand="assets"] .afl-cage {
+  border: 9px solid var(--afl-rail);
+  border-radius: 6px;
+  padding: 12px 14px 14px;
+  background-color: #2e353a;
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 10px);
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 0;
+  box-shadow:
+    inset 0 0 0 1px #6f7b84,
+    0 24px 40px -24px rgb(0 0 0 / 0.6);
+}
+
+[data-brand="assets"] .afl-shelf {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 6px;
+  min-height: 0;
+}
+
+[data-brand="assets"] .afl-shelf-h {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--afl-mute);
+}
+
+[data-brand="assets"] .afl-shelf-h b {
+  font-family: var(--afl-mono);
+  font-weight: 700;
+  color: #fff;
+  font-size: 14px;
+}
+
+[data-brand="assets"] .afl-shelf-n {
+  margin-left: auto;
+  font-family: var(--afl-mono);
+  font-size: 14px;
+}
+
+[data-brand="assets"] .afl-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 5px solid var(--afl-rail);
+}
+
+[data-brand="assets"] .afl-slot {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden;
+  background: rgb(18 23 27 / 0.42);
+  box-shadow: inset 0 0 0 1px #4a555d;
+}
+
+[data-brand="assets"] .afl-bin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 6px 8px 4px;
+}
+
+[data-brand="assets"] .afl-obj {
+  width: 100%;
+  max-width: 96px;
+  height: auto;
+  max-height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 4px rgb(0 0 0 / 0.35));
+}
+
+[data-brand="assets"] .afl-ghost {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  width: 64px;
+  height: 43px;
+  --o-body: transparent;
+  --o-screen: transparent;
+  --o-dark: transparent;
+  --o-line: #fff;
+  opacity: 0.22;
+}
+
+/* The drawing classes: body, screen, dark parts and plain lines. */
+[data-brand="assets"] .afl-ob {
+  fill: var(--o-body);
+  stroke: var(--o-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+[data-brand="assets"] .afl-os {
+  fill: var(--o-screen);
+  stroke: var(--o-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+[data-brand="assets"] .afl-od {
+  fill: var(--o-dark, var(--o-line));
+}
+
+[data-brand="assets"] .afl-ol {
+  fill: none;
+  stroke: var(--o-line);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-brand="assets"] .afl-who {
+  position: relative;
+  align-self: start;
+  justify-self: start;
+  display: grid;
+  gap: 1px;
+  padding-top: 2px;
+}
+
+[data-brand="assets"] .afl-who b {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+[data-brand="assets"] .afl-who-due {
+  font-size: 14px;
+  color: var(--afl-mute);
+  line-height: 1.3;
+}
+
+[data-brand="assets"] .afl-slot.is-late .afl-who-due {
+  color: var(--afl-hazard);
+  font-weight: 600;
+}
+
+[data-brand="assets"] .afl-slot.is-today .afl-who-due {
+  color: #fff;
+  font-weight: 500;
+}
+
+[data-brand="assets"] .afl-plate {
+  background: var(--afl-label);
+  color: var(--afl-ink);
+  padding: 5px 8px 6px;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 6px;
+  line-height: 1.4;
+}
+
+[data-brand="assets"] .afl-plate .c {
+  font-family: var(--afl-mono);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+[data-brand="assets"] .afl-plate .t {
+  font-family: var(--afl-mono);
+  font-size: 14px;
+  color: var(--afl-plate-tag);
+}
+
+[data-brand="assets"] .afl-plate b {
+  grid-column: 1 / -1;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-brand="assets"] .afl-slot.is-late .afl-plate {
+  background: var(--afl-hazard);
+}
+
+[data-brand="assets"] .afl-slot.is-late .afl-plate .t {
+  color: var(--afl-ink);
+}
+
+[data-brand="assets"] .afl-slot.is-out .afl-plate,
+[data-brand="assets"] .afl-slot.is-today .afl-plate {
+  background: var(--afl-plate-out);
+}
+
+[data-brand="assets"] .afl-slot.is-back {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+[data-brand="assets"] .afl-tagnote {
+  font-style: normal;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: #fff;
+  color: var(--afl-ink);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 3px;
+  line-height: 1.4;
+}
+
+[data-brand="assets"] .afl-slot.drop .afl-obj {
+  animation: afl-drop 620ms cubic-bezier(0.2, 1.25, 0.4, 1) both;
+}
+
+[data-brand="assets"] .afl-slot.drop.first .afl-obj {
+  animation-delay: 700ms;
+}
+
+@keyframes afl-drop {
+  0% {
+    transform: translateY(-74px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- The side panel ---------- */
+
+[data-brand="assets"] .afl-side {
+  min-height: 0;
+  overflow: hidden;
+  background: var(--afl-deep);
+  border-radius: 8px;
+  padding: 22px 22px 20px;
+  display: grid;
+  align-content: start;
+  gap: 22px;
+}
+
+[data-brand="assets"] .afl-side h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+[data-brand="assets"] .afl-count {
+  font-family: var(--afl-mono);
+  font-size: 14px;
+  color: var(--afl-mute);
+  font-weight: 400;
+}
+
+[data-brand="assets"] .afl-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid #3a434a;
+}
+
+[data-brand="assets"] .afl-item b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+[data-brand="assets"] .afl-item b code {
+  font-family: var(--afl-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+[data-brand="assets"] .afl-sub {
+  font-size: 14px;
+  color: var(--afl-mute);
+  grid-column: 1;
+}
+
+[data-brand="assets"] .afl-act {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+[data-brand="assets"] .afl-item .done {
+  font-style: normal;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+  animation: afl-fade 320ms ease-out both;
+}
+
+[data-brand="assets"] .afl-item.overdue {
+  grid-template-columns: 12px minmax(0, 1fr);
+}
+
+[data-brand="assets"] .afl-item.overdue::before {
+  content: "";
+  grid-row: 1 / span 3;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--afl-hazard);
+  align-self: start;
+  margin-top: 5px;
+}
+
+[data-brand="assets"] .afl-item.overdue b,
+[data-brand="assets"] .afl-item.overdue .afl-sub {
+  grid-column: 2;
+}
+
+[data-brand="assets"] .afl-item.overdue .afl-why {
+  color: var(--afl-hazard);
+}
+
+[data-brand="assets"] .afl-btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 0;
+  background: var(--afl-label);
+  color: var(--afl-ink);
+  cursor: pointer;
+  transition:
+    transform 140ms ease-out,
+    background-color 140ms ease-out;
+}
+
+[data-brand="assets"] .afl-btn:hover {
+  background: #fff;
+}
+
+[data-brand="assets"] .afl-btn:active {
+  transform: scale(0.96);
+}
+
+[data-brand="assets"] .afl-btn.ghost {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px #7d8a93;
+  width: 100%;
+  padding: 10px 14px;
+  margin-top: 4px;
+}
+
+[data-brand="assets"] .afl-btn.ghost:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+[data-brand="assets"] .afl-sent {
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.06);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  animation: afl-fade 320ms ease-out both;
+}
+
+[data-brand="assets"] .afl-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--afl-mute);
+}
+
+[data-brand="assets"] .afl-log li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+}
+
+[data-brand="assets"] .afl-log time {
+  font-family: var(--afl-mono);
+  color: #fff;
+  font-size: 14px;
+}
+
+[data-brand="assets"] .afl-log li.new {
+  animation: afl-log 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes afl-log {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
+@keyframes afl-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Before: the whiteboard by the cage door ---------- */
+
+[data-brand="assets"] .afl-b {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--afl-b-wall);
+  background-image:
+    linear-gradient(var(--afl-b-mortar) 0 3px, transparent 3px),
+    linear-gradient(90deg, var(--afl-b-mortar) 0 3px, transparent 3px),
+    radial-gradient(900px 600px at 70% 30%, rgb(255 255 255 / 0.35), transparent 70%);
+  background-size:
+    100% 100px,
+    200px 200px,
+    100% 100%;
+  background-position:
+    0 0,
+    0 0,
+    0 0;
+  font-family: var(--afl-hand);
+}
+
+[data-brand="assets"] .afl-b * {
+  box-sizing: border-box;
+}
+
+/* The edge of the cage door on the left, steel mesh in a painted frame. */
+[data-brand="assets"] .afl-b-door {
+  position: absolute;
+  left: -20px;
+  top: 0;
+  bottom: 0;
+  width: 330px;
+  background: #5c656b;
+  padding: 18px;
+  box-shadow: 14px 0 30px -10px rgb(0 0 0 / 0.45);
+}
+
+[data-brand="assets"] .afl-b-mesh {
+  width: 100%;
+  height: 100%;
+  background-color: #2b3135;
+  background-image:
+    repeating-linear-gradient(45deg, #8b959c 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(-45deg, #8b959c 0 2px, transparent 2px 22px);
+  box-shadow: inset 0 0 0 3px #484f54;
+}
+
+[data-brand="assets"] .afl-b-lock {
+  position: absolute;
+  right: 26px;
+  top: 430px;
+  width: 46px;
+  height: 52px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #e7c35a, #a8811e);
+  box-shadow: 0 6px 10px rgb(0 0 0 / 0.4);
+}
+
+[data-brand="assets"] .afl-b-lock::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: -24px;
+  width: 28px;
+  height: 30px;
+  border: 5px solid #b9c0c4;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+}
+
+[data-brand="assets"] .afl-b-sign {
+  position: absolute;
+  left: 52px;
+  top: 120px;
+  padding: 10px 14px;
+  background: #f2c230;
+  color: #1a2025;
+  font-family: var(--afl-font);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  border: 3px solid #1a2025;
+  transform: rotate(-1deg);
+}
+
+[data-brand="assets"] .afl-b-board {
+  position: absolute;
+  left: 400px;
+  top: 64px;
+  margin: 0;
+  width: 1160px;
+}
+
+[data-brand="assets"] .afl-b-face {
+  position: relative;
+  width: 1160px;
+  height: 690px;
+  overflow: hidden;
+  border: 14px solid var(--afl-b-frame);
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0.9) 0 20%,
+      transparent 21% 55%,
+      rgb(255 255 255 / 0.6) 56% 60%,
+      transparent 61%
+    ),
+    radial-gradient(700px 300px at 30% 90%, rgb(160 170 180 / 0.18), transparent 70%),
+    var(--afl-b-board);
+  box-shadow:
+    inset 0 0 0 1px #dfe3e6,
+    inset 0 2px 6px rgb(0 0 0 / 0.12),
+    0 26px 40px -18px rgb(0 0 0 / 0.45);
+}
+
+/* Grey haze left by a dry wipe: older writing still faintly there. */
+[data-brand="assets"] .afl-b-wipe {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(-8deg, rgb(120 128 140 / 0.1) 0 6px, transparent 6px 14px),
+    radial-gradient(closest-side, rgb(150 158 168 / 0.22), transparent);
+  filter: blur(2px);
+}
+
+[data-brand="assets"] .afl-b-ink {
+  position: absolute;
+  inset: 0;
+  width: 1132px;
+  height: 662px;
+}
+
+[data-brand="assets"] .afl-b-ink path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-brand="assets"] .afl-b-ink .k {
+  stroke: var(--afl-b-black);
+}
+
+[data-brand="assets"] .afl-b-ink .k.thin {
+  stroke-width: 3.5;
+  opacity: 0.8;
+}
+
+[data-brand="assets"] .afl-b-ink .r {
+  stroke: var(--afl-b-red);
+}
+
+[data-brand="assets"] .afl-b-ink .b {
+  stroke: var(--afl-b-blue);
+}
+
+[data-brand="assets"] .afl-b-ink .g {
+  stroke: var(--afl-b-green);
+}
+
+[data-brand="assets"] .afl-b-m {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+  font-weight: 600;
+  transform-origin: 0 50%;
+  color: var(--afl-b-black);
+}
+
+[data-brand="assets"] .afl-b-m.ink-blue {
+  color: var(--afl-b-blue);
+}
+
+[data-brand="assets"] .afl-b-m.ink-red {
+  color: var(--afl-b-red);
+  font-weight: 700;
+}
+
+[data-brand="assets"] .afl-b-m.ink-green {
+  color: var(--afl-b-green);
+}
+
+[data-brand="assets"] .afl-b-m.struck {
+  text-decoration: line-through;
+  text-decoration-thickness: 4px;
+}
+
+[data-brand="assets"] .afl-b-m.ghost {
+  color: #8d96a0;
+  opacity: 0.45;
+  filter: blur(1.4px);
+}
+
+[data-brand="assets"] .afl-b-note {
+  position: absolute;
+  right: 36px;
+  top: 34px;
+  width: 190px;
+  padding: 18px 16px 14px;
+  background: #fbe27a;
+  color: #3a3320;
+  font-size: 30px;
+  line-height: 1.05;
+  display: grid;
+  gap: 8px;
+  transform: rotate(3deg);
+  box-shadow: 0 10px 14px -6px rgb(0 0 0 / 0.3);
+}
+
+[data-brand="assets"] .afl-b-note small {
+  font-size: 26px;
+  justify-self: end;
+}
+
+[data-brand="assets"] .afl-b-magnet {
+  position: absolute;
+  right: 120px;
+  top: 22px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a7a, #c4271f 70%);
+  box-shadow: 0 3px 4px rgb(0 0 0 / 0.35);
+}
+
+[data-brand="assets"] .afl-b-tray {
+  position: relative;
+  height: 26px;
+  margin: 0 40px;
+  background: linear-gradient(#cfd4d8, #9ea5ab);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 10px 16px -8px rgb(0 0 0 / 0.4);
+}
+
+[data-brand="assets"] .afl-b-pen {
+  position: absolute;
+  top: -6px;
+  width: 120px;
+  height: 16px;
+  border-radius: 8px;
+  background: #f2f2f2;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.12);
+}
+
+[data-brand="assets"] .afl-b-pen::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 36px;
+  height: 16px;
+  border-radius: 0 8px 8px 0;
+}
+
+[data-brand="assets"] .afl-b-pen.blue {
+  left: 120px;
+}
+
+[data-brand="assets"] .afl-b-pen.blue::before {
+  background: var(--afl-b-blue);
+}
+
+[data-brand="assets"] .afl-b-pen.red {
+  left: 260px;
+  transform: rotate(-3deg);
+}
+
+[data-brand="assets"] .afl-b-pen.red::before {
+  background: var(--afl-b-red);
+}
+
+[data-brand="assets"] .afl-b-pen.dry {
+  left: 420px;
+  transform: rotate(4deg);
+}
+
+[data-brand="assets"] .afl-b-pen.dry::before {
+  background: var(--afl-b-green);
+  opacity: 0.6;
+}
+
+[data-brand="assets"] .afl-b-eraser {
+  position: absolute;
+  right: 120px;
+  top: -24px;
+  width: 140px;
+  height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(#2f3a48 0 55%, #8d939a 55%);
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.3);
+}
+
+/* ---------- Slides ---------- */
+
+[data-brand="assets"].afl-slide {
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  background:
+    radial-gradient(1100px 760px at 78% 112%, rgb(93 104 112 / 0.9), transparent 62%), #232a2f;
+  font-family: var(--afl-font);
+}
+
+[data-brand="assets"] .afl-slide-panel {
+  display: grid;
+  gap: 18px;
+}
+
+[data-brand="assets"] .afl-slide-word {
+  justify-self: start;
+  font-size: 22px;
+  font-weight: 600;
+  color: #dde3e7;
+  letter-spacing: 0.01em;
+}
+
+[data-brand="assets"] .afl-slide-panel + .afl-slide-panel .afl-slide-word {
+  color: var(--afl-ink);
+  background: var(--afl-hazard);
+  padding: 0 8px;
+  border-radius: 2px;
+}
+
+[data-brand="assets"] .afl-slide-box {
+  position: relative;
+  width: 832px;
+  height: 468px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 50px 110px -30px rgb(0 0 0 / 0.6);
+}
+
+[data-brand="assets"] .afl-slide-screen {
+  width: 1600px;
+  height: 900px;
+  transform: scale(0.52);
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-brand="assets"] .afl-slot.drop .afl-obj,
+  [data-brand="assets"] .afl-log li.new,
+  [data-brand="assets"] .afl-item .done,
+  [data-brand="assets"] .afl-sent {
+    animation: none;
+  }
+
+  [data-brand="assets"] .afl-btn {
+    transition: none;
+  }
+}
+
+/* ---------- Focus (kept last) ---------- */
+
+[data-brand="assets"] .afl-screen .afl-btn:focus-visible {
+  outline: 3px solid var(--afl-focus);
+  outline-offset: 2px;
+  transition: none;
+}
