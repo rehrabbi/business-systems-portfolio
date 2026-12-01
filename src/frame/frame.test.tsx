@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeAll, describe, expect, test, vi } from 'vitest'
@@ -39,6 +39,28 @@ describe('home page', () => {
       const label =
         p.status === 'real' ? 'Based on a system built for a real company' : 'Concept project'
       expect(within(link).getByText(label, { ignore })).toBeInTheDocument()
+    }
+  })
+
+  test('a tile loads its preview only when it comes near the screen', async () => {
+    // An observer that never reports anything in view: no tile is near the screen.
+    class NeverInView {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return []
+      }
+    }
+    vi.stubGlobal('IntersectionObserver', NeverInView)
+    const loads = projects.map((p) => vi.spyOn(p, 'load'))
+    try {
+      renderAt('/')
+      await screen.findByRole('link', { name: new RegExp(fixture().title) })
+      for (const load of loads) expect(load).not.toHaveBeenCalled()
+    } finally {
+      for (const load of loads) load.mockRestore()
+      vi.unstubAllGlobals()
     }
   })
 
@@ -170,13 +192,113 @@ describe('project page', () => {
     scrollTo.mockRestore()
   })
 
+  test('a project that fails to load says so and offers a reload', async () => {
+    const load = vi.spyOn(fixture(), 'load').mockRejectedValue(new Error('chunk missing'))
+    try {
+      renderAt(`/p/${fixture().slug}`)
+      expect(await screen.findByRole('alert')).toHaveTextContent('This project did not load.')
+      expect(screen.getByRole('button', { name: 'Reload the page' })).toBeInTheDocument()
+    } finally {
+      load.mockRestore()
+    }
+  })
+
+  test('a slide whose project fails to load says so too', async () => {
+    const load = vi.spyOn(fixture(), 'load').mockRejectedValue(new Error('chunk missing'))
+    try {
+      renderAt(`/p/${fixture().slug}/slides/screen`)
+      expect(await screen.findByRole('alert')).toHaveTextContent('This project did not load.')
+    } finally {
+      load.mockRestore()
+    }
+  })
+
+  test('every project page has one main heading, the project title', async () => {
+    for (const p of projects) {
+      const { unmount } = renderAt(`/p/${p.slug}`)
+      await screen.findByRole('region', { name: 'The fix, working' })
+      const h1s = screen.getAllByRole('heading', { level: 1 })
+      expect(
+        h1s.map((h) => h.textContent),
+        p.slug,
+      ).toEqual([p.title])
+      unmount()
+    }
+  }, 30_000)
+
   test('an unknown project shows the not-found page', () => {
     renderAt('/p/missing')
     expect(screen.getByRole('heading', { name: 'Project not found' })).toBeInTheDocument()
   })
 })
 
+describe('page titles', () => {
+  test('every page names itself in the browser tab', async () => {
+    const p = fixture()
+    const site = 'Business Systems Portfolio'
+    const { unmount } = renderAt('/')
+    await waitFor(() => expect(document.title).toBe(site))
+    unmount()
+    const page = renderAt(`/p/${p.slug}`)
+    await waitFor(() => expect(document.title).toBe(`${p.client}: ${p.title} | ${site}`))
+    page.unmount()
+    const slide = renderAt(`/p/${p.slug}/slides/screen`)
+    await waitFor(() =>
+      expect(document.title).toBe(`The main screen, ${p.client} slides | ${site}`),
+    )
+    slide.unmount()
+    renderAt('/p/missing')
+    await waitFor(() => expect(document.title).toBe(`Project not found | ${site}`))
+  })
+})
+
 describe('slides', () => {
+  test('a slide is a still picture: nothing inside it can be reached', async () => {
+    renderAt(`/p/${fixture().slug}/slides/screen`)
+    const inside = await screen.findByText('Inside the slide')
+    expect(inside.closest('[inert]')).not.toBeNull()
+    expect(screen.getByRole('link', { name: 'Previous slide' }).closest('[inert]')).toBeNull()
+  })
+
+  test('arrow keys change slide, but not while typing in a field', async () => {
+    renderAt(`/p/${fixture().slug}/slides/before-after`)
+    const count = () => document.querySelector('.slides-count')?.textContent
+    await waitFor(() => expect(count()).toBe('Before and after, 1 of 2'))
+    const field = document.createElement('input')
+    document.body.append(field)
+    field.focus()
+    fireEvent.keyDown(field, { key: 'ArrowRight' })
+    expect(count()).toBe('Before and after, 1 of 2')
+    field.remove()
+    fireEvent.keyDown(document.body, { key: 'ArrowRight' })
+    await waitFor(() => expect(count()).toBe('The main screen, 2 of 2'))
+  })
+
+  test('a slide is not ready until fonts that started loading late have loaded', async () => {
+    let release = () => {}
+    const late = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    // Fonts are loaded when the slide mounts; then a font the slide uses starts loading.
+    let loading = false
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      get: () => ({ ready: loading ? late : Promise.resolve() }),
+    })
+    try {
+      renderAt(`/p/${fixture().slug}/slides/before-after`)
+      const stage = await screen.findByTestId('slide-stage')
+      loading = true
+      // Past the settle time: without the second fonts check the slide would be marked ready here.
+      await act(() => new Promise((r) => setTimeout(r, 1800)))
+      expect(stage).toHaveAttribute('data-slide-ready', 'false')
+      act(() => release())
+      await waitFor(() => expect(stage).toHaveAttribute('data-slide-ready', 'true'))
+    } finally {
+      Reflect.deleteProperty(document, 'fonts')
+    }
+  }, 10_000)
+
   test('a slide renders inside a 1920 by 1080 stage with next and previous', async () => {
     const p = fixture()
     renderAt(`/p/${p.slug}/slides/before-after`)

@@ -153,7 +153,7 @@
   gap: 24px;
 }
 
-.hh-head h1 {
+.hh-head h2 {
   margin: 0;
   font-size: 30px;
   font-weight: 800;
@@ -161,7 +161,7 @@
   line-height: 1.1;
 }
 
-.hh-head h1 small {
+.hh-head h2 small {
   display: block;
   font-size: 15px;
   font-weight: 500;

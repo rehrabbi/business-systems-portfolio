@@ -62,6 +62,15 @@ export const TICKETS: Ticket[] = [
     owner: 'AL',
   },
   {
+    id: 'LP-20391',
+    subject: 'Internet cuts out every evening',
+    kind: 'line, by email',
+    customer: 'Marisol Vance',
+    area: 'Riverside',
+    dueMinutes: at(10, 51),
+    owner: 'RD',
+  },
+  {
     id: 'LP-20397',
     subject: 'Paying for 300, getting about 90',
     kind: 'speed, by chat',
@@ -106,22 +115,16 @@ export const TICKETS: Ticket[] = [
     dueMinutes: at(12, 16),
     owner: null,
   },
-  {
-    id: 'LP-20415',
-    subject: 'Technician missed Saturday visit',
-    kind: 'visit, by phone message',
-    customer: 'Fatima Rahal',
-    area: 'Harrow Fields',
-    dueMinutes: at(12, 24),
-    owner: null,
-  },
 ]
 
-/** The twelve tickets below the fold, due between 12:31 and 12:40: four free, eight taken. */
-export const HIDDEN = { total: 12, free: 4, from: '12:31', to: '12:40' }
+/** The twelve tickets below the fold, due between 12:24 and 12:40: five free, seven taken. */
+export const HIDDEN = { total: 12, free: 5, from: '12:24', to: '12:40' }
 
-/** Tickets each person holds at 10:42, across the whole queue of 20. */
-export const START_COUNTS: Record<AgentKey, number> = { RD: 3, SO: 4, AL: 3, MT: 4 }
+/**
+ * Tickets each person holds in the queue of 20 at 10:42: the 11 taken ones. Rosa's other two
+ * tickets in Mine already have a first reply, so they are no longer in the queue.
+ */
+export const START_COUNTS: Record<AgentKey, number> = { RD: 1, SO: 3, AL: 3, MT: 4 }
 export const QUEUE_TOTAL = 20
 
 export interface MineCard {

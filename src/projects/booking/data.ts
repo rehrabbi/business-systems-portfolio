@@ -60,6 +60,9 @@ export interface Block {
   cancelledAt?: string
 }
 
+/** The deposit taken with every booking, kept on a no-show and carried over on a cancellation. */
+export const DEPOSIT = 20
+
 type Row = [ChairId, string, string, string, string, BlockKind?]
 
 const DAY_ROWS: Row[] = [

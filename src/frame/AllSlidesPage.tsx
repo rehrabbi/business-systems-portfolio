@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { projects } from '@/projects/registry'
 import type { Project } from '@/projects/types'
 import { ContactButton } from './ContactButton'
+import { useDocumentTitle } from './useDocumentTitle'
 import { useProjectModule } from './useProjectModule'
 
 function ProjectSlides({ project }: { project: Project }) {
@@ -40,6 +41,7 @@ function ProjectSlides({ project }: { project: Project }) {
  * (`data-slide`), so it always matches what the site actually has.
  */
 export function AllSlidesPage() {
+  useDocumentTitle('All slides')
   return (
     <div className="frame">
       <header className="frame-bar">

@@ -59,13 +59,13 @@ export function RotaWall({ still = false }: { still?: boolean }) {
         <i className="hh-pin" style={{ left: 18 }} />
         <i className="hh-pin" style={{ right: 18 }} />
         <div className="hh-head">
-          <h1>
+          <h2>
             Last week, all three cafés
             <small>
               Harbor St, Mill Lane and Quayside. {shifts} shifts, {waiting} correction{' '}
               {waiting === 1 ? 'request' : 'requests'} waiting.
             </small>
-          </h1>
+          </h2>
           <ul className="hh-key" aria-label="Key">
             <li>
               <i className="hh-k-plan" />

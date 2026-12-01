@@ -77,7 +77,7 @@ export function BudgetYear() {
 
       <div className="pu-head">
         <div>
-          <h1>{YEAR_LABEL}</h1>
+          <h2>{YEAR_LABEL}</h2>
           <p>
             {todayLine()} <b>{`${whole(sum.spent)} spent of ${whole(sum.budget)}.`}</b>{' '}
             {whole(sum.ordered)} ordered and not yet paid, {amount(sum.waiting)} waiting for

@@ -54,7 +54,7 @@ export function MinePanel({
         ))}
       </ul>
       <div className="lq-who">
-        <h3 id={`${id}-who`}>Who has what</h3>
+        <h3 id={`${id}-who`}>Who has what in the queue</h3>
         <ul aria-labelledby={`${id}-who`}>
           {who.map((w) => (
             <li key={w.key}>

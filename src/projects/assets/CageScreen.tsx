@@ -96,7 +96,7 @@ export function CageScreen() {
         <section className="afl-main" aria-labelledby={titleId}>
           <div className="afl-head">
             <div>
-              <h1 id={titleId}>Equipment cage, room B04</h1>
+              <h2 id={titleId}>Equipment cage, room B04</h2>
               <p>{summary(shelves)}</p>
             </div>
             <ul className="afl-key" aria-label="Key">
