@@ -76,7 +76,7 @@ function Masthead({ tier }: { tier: Tier }) {
   return (
     <div className="pp-mast">
       <div>
-        <h1>Brightwell price sheet</h1>
+        <h2>Brightwell price sheet</h2>
         <p className="pp-asof">
           <i aria-hidden="true" />
           Prices as of today, {AS_OF}

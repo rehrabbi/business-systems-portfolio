@@ -6,6 +6,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-01
+
+### Added
+
+- Each page names itself in the browser tab; the site has a favicon (the before-and-after divider) and link preview tags.
+- A project that fails to download, for example in a tab left open across a new release, says so and offers to reload the page.
+
+### Changed
+
+- The home page loads each project's preview only when its tile comes near the screen, so the first visit downloads far less.
+- The spec and plan refer to the owner by role.
+
+### Fixed
+
+- Loop Internet: the queue counts add up to the 20 the filters show, and Rosa's ticket due at 10:51 is in the deadline list.
+- Kiln & Clay: the sold-out reply names the piece that ran out, and the reply and slip give the same next firing.
+- Fernleaf Dental: the freed-slot log reads correctly for any patient and names the deposit.
+- Slides are still pictures: nothing inside them can be reached with Tab, and arrow keys typed into a field no longer change slide.
+- A slide is marked ready for export only after fonts that started loading late have loaded.
+- Each project page has one main heading.
+- The slide exporter stops its preview server on Windows and reports a clear error when the All slides page gives no project count.
+
 ## [1.0.1] - 2026-12-01
 
 ### Added
@@ -44,6 +66,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Browser tests that load every project page and its slides, scan each page for accessibility problems and check nothing scrolls sideways on a phone.
 - Repository setup: React, Vite, TypeScript and Tailwind CSS; Biome, Lefthook and commitlint; Vitest and Playwright with axe; continuous integration on a self-hosted runner; pull request and issue templates; the design and the build plan in `docs/`.
 
-[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/rehrabbi/business-systems-portfolio/releases/tag/v1.0.0

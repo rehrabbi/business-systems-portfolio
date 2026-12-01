@@ -652,7 +652,7 @@
   padding: 22px 40px 16px;
 }
 
-[data-brand="purchasing"] .pu-head h1 {
+[data-brand="purchasing"] .pu-head h2 {
   margin: 0;
   font-family: var(--pu-serif);
   font-weight: 500;

@@ -47,7 +47,7 @@ export function Queue({
     <section className="lq-queue" aria-labelledby={`${id}-h`}>
       <div className="lq-head">
         <div>
-          <h1 id={`${id}-h`}>Shared queue</h1>
+          <h2 id={`${id}-h`}>Shared queue</h2>
           <p>Sorted by reply deadline. Each first reply is due 2 hours after the message.</p>
         </div>
         <fieldset className="lq-filters">

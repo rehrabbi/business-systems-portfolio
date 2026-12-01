@@ -6,6 +6,8 @@ import {
   MESSAGES,
   type Message,
   money,
+  NEXT_FIRING,
+  PRODUCTS,
   type ProductId,
   STOCK,
   totalFor,
@@ -81,7 +83,8 @@ export function replyFor(s: InboxState, m: Message): string {
     return `Thanks ${name}, your order ${m.order} is made: ${what(m.item, qty)}, ${total} with postage. Here is your payment link.`
   }
   if (isSoldOut(s, m)) {
-    return `Sorry ${name}, the last ash glaze vase has just gone. A new one comes out of the kiln on 20 June and can post on 22 June, or there is a celadon vase at $135 today.`
+    const p = PRODUCTS[m.item]
+    return `Sorry ${name}, the last ${p.name.toLowerCase()} has just gone. More come out of the kiln on ${NEXT_FIRING.day} and can post on ${NEXT_FIRING.posts}, or there is ${p.instead} today.`
   }
   return `Hello ${name}, ${what(m.item, qty)} for you, ${total} with postage. I will send the payment link once the order is made.`
 }

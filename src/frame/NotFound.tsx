@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
+import { useDocumentTitle } from './useDocumentTitle'
 
 export function NotFound() {
+  useDocumentTitle('Project not found')
   return (
     <main className="frame not-found">
       <h1>Project not found</h1>

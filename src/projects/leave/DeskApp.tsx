@@ -146,11 +146,11 @@ export function DeskApp() {
       <div className="lv-body">
         <section className="lv-main" aria-label="Requests">
           <header>
-            <h1 ref={headingRef} tabIndex={-1}>
+            <h2 ref={headingRef} tabIndex={-1}>
               {left
                 ? `${left} request${left === 1 ? '' : 's'} to decide`
                 : 'Nothing left to decide'}
-            </h1>
+            </h2>
             <p className="lv-lede">
               Oldest first. Approve or decline the top sheet; the reason goes to the person who
               asked.

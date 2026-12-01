@@ -45,7 +45,7 @@ describe('Quarry Studio approver’s desk', () => {
 
   test('shows the top request sheet with its days, team grid and deadline risk', async () => {
     await demo()
-    expect(screen.getByRole('heading', { level: 1, name: '4 requests to decide' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 2, name: '4 requests to decide' })).toBeVisible()
     expect(screen.getByRole('navigation')).toHaveTextContent('Requests 4')
     const top = within(sheet('Kenji Moreau'))
     expect(top.getByRole('heading', { level: 2, name: 'Mon 6 Jul to Fri 17 Jul' })).toBeVisible()
@@ -96,7 +96,7 @@ describe('Quarry Studio approver’s desk', () => {
   test('approving the top sheet sends it off, books the weeks and logs it', async () => {
     await demo()
     await userEvent.click(button('Approve 10 days'))
-    expect(screen.getByRole('heading', { level: 1, name: '3 requests to decide' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 2, name: '3 requests to decide' })).toBeVisible()
     expect(screen.getByRole('navigation')).toHaveTextContent('Requests 3')
     expect(log()).toEqual([
       '10:12 Approved Kenji Moreau, 6 to 17 Jul',
@@ -129,7 +129,7 @@ describe('Quarry Studio approver’s desk', () => {
     expect(reason).toHaveAttribute('aria-invalid', 'true')
     expect(reason).toHaveAttribute('placeholder', 'Write a reason for Clementine first')
     expect(reason).toHaveFocus()
-    expect(screen.getByRole('heading', { level: 1, name: '2 requests to decide' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 2, name: '2 requests to decide' })).toBeVisible()
 
     await userEvent.type(reason, 'We need you at the design freeze review.')
     await userEvent.click(button('Decline'))
@@ -146,7 +146,7 @@ describe('Quarry Studio approver’s desk', () => {
     await userEvent.click(button('Approve 5 days'))
     expect(screen.getByText(/At least 4 of 5 in every day/)).toBeVisible()
     await userEvent.click(button('Approve 2 days'))
-    expect(screen.getByRole('heading', { level: 1, name: 'Nothing left to decide' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 2, name: 'Nothing left to decide' })).toBeVisible()
     expect(screen.getByRole('navigation')).toHaveTextContent('Requests 0')
     expect(screen.getByText('All decided')).toBeVisible()
     expect(screen.queryByRole('article')).not.toBeInTheDocument()

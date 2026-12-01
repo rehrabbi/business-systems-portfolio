@@ -40,7 +40,7 @@ describe('Harbor & Hearth rota wall', () => {
   test('shows last week with planned and actual shifts, and three correction requests', async () => {
     await demo()
     expect(
-      screen.getByRole('heading', { level: 1, name: /Last week, all three cafés/ }),
+      screen.getByRole('heading', { level: 2, name: /Last week, all three cafés/ }),
     ).toBeInTheDocument()
     expect(
       screen.getByText(
