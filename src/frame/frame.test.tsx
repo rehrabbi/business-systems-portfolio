@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { beforeAll, describe, expect, test } from 'vitest'
+import { beforeAll, describe, expect, test, vi } from 'vitest'
 import { App } from '@/App'
 import { projects } from '@/projects/registry'
 
@@ -81,6 +81,16 @@ describe('project page', () => {
     await userEvent.click(screen.getByRole('link', { name: 'All projects' }))
     await userEvent.click(await screen.findByRole('link', { name: new RegExp(fixture().title) }))
     expect(await screen.findByText('Count 0')).toBeInTheDocument()
+  })
+
+  test('opening a project from the gallery starts at the top of the page', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    renderAt('/')
+    scrollTo.mockClear()
+    await userEvent.click(await screen.findByRole('link', { name: new RegExp(fixture().title) }))
+    await screen.findByRole('region', { name: 'Before and after' })
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    scrollTo.mockRestore()
   })
 
   test('an unknown project shows the not-found page', () => {
