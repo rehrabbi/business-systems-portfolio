@@ -1,9 +1,10 @@
 /*
- * The portfolio frame: a quiet graphite night with no accent colour of its own. Colour comes from
- * the projects: each tile and project page is lit in its client's brand colour (--accent).
+ * The portfolio frame: One line. A single vertical line runs down the page. Left of it the page is
+ * ink and shows each business's mess; right of it the page is paper and shows the system that
+ * replaced it. See SplitPage.tsx for how the page is drawn twice and cut by the line.
  */
 
-/* The slide box first: tiles place it absolutely further down. */
+/* The slide box first: pages place it absolutely further down. */
 .slide-outer {
   position: relative;
   width: 100%;
@@ -11,243 +12,584 @@
   overflow: hidden;
 }
 
-.frame {
-  min-height: 100dvh;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 24px 96px;
-}
+/* Buttons and links shared by every page */
 
-.frame-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 72px;
-}
-
-.wordmark {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
-
+.ol-button,
 .frame-button,
 .frame-back {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
-  color: var(--color-ink);
-  text-decoration: none;
+  padding: 0 18px;
+  border-radius: 6px;
+  font: inherit;
   font-size: 15px;
-  font-weight: 550;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
   transition:
-    background-color 160ms var(--ease-out),
-    transform 160ms var(--ease-out);
+    background-color 140ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.ol-button {
+  border: 1.5px solid var(--color-cobalt);
+  background: var(--color-cobalt);
+  color: #fff;
+}
+
+.ol-button-ghost {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
 }
 
 .frame-button {
-  background: var(--color-night-3);
-  box-shadow: inset 0 0 0 1px var(--color-line);
+  border: 1.5px solid var(--color-line);
+  background: var(--color-night-2);
+  color: var(--color-ink);
 }
 
 .frame-back {
-  padding-left: 4px;
+  padding-left: 0;
+  border: 0;
+  background: none;
   color: var(--color-mute);
 }
 
 @media (hover: hover) {
+  .ol-button:hover {
+    background: var(--color-cobalt-deep);
+  }
+  .ol-button-ghost:hover {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
   .frame-button:hover {
-    background: var(--color-line);
+    background: var(--color-night-3);
   }
   .frame-back:hover {
     color: var(--color-ink);
   }
 }
 
+.ol-button:active,
 .frame-button:active,
 .frame-back:active {
   transform: scale(0.97);
 }
 
-/* Home */
+/* The split page */
 
-.hero {
-  padding: 56px 0 72px;
-  max-width: 900px;
+.ol {
+  position: relative;
+  /* While the line glides in from the right edge, its handle must not widen the page. */
+  overflow-x: clip;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
-.hero-line {
+.ol-intro {
+  animation: ol-glide 1.1s var(--ease-out) 0.25s backwards;
+}
+
+@keyframes ol-glide {
+  from {
+    --line: 100;
+  }
+}
+
+.ol :where(p, h1, h2, h3, dl, dd) {
   margin: 0;
-  font-size: clamp(34px, 5.2vw, 64px);
+}
+
+.ol-layer {
+  --bg: var(--color-paper);
+  --fg: var(--color-paper-ink);
+  --m: var(--color-paper-mute);
+  --rule: var(--color-paper-line);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* The before copy lies over the real page, clipped to the left of the line; clicks pass through. */
+.ol-before {
+  --bg: var(--color-night);
+  --fg: var(--color-ink);
+  --m: var(--color-mute);
+  --rule: #2c333b;
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((100 - var(--line)) * 1%) 0 0);
+  pointer-events: none;
+}
+
+.ol-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--line) * 1%);
+  z-index: 5;
+  width: 0;
+  pointer-events: none;
+}
+
+.ol-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--color-cobalt);
+}
+
+/* A strip along the line to grab it anywhere down the page; vertical swipes still scroll. */
+.ol-grab {
+  position: absolute;
+  top: 64px;
+  bottom: 0;
+  left: -14px;
+  width: 28px;
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.ol-tag {
+  position: absolute;
+  top: 18px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ol-tag-before {
+  right: 10px;
+  background: var(--color-night);
+  color: var(--color-mute);
+}
+
+.ol-tag-after {
+  left: 10px;
+  background: var(--color-paper);
+  color: var(--color-paper-mute);
+}
+
+/* The handle rides down the page with the reader: it sticks at the middle of the screen. */
+.ol-handle-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -24px;
+  width: 48px;
+}
+
+.ol-handle {
+  position: sticky;
+  top: calc(50dvh - 24px);
+  margin-top: 200px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-cobalt);
+  color: #fff;
+  box-shadow:
+    0 0 0 3px var(--color-paper),
+    0 10px 24px -8px rgb(0 0 0 / 0.55);
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+  transition: transform 140ms var(--ease-out);
+}
+
+.ol-handle:active {
+  transform: scale(0.92);
+}
+
+.ol-handle svg {
+  width: 26px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ol-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ol-name {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ol-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: auto;
+}
+
+.ol-link {
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* Home: the headline split by the line */
+
+.ol-hero {
+  padding: 48px 0 52px;
+}
+
+.ol-hero-line,
+.ol-hero-sub {
+  display: grid;
+  grid-template-columns: 46% 54%;
+}
+
+.ol-hero-line {
+  font-size: clamp(30px, 3.2vw, 48px);
+  font-weight: 560;
   line-height: 1.04;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
+}
+
+.ol-hero-line > span:first-child,
+.ol-hero-sub > span:first-child {
+  padding: 0 40px;
+  text-align: right;
   text-wrap: balance;
 }
 
-.hero-sub {
-  margin: 24px 0 0;
-  max-width: 56ch;
-  color: var(--color-mute);
-  font-size: 18px;
-  line-height: 1.55;
+.ol-hero-line > span:last-child,
+.ol-hero-sub > span:last-child {
+  padding: 0 40px;
+  align-self: end;
+  text-wrap: balance;
 }
 
-.empty {
-  color: var(--color-mute);
+.ol-hero-sub {
+  margin-top: 24px;
+  font-size: 17px;
+  color: var(--m);
 }
 
-.gallery {
+/* Home: one band per project */
+
+.ol-bands {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.ol-band {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 28px 24px;
+  grid-template-columns: 22.2% 55.6% 22.2%;
+  height: clamp(250px, 20vw, 340px);
+  border-top: 1px solid var(--rule);
 }
 
-/* An uneven rhythm: wide, narrow, narrow, wide, so the gallery never reads as a card grid. */
-.tile-0 {
-  grid-column: span 4;
-}
-.tile-1 {
-  grid-column: span 2;
-}
-.tile-2 {
-  grid-column: span 2;
-}
-.tile-3 {
-  grid-column: span 4;
-}
-
-@media (max-width: 900px) {
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-  .tile-0,
-  .tile-1,
-  .tile-2,
-  .tile-3 {
-    grid-column: auto;
-  }
-}
-
-.tile-link {
+.ol-band-start,
+.ol-band-end {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  color: inherit;
-  text-decoration: none;
-  border-radius: 20px;
+  min-height: 0;
+  padding: 26px 30px 26px 40px;
 }
 
-.tile-preview {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--color-night-2);
-  box-shadow:
-    inset 0 0 0 1px var(--color-line),
-    0 30px 80px -40px color-mix(in oklab, var(--accent) 55%, transparent);
-  transition:
-    transform 260ms var(--ease-out),
-    box-shadow 260ms var(--ease-out);
+.ol-band-end {
+  padding: 26px 40px 26px 30px;
 }
 
-.tile-preview .slide-outer {
-  position: absolute;
-  inset: 0;
-}
-
-.tile-preview-wait {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    var(--color-night-2) 30%,
-    var(--color-night-3) 50%,
-    var(--color-night-2) 70%
-  );
-  background-size: 200% 100%;
-  animation: wait 1.4s linear infinite;
-}
-
-@keyframes wait {
-  to {
-    background-position: -200% 0;
-  }
-}
-
-@media (hover: hover) {
-  .tile-link:hover .tile-preview {
-    transform: translateY(-4px);
-    box-shadow:
-      inset 0 0 0 1px color-mix(in oklab, var(--accent) 60%, var(--color-line)),
-      0 40px 90px -36px color-mix(in oklab, var(--accent) 75%, transparent);
-  }
-}
-
-.tile-meta {
-  display: grid;
-  gap: 4px;
-  padding: 0 4px;
-}
-
-.tile-client {
-  color: var(--accent);
-  font-size: 14px;
+.ol-client {
+  font-size: 17px;
   font-weight: 600;
 }
 
-.tile-title {
-  font-size: 22px;
-  line-height: 1.2;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+.ol-label {
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--m);
   text-wrap: balance;
 }
 
-.tile-label {
-  color: var(--color-mute);
-  font-size: 14px;
+.ol-band-title {
+  margin-top: auto;
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-stretch: 75%;
+  font-weight: 640;
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* The title is the link; its target stretches over the whole band. */
+.ol-band-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ol-band-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.ol-fix {
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.ol-go {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-cobalt);
+}
+
+@media (hover: hover) {
+  .ol-band:hover .ol-go {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* The band's picture: a 16:9 still cropped to the band's height at its own --crop point. */
+.ol-pic {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  background: color-mix(in oklab, var(--bg) 92%, var(--fg));
+}
+
+.ol-pic-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  transform: translateY(calc(var(--crop) * (100cqh - 56.25cqw)));
+}
+
+.ol-pic-wait {
+  position: absolute;
+  inset: 0;
+}
+
+.ol-empty {
+  padding: 40px;
+  color: var(--m);
+}
+
+.ol-foot {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  padding: 48px 0 64px;
+  border-top: 1px solid var(--rule);
+  font-size: 17px;
+  color: var(--m);
+}
+
+.ol-foot p {
+  padding: 0 40px;
+  text-align: right;
 }
 
 /* Project page */
 
-.project-head {
-  padding: 40px 0 36px;
-  max-width: 880px;
+.op-head {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  padding: 30px 0 26px;
 }
 
-.project-client {
-  margin: 0 0 10px;
-  color: var(--accent);
+.op-head-before,
+.op-head-after {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 0 40px;
+}
+
+.op-head-before {
+  justify-items: end;
+  text-align: right;
+}
+
+.op-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: inherit;
+  gap: 4px 14px;
+  align-items: baseline;
+  font-size: 15px;
+  color: var(--m);
+}
+
+.op-head-before .op-meta {
+  justify-content: flex-end;
+}
+
+.op-meta b {
+  font-size: 17px;
   font-weight: 600;
+  color: var(--fg);
 }
 
-.project-title {
-  margin: 0;
-  font-size: clamp(32px, 4.6vw, 56px);
-  line-height: 1.05;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+.project-title,
+.op-system {
+  font-size: clamp(32px, 3.4vw, 50px);
+  font-stretch: 75%;
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-.project-label {
-  margin: 14px 0 0;
-  color: var(--color-mute);
+.op-cmp {
+  display: grid;
+  grid-template-columns: 19.4% 57.8% 22.8%;
+}
+
+.op-hint {
+  align-self: end;
+  padding: 0 24px 0 40px;
+  font-size: 15px;
+  color: var(--m);
+  text-align: right;
+}
+
+.op-pic {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--bg) 92%, var(--fg));
+  cursor: ew-resize;
+  user-select: none;
+  /* Vertical swipes scroll the page; sideways drags move the line. */
+  touch-action: pan-y;
+}
+
+.op-pic-frame {
+  position: absolute;
+  inset: 0;
+}
+
+.op-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 40px 0 24px;
+}
+
+.op-actions .ol-button {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.op-story {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  padding: 36px 0 64px;
+}
+
+.story {
+  padding: 0 40px;
+}
+
+.story-list {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 14px 20px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.story-item {
+  display: contents;
+}
+
+.story-item dt {
+  color: var(--m);
+}
+
+.story-item dd {
+  text-wrap: pretty;
+}
+
+.op-fix {
+  padding: 0 40px;
+}
+
+.op-fix-label {
+  margin-bottom: 6px;
+  font-size: 16px;
+  color: var(--m);
+}
+
+.op-fix-text {
+  max-width: 34em;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+}
+
+.op-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 24px;
+  font-size: 15px;
+}
+
+.op-next a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.op-next-dir {
+  color: var(--m);
+}
+
+/* A plain page while a project loads, or if it cannot */
+
+.ol-plain {
+  --rule: var(--color-line);
+  --m: var(--color-mute);
+  min-height: 100dvh;
+}
+
+.op-wait-page {
+  padding: 40px;
 }
 
 .project-wait {
   height: 480px;
-  border-radius: 24px;
+  border-radius: 8px;
   background: var(--color-night-2);
 }
 
@@ -256,7 +598,7 @@
   justify-items: start;
   gap: 16px;
   padding: 32px;
-  border-radius: 24px;
+  border-radius: 8px;
   background: var(--color-night-2);
   font-size: 18px;
   line-height: 1.5;
@@ -267,194 +609,37 @@
   max-width: 48ch;
 }
 
-.compare-box {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--color-night-2);
-  box-shadow:
-    inset 0 0 0 1px var(--color-line),
-    0 50px 120px -60px color-mix(in oklab, var(--accent) 60%, transparent);
-  /* Vertical swipes scroll the page; sideways drags move the divider. */
-  touch-action: pan-y;
-  user-select: none;
-  cursor: ew-resize;
-}
+/* The live demo, below the split, on paper */
 
-.compare-intro {
-  animation: compare-intro 1.3s var(--ease-out) 0.3s backwards;
-}
-
-@keyframes compare-intro {
-  from {
-    --split: 86%;
-  }
-}
-
-.compare-layer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.compare-after {
-  clip-path: inset(0 0 0 var(--split));
-}
-
-.compare-handle {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--split);
-  width: 44px;
-  margin-left: -22px;
-  display: grid;
-  place-items: center;
-  outline: none;
-}
-
-.compare-handle::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--color-ink);
-}
-
-.compare-grip {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background: var(--color-ink);
-  box-shadow: 0 8px 24px rgb(5 8 12 / 0.45);
-  transition: transform 160ms var(--ease-out);
-}
-
-.compare-handle:focus-visible .compare-grip {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-@media (hover: hover) {
-  .compare-handle:hover .compare-grip {
-    transform: scale(1.08);
-  }
-}
-
-.compare-tag {
-  position: absolute;
-  top: 16px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgb(15 20 27 / 0.72);
-  backdrop-filter: blur(8px);
-  font-size: 13px;
-  font-weight: 600;
-  pointer-events: none;
-}
-
-.compare-tag-before {
-  left: 16px;
-}
-.compare-tag-after {
-  right: 16px;
-}
-
-.story {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 24px 48px;
-  padding: 72px 0;
-}
-
-@media (max-width: 900px) {
-  .story {
-    grid-template-columns: 1fr;
-    padding: 48px 0;
-  }
-}
-
-.story-heading,
-.demo-heading {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-
-.story-list {
-  margin: 0;
-  display: grid;
-  gap: 28px;
-}
-
-.story-item dt {
-  color: var(--accent);
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.story-item dd {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.45;
-  max-width: 60ch;
-}
-
-.story-fix {
-  grid-column: 2;
-  margin: 8px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--color-line);
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--color-mute);
-}
-
-@media (max-width: 900px) {
-  .story-fix {
-    grid-column: 1;
-  }
-}
-
-.story-fix-label {
-  color: var(--color-ink);
-  font-weight: 650;
-  margin-right: 6px;
+.demo {
+  padding: 44px 40px 96px;
+  border-top: 2px solid var(--color-cobalt);
+  background: var(--color-paper);
+  color: var(--color-paper-ink);
 }
 
 .demo-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
-}
-
-.demo-stage {
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: inset 0 0 0 1px var(--color-line);
-}
-
-.demo-head {
-  flex-wrap: wrap;
+  margin-bottom: 22px;
 }
 
 .demo-heading {
+  margin: 0;
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-stretch: 75%;
+  font-weight: 640;
+  letter-spacing: -0.012em;
   white-space: nowrap;
 }
 
-.demo-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
+.demo-stage {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--color-paper-line);
 }
 
 /* On wide screens the demo is already near full size, so the full size view is not offered. */
@@ -487,7 +672,117 @@
   top: 12px;
   left: 16px;
   z-index: 101;
-  background: var(--color-night-3);
+}
+
+/* Phones and narrow windows: everything stacks, and the line still cuts the whole page. */
+@media (max-width: 760px) {
+  .ol-top {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    padding: 10px 20px;
+  }
+
+  .ol-tag {
+    display: none;
+  }
+
+  .ol-hero {
+    padding: 32px 0 36px;
+  }
+
+  .ol-hero-line,
+  .ol-hero-sub,
+  .ol-foot,
+  .op-head,
+  .op-story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ol-hero-line > span:first-child,
+  .ol-hero-sub > span:first-child,
+  .ol-hero-line > span:last-child,
+  .ol-hero-sub > span:last-child,
+  .ol-foot p {
+    padding: 0 20px;
+    text-align: left;
+  }
+
+  .ol-hero-line > span:last-child {
+    margin-top: 6px;
+  }
+
+  .ol-band {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .ol-band-start,
+  .ol-band-end {
+    padding: 22px 20px;
+  }
+
+  .ol-band-title {
+    margin-top: 14px;
+  }
+
+  .ol-pic {
+    aspect-ratio: 16 / 9;
+  }
+
+  .op-head {
+    gap: 18px;
+    padding: 24px 0;
+  }
+
+  .op-head-before,
+  .op-head-after,
+  .story,
+  .op-fix {
+    padding: 0 20px;
+  }
+
+  .op-head-before {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .op-head-before .op-meta {
+    justify-content: flex-start;
+  }
+
+  .op-cmp {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .op-hint {
+    padding: 0 20px;
+    text-align: left;
+  }
+
+  .op-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0 20px;
+  }
+
+  .op-story {
+    gap: 28px;
+  }
+
+  .story-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .story-item dd {
+    margin-bottom: 12px;
+  }
+
+  .demo {
+    padding: 32px 20px 64px;
+  }
 }
 
 /* Slides */
@@ -514,6 +809,7 @@
   gap: 16px;
   padding: 12px 24px;
   flex-wrap: wrap;
+  border-bottom: 2px solid var(--color-cobalt);
 }
 
 .slides-count {
@@ -528,7 +824,7 @@
 
 .slides-area {
   position: relative;
-  margin: 0 24px 24px;
+  margin: 24px;
 }
 
 .slides-export {
@@ -537,6 +833,30 @@
 
 .slides-export .slides-area {
   margin: 0;
+}
+
+/* All slides and not found: plain ink pages */
+
+.frame {
+  min-height: 100dvh;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px 96px;
+}
+
+.frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.frame-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .not-found {
@@ -548,8 +868,10 @@
 
 .not-found h1 {
   margin: 0;
-  font-size: 40px;
-  letter-spacing: -0.03em;
+  font-size: 44px;
+  font-stretch: 75%;
+  font-weight: 640;
+  letter-spacing: -0.015em;
 }
 
 .not-found p {
@@ -557,18 +879,12 @@
   color: var(--color-mute);
 }
 
-.frame-bar-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* All slides */
-
 .all-slides-heading {
-  margin: 32px 0 40px;
-  font-size: clamp(32px, 4.6vw, 56px);
-  letter-spacing: -0.035em;
+  margin: 36px 0 40px;
+  font-size: clamp(34px, 4vw, 54px);
+  font-stretch: 75%;
+  font-weight: 640;
+  letter-spacing: -0.015em;
 }
 
 .all-slides {
@@ -576,7 +892,12 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 40px;
+  gap: 0;
+}
+
+.all-slides-project {
+  padding: 24px 0;
+  border-top: 1px solid var(--color-line);
 }
 
 .all-slides-project h2 {
@@ -584,7 +905,7 @@
   gap: 4px;
   margin: 0 0 14px;
   font-size: 20px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .all-slides-title {
@@ -604,4 +925,20 @@
 
 .all-slides-wait {
   color: var(--color-mute);
+}
+
+/* Keyboard focus, last so it wins */
+
+.ol .ol-band-link:focus-visible {
+  outline: none;
+}
+
+.ol .ol-band-link:focus-visible::after {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: -4px;
+}
+
+.ol .ol-handle:focus-visible {
+  outline: 3px solid var(--color-paper-ink);
+  outline-offset: 3px;
 }
