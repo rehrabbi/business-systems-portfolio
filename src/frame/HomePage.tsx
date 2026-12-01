@@ -5,6 +5,7 @@ import { labelFor, projects } from '@/projects/registry'
 import type { Project } from '@/projects/types'
 import { ContactButton } from './ContactButton'
 import { SlideStage } from './SlideStage'
+import { useDocumentTitle } from './useDocumentTitle'
 import { useProjectModule } from './useProjectModule'
 
 /** A tile's live preview, loaded only once the tile comes near the screen. */
@@ -47,6 +48,7 @@ function Tile({ project, index }: { project: Project; index: number }) {
 }
 
 export function HomePage() {
+  useDocumentTitle('')
   return (
     <div className="frame">
       <header className="frame-bar">

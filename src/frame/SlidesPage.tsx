@@ -4,6 +4,7 @@ import { projectBySlug } from '@/projects/registry'
 import { LoadFailed } from './LoadFailed'
 import { NotFound } from './NotFound'
 import { SlideStage } from './SlideStage'
+import { useDocumentTitle } from './useDocumentTitle'
 import { useProjectLoad } from './useProjectModule'
 
 const typing = (target: EventTarget | null) =>
@@ -25,6 +26,8 @@ export function SlidesPage() {
   const index = slides.findIndex((s) => s.id === id)
   const prev = index > 0 ? slides[index - 1] : undefined
   const next = index >= 0 && index < slides.length - 1 ? slides[index + 1] : undefined
+  const current = slides[index]
+  useDocumentTitle(project && current ? `${current.title}, ${project.client} slides` : null)
 
   useEffect(() => {
     if (!project) return

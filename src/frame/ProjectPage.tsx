@@ -10,12 +10,14 @@ import { ContactButton } from './ContactButton'
 import { LoadFailed } from './LoadFailed'
 import { NotFound } from './NotFound'
 import { ProblemStory } from './ProblemStory'
+import { useDocumentTitle } from './useDocumentTitle'
 import { useProjectLoad } from './useProjectModule'
 
 export function ProjectPage() {
   const { slug } = useParams()
   const project = projectBySlug(slug)
   const { module, failed } = useProjectLoad(project)
+  useDocumentTitle(project ? `${project.client}: ${project.title}` : null)
   const [full, setFull] = useState(false)
   const openButton = useRef<HTMLButtonElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)

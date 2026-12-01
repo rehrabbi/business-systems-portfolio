@@ -232,6 +232,26 @@ describe('project page', () => {
   })
 })
 
+describe('page titles', () => {
+  test('every page names itself in the browser tab', async () => {
+    const p = fixture()
+    const site = 'Business Systems Portfolio'
+    const { unmount } = renderAt('/')
+    await waitFor(() => expect(document.title).toBe(site))
+    unmount()
+    const page = renderAt(`/p/${p.slug}`)
+    await waitFor(() => expect(document.title).toBe(`${p.client}: ${p.title} | ${site}`))
+    page.unmount()
+    const slide = renderAt(`/p/${p.slug}/slides/screen`)
+    await waitFor(() =>
+      expect(document.title).toBe(`The main screen, ${p.client} slides | ${site}`),
+    )
+    slide.unmount()
+    renderAt('/p/missing')
+    await waitFor(() => expect(document.title).toBe(`Project not found | ${site}`))
+  })
+})
+
 describe('slides', () => {
   test('a slide is a still picture: nothing inside it can be reached', async () => {
     renderAt(`/p/${fixture().slug}/slides/screen`)
