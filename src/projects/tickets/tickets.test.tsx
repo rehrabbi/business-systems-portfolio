@@ -19,7 +19,7 @@ const ticketRow = (id: string) =>
     .getAllByRole('listitem')
     .find((li) => li.textContent?.includes(id))
 const whoCount = (name: string) =>
-  within(screen.getByRole('list', { name: 'Who has what' }))
+  within(screen.getByRole('list', { name: 'Who has what in the queue' }))
     .getByText(name)
     .closest('li')
 const logItems = () =>
@@ -41,12 +41,15 @@ describe('Loop Internet shared queue', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Shared queue' })).toBeInTheDocument()
     expect(screen.getByText('10:42:00')).toBeInTheDocument()
     expect(within(group('Past the deadline')).getAllByRole('listitem')).toHaveLength(1)
-    expect(within(group('Due in the next 30 minutes')).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(group('Due in the next 30 minutes')).getAllByRole('listitem')).toHaveLength(4)
     expect(within(group('Due later')).getAllByRole('listitem')).toHaveLength(4)
     expect(ticketRow('LP-20388')).toHaveTextContent('Charged twice for May')
     expect(ticketRow('LP-20388')).toHaveTextContent('11:00 over')
     expect(ticketRow('LP-20394')).toHaveTextContent('7:00 left')
     expect(ticketRow('LP-20394')).toHaveTextContent('Ade Lindqvist')
+    expect(ticketRow('LP-20391')).toHaveTextContent('Internet cuts out every evening')
+    expect(ticketRow('LP-20391')).toHaveTextContent('9:00 left')
+    expect(ticketRow('LP-20391')).toHaveTextContent('Rosa Delgado')
     expect(ticketRow('LP-20405')).toHaveTextContent('49 min left')
     expect(ticketRow('LP-20415')).toHaveTextContent('1 h 42 min left')
     expect(takeButtons()).toHaveLength(5)
@@ -64,9 +67,14 @@ describe('Loop Internet shared queue', () => {
     )
     expect(cards).toHaveLength(3)
     expect(cards[0]).toHaveTextContent('Sam Okoro has it open as well')
-    expect(whoCount('Rosa (you)')).toHaveTextContent('3')
-    expect(whoCount('Sam Okoro')).toHaveTextContent('4')
+    expect(whoCount('Rosa (you)')).toHaveTextContent('1')
+    expect(whoCount('Sam Okoro')).toHaveTextContent('3')
     expect(whoCount('Nobody yet')).toHaveTextContent('9')
+    // Everyone in the queue is counted once: the rows add up to the 20 the filters show.
+    const rows = within(screen.getByRole('list', { name: 'Who has what in the queue' }))
+      .getAllByRole('listitem')
+      .map((li) => Number(li.textContent?.match(/(\d+)$/)?.[1] ?? Number.NaN))
+    expect(rows.reduce((a, b) => a + b, 0)).toBe(20)
     expect(logItems()).toHaveLength(3)
     expect(logItems()[0]).toHaveTextContent('10:40Sam Okoro opened LP-20391. You were told.')
   })
@@ -92,7 +100,7 @@ describe('Loop Internet shared queue', () => {
 
     expect(filter(/Nobody yet/)).toHaveTextContent('8')
     expect(filter(/Taken/)).toHaveTextContent('12')
-    expect(whoCount('Rosa (you)')).toHaveTextContent('4')
+    expect(whoCount('Rosa (you)')).toHaveTextContent('2')
     expect(whoCount('Nobody yet')).toHaveTextContent('8')
 
     expect(logItems()).toHaveLength(3)
@@ -125,12 +133,12 @@ describe('Loop Internet shared queue', () => {
     expect(within(queue()).getAllByRole('listitem')).toHaveLength(4)
 
     await userEvent.click(filter(/Taken/))
-    expect(within(queue()).getAllByRole('listitem')).toHaveLength(4)
+    expect(within(queue()).getAllByRole('listitem')).toHaveLength(5)
     expect(takeButtons()).toHaveLength(0)
     expect(screen.queryByRole('list', { name: 'Past the deadline' })).toBeInTheDocument()
 
     await userEvent.click(filter(/Everyone/))
-    expect(within(queue()).getAllByRole('listitem')).toHaveLength(8)
+    expect(within(queue()).getAllByRole('listitem')).toHaveLength(9)
   })
 
   test('the held outage strip opens its details', async () => {
