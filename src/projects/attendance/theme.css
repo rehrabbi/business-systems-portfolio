@@ -1,491 +1,692 @@
 /*
- * Harbor & Hearth Cafes: warm and hospitable. The app borrows a cafe order ticket: latte paper,
- * brick terracotta and espresso ink, DM Serif Display headings over Work Sans.
+ * Harbor & Hearth, the rota wall: white rota paper on a cool grey wall, one deep blue for
+ * everything that really happened, marigold sticky notes for correction requests in the person's
+ * own hand. Hanken Grotesk, with Caveat only on the notes.
  */
 
 [data-brand="attendance"] {
-  --hh-paper: #f7ead9;
-  --hh-ticket: #fffaf2;
-  --hh-ink: #2e221c;
-  --hh-mute: #7a6658;
-  --hh-brick: #b9502f;
-  --hh-brick-soft: #f1d3c4;
-  --hh-sage: #4f7a5c;
-  --hh-sage-soft: #dcebdd;
-  --hh-line: #e6d3bd;
-  font-family: "Work Sans Variable", system-ui, sans-serif;
-  color: var(--hh-ink);
+  --hh-wall: #d2d7dd;
+  --hh-paper: #ffffff;
+  --hh-ink: #18212c;
+  --hh-mute: #525d6a;
+  --hh-grid: #dfe3e8;
+  --hh-plan: #dbe3f1;
+  --hh-blue: #1c3d8f;
+  --hh-note: #f4b42a;
+  --hh-note-ink: #1f1a0c;
+  --hh-blue-soft: #c7d3ee;
+  --hh-hatch: #f1f3f6;
+  --hh-press: #f1f4f8;
+  --hh-edge: #aab3be;
+  --hh-focus: #f0c04a;
+  --hh-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --hh-hand: "Caveat Variable", cursive;
 }
 
-.hh-app {
-  background: var(--hh-paper);
-  min-height: 600px;
+/* The wall */
+
+.hh-wall {
+  width: 100%;
+  height: 100%;
+  background: var(--hh-wall);
+  color: var(--hh-ink);
+  font-family: var(--hh-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  display: grid;
+  grid-template-rows: 64px minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.hh-wall *,
+.hh-wall *::before,
+.hh-wall *::after {
+  box-sizing: border-box;
 }
 
 .hh-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 18px 28px;
-  border-bottom: 1px dashed var(--hh-line);
+  gap: 30px;
+  padding: 0 36px;
 }
 
-.hh-brand {
+.hh-mark {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: 22px;
-  color: var(--hh-ink);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.01em;
 }
 
-/* The mark: a cup with a brick saucer. */
-.hh-mark {
-  position: relative;
-  width: 22px;
-  height: 18px;
-  border-radius: 0 0 9px 9px;
-  background: var(--hh-ink);
+.hh-mark-icon {
+  width: 28px;
+  height: 28px;
 }
 
-.hh-mark span {
-  position: absolute;
-  left: -4px;
-  right: -4px;
-  bottom: -5px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--hh-brick);
+.hh-nav {
+  display: flex;
+  gap: 4px;
 }
 
-.hh-place {
+.hh-nav span {
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 15px;
   color: var(--hh-mute);
-  font-size: 14px;
+  font-weight: 500;
 }
 
-.hh-body {
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 28px;
-  padding: 28px;
-}
-
-@media (max-width: 900px) {
-  .hh-body {
-    grid-template-columns: 1fr;
-    padding: 16px;
-  }
-  .hh-place {
-    display: none;
-  }
-}
-
-/* The clock-in card is a ticket with a torn top edge. */
-.hh-ticket {
-  position: relative;
-  background: var(--hh-ticket);
-  padding: 30px 24px 22px;
-  display: grid;
-  gap: 16px;
-  justify-items: stretch;
-  box-shadow: 0 18px 40px -24px rgb(46 34 28 / 0.45);
-}
-
-.hh-ticket-cut {
-  position: absolute;
-  top: -6px;
-  left: 0;
-  right: 0;
-  height: 12px;
-  margin: 0;
-  background: radial-gradient(circle at 6px 0, transparent 6px, var(--hh-ticket) 6.5px) repeat-x;
-  background-size: 12px 12px;
-}
-
-.hh-clock {
-  position: relative;
-  justify-self: center;
-  width: 168px;
-  height: 168px;
-  border-radius: 50%;
+.hh-nav span.hh-on {
   background: var(--hh-paper);
-  box-shadow:
-    inset 0 0 0 6px var(--hh-ink),
-    inset 0 0 0 9px var(--hh-paper),
-    inset 0 0 0 10px var(--hh-line);
+  color: var(--hh-ink);
+  font-weight: 600;
 }
 
-.hh-tick {
-  position: absolute;
-  inset: 14px;
+.hh-week {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.hh-tick::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 2px;
-  height: 9px;
-  margin-left: -1px;
-  background: var(--hh-mute);
+.hh-btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 1.5px solid var(--hh-edge);
+  background: var(--hh-paper);
+  color: var(--hh-ink);
+  cursor: pointer;
+  transition:
+    transform 140ms ease-out,
+    background-color 140ms ease-out;
 }
 
-.hh-hand {
-  position: absolute;
-  left: 50%;
-  bottom: 50%;
-  transform-origin: 50% 100%;
+.hh-btn:active {
+  transform: scale(0.96);
+}
+
+.hh-btn.hh-sq {
+  width: 38px;
+  padding: 0;
+  font-size: 18px;
+}
+
+/* The rota paper */
+
+.hh-paper {
+  position: relative;
+  margin: 4px 36px 0;
+  background: var(--hh-paper);
   border-radius: 3px;
-}
-
-/* The sweep: the minute hand travels to the new time. */
-.hh-hand[data-sweep="on"] {
-  transition: transform 700ms cubic-bezier(0.34, 1.3, 0.64, 1);
-}
-
-.hh-hand-hour {
-  width: 6px;
-  height: 44px;
-  margin-left: -3px;
-  background: var(--hh-ink);
-}
-
-.hh-hand-minute {
-  width: 3px;
-  height: 64px;
-  margin-left: -1.5px;
-  background: var(--hh-brick);
+  padding: 22px 112px 14px 26px;
+  box-shadow:
+    0 1px 0 #b9c0c9,
+    0 24px 40px -28px rgb(24 33 44 / 0.45);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+  min-height: 0;
 }
 
 .hh-pin {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  top: 10px;
   width: 12px;
   height: 12px;
-  margin: -6px 0 0 -6px;
   border-radius: 50%;
-  background: var(--hh-ink);
-  box-shadow: 0 0 0 3px var(--hh-ticket);
+  background: var(--hh-blue);
+  box-shadow: 0 2px 2px rgb(0 0 0 / 0.25);
 }
 
-.hh-now {
-  margin: 0;
+.hh-head {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 22px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-}
-
-.hh-step {
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 5px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--hh-line);
-  background: transparent;
-  color: var(--hh-mute);
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-}
-
-@media (hover: hover) {
-  .hh-step:hover {
-    background: var(--hh-paper);
-    color: var(--hh-ink);
-  }
-}
-
-.hh-field {
-  display: grid;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.hh-field select,
-.hh-field input {
-  font: inherit;
-  font-weight: 450;
-  font-size: 15px;
-  padding: 10px 12px;
-  border: 1px solid #d8c4ad;
-  border-radius: 6px;
-  background: #fff;
-  color: var(--hh-ink);
-}
-
-.hh-field select:focus-visible,
-.hh-field input:focus-visible {
-  outline: 2px solid var(--hh-brick);
-  outline-offset: 2px;
-}
-
-.hh-button {
-  font: inherit;
-  font-weight: 650;
-  font-size: 14px;
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--hh-ink);
-  color: var(--hh-ticket);
-  cursor: pointer;
-  transition:
-    transform 150ms ease,
-    background-color 150ms ease;
-}
-
-.hh-button-big {
-  padding: 15px;
-  font-size: 17px;
-  background: var(--hh-brick);
-}
-
-.hh-button-quiet {
-  background: transparent;
-  color: var(--hh-ink);
-  box-shadow: inset 0 0 0 1.5px var(--hh-ink);
-}
-
-.hh-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.hh-button:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-@media (hover: hover) {
-  .hh-button-big:hover:not(:disabled) {
-    background: #a4462a;
-  }
-}
-
-.hh-done {
-  margin: 0;
-  min-height: 20px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--hh-sage);
-}
-
-.hh-side {
-  display: grid;
+  align-items: end;
+  justify-content: space-between;
   gap: 24px;
-  align-content: start;
-  min-width: 0;
 }
 
-.hh-h3 {
-  margin: 0 0 12px;
-  font-family: "DM Serif Display", Georgia, serif;
-  font-weight: 400;
-  font-size: 24px;
+.hh-head h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
-.hh-board,
-.hh-fixes {
-  list-style: none;
+.hh-head h1 small {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--hh-mute);
+  letter-spacing: 0;
+  margin-top: 5px;
+}
+
+.hh-key {
   margin: 0;
   padding: 0;
-  display: grid;
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+  color: var(--hh-mute);
+  align-items: center;
+}
+
+.hh-key li {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
 }
 
-.hh-person {
-  display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background: var(--hh-ticket);
-  border-radius: 8px;
+.hh-k-plan {
+  width: 30px;
+  height: 16px;
+  background: var(--hh-plan);
+  border-radius: 3px;
 }
 
-.hh-initials {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+.hh-k-act {
+  width: 30px;
+  height: 5px;
+  background: var(--hh-blue);
+  border-radius: 3px;
+}
+
+.hh-k-note {
+  width: 16px;
+  height: 16px;
+  background: var(--hh-note);
+  transform: rotate(-4deg);
+}
+
+.hh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The grid: a row per person, a column per day */
+
+.hh-grid {
   display: grid;
-  place-items: center;
-  background: var(--hh-paper);
+  grid-template-columns: 184px repeat(7, minmax(0, 1fr));
+  grid-template-rows: 34px repeat(6, minmax(0, 1fr)) 40px;
+  border-top: 2px solid var(--hh-ink);
+  min-height: 0;
+}
+
+.hh-rows,
+.hh-row {
+  display: contents;
+}
+
+:where(.hh-grid) th,
+:where(.hh-grid) td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0;
+  font-weight: inherit;
+}
+
+.hh-row > * {
+  border-bottom: 1px solid var(--hh-grid);
+  border-right: 1px solid var(--hh-grid);
+}
+
+.hh-dh {
+  font-size: 14px;
   font-weight: 700;
-  font-size: 13px;
+  padding: 8px 10px 0;
+}
+
+.hh-dh span {
+  font-weight: 500;
+  color: var(--hh-mute);
 }
 
 .hh-who {
+  padding: 10px 12px 8px 0;
   display: grid;
-  min-width: 0;
+  align-content: center;
+  gap: 1px;
 }
 
-.hh-who strong {
-  font-weight: 600;
+.hh-who b {
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .hh-who span {
+  font-size: 14px;
   color: var(--hh-mute);
-  font-size: 13px;
 }
 
-.hh-status {
-  justify-self: start;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 650;
+.hh-who em {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--hh-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hh-cell {
+  position: relative;
+  min-width: 0;
+}
+
+.hh-cell.hh-off {
+  color: var(--hh-mute);
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(135deg, transparent 0 7px, var(--hh-hatch) 7px 8px);
+}
+
+.hh-shift {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  color: var(--hh-ink);
+  border: 0;
+  border-radius: 0;
+  padding: 8px 9px 6px;
+  display: grid;
+  grid-template-rows: auto 24px auto;
+  align-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+.hh-shift:active {
+  background: var(--hh-press);
+}
+
+.hh-shift.hh-sel {
+  box-shadow: inset 0 0 0 2.5px var(--hh-blue);
+}
+
+.hh-plan {
+  font-size: 14px;
+  color: var(--hh-mute);
   white-space: nowrap;
 }
 
-.hh-st-ok {
-  background: var(--hh-sage-soft);
-  color: #2f5a3c;
-}
-.hh-st-late {
-  background: var(--hh-brick-soft);
-  color: #8e3a20;
-}
-.hh-st-warn {
-  background: #f7e2b3;
-  color: #7a5410;
-}
-.hh-st-quiet {
-  background: var(--hh-paper);
-  color: var(--hh-mute);
+.hh-plan b {
+  color: var(--hh-ink);
+  font-weight: 700;
+  margin-right: 4px;
 }
 
-.hh-fix {
+.hh-bar {
+  position: relative;
+  display: block;
+}
+
+.hh-pl {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: var(--hh-plan);
+  border-radius: 3px;
+}
+
+.hh-ac {
+  position: absolute;
+  top: 9px;
+  height: 6px;
+  background: var(--hh-blue);
+  border-radius: 3px;
+}
+
+.hh-ac[data-draw="on"] {
+  animation: hh-draw 760ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: calc(var(--i) * 34ms + 200ms);
+}
+
+.hh-ac::before,
+.hh-ac::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 16px;
+  background: var(--hh-blue);
+}
+
+.hh-ac::before {
+  left: 0;
+}
+
+.hh-ac::after {
+  right: 0;
+}
+
+.hh-ac.hh-open {
+  background: repeating-linear-gradient(90deg, var(--hh-blue) 0 6px, transparent 6px 10px);
+}
+
+.hh-ac.hh-open::after {
+  display: none;
+}
+
+@keyframes hh-draw {
+  from {
+    clip-path: inset(-6px 100% -6px 0);
+  }
+  to {
+    clip-path: inset(-6px 0 -6px 0);
+  }
+}
+
+.hh-act {
+  font-size: 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.hh-act b {
+  color: var(--hh-blue);
+  font-weight: 800;
+}
+
+.hh-sum {
+  font-size: 14px;
+  color: var(--hh-mute);
+  padding: 10px 9px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hh-sum b {
+  color: var(--hh-ink);
+  font-weight: 700;
+}
+
+/* Sticky notes: correction requests in the person's own hand */
+
+.hh-note {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: calc(100% - 16px);
+  width: 138px;
+  padding: 8px 10px 9px;
+  background: var(--hh-note);
+  color: var(--hh-note-ink);
+  font-family: var(--hh-hand);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.02;
+  transform: rotate(-3deg);
+  box-shadow: 0 10px 14px -8px rgb(24 33 44 / 0.45);
+  pointer-events: none;
+}
+
+.hh-note.hh-note-r {
+  transform: rotate(2.5deg);
+}
+
+.hh-note.hh-note-edge {
+  left: calc(100% - 34px);
+  top: 34px;
+}
+
+.hh-note.hh-note-gone {
+  animation: hh-peel 420ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes hh-peel {
+  to {
+    transform: translate(30px, -40px) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+/* The detail strip under the sheet */
+
+.hh-detail {
+  margin: 16px 36px 22px;
+  background: var(--hh-blue);
+  color: #fff;
+  border-radius: 10px;
+  padding: 18px 22px;
   display: grid;
-  gap: 10px;
-  padding: 14px;
-  background: var(--hh-ticket);
-  border-radius: 8px;
+  grid-template-columns: 290px minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+  min-height: 100px;
 }
 
-.hh-fix-head {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  flex-wrap: wrap;
-}
-
-.hh-fix-head span,
-.hh-fix-note {
-  color: var(--hh-mute);
-  font-size: 13px;
-}
-
-.hh-fix-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 12px;
-}
-
-.hh-error {
-  flex-basis: 100%;
+.hh-detail h2 {
   margin: 0;
-  color: #8e3a20;
-  font-size: 13px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  outline: none;
 }
 
-/* The before: a group chat and a paper logbook. */
-.hh-before-wrap {
-  height: 100%;
-  background: #ddd6cd;
-  padding: 3%;
+.hh-detail h2 span {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--hh-blue-soft);
+  margin-top: 3px;
+}
+
+.hh-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, auto) minmax(0, 1fr);
+  gap: 4px 26px;
+  font-size: 15px;
+}
+
+.hh-facts dt {
+  font-size: 14px;
+  color: var(--hh-blue-soft);
+}
+
+.hh-facts dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hh-facts .hh-req dd {
+  white-space: normal;
+}
+
+.hh-facts q {
+  font-family: var(--hh-hand);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.1;
+  quotes: none;
+}
+
+.hh-do {
+  display: flex;
+  gap: 10px;
+}
+
+.hh-do .hh-btn {
+  border-color: #fff;
+}
+
+.hh-do .hh-btn.hh-ghost {
+  background: transparent;
+  color: #fff;
+}
+
+/* The before: a group chat on a phone and a paper logbook, on the back-room desk */
+
+.hh-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--hh-wall);
+}
+
+.hh-fill-before {
+  background: #c9ced5;
 }
 
 .hh-before {
-  height: 100%;
+  width: 1440px;
+  height: 810px;
+  background:
+    radial-gradient(circle at 70% 30%, rgb(255 255 255 / 0.35), transparent 60%),
+    linear-gradient(160deg, #cfd4da, #b7bec7);
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 4%;
+  grid-template-columns: 470px 640px;
+  justify-content: center;
   align-items: center;
+  gap: 90px;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  color: #1b1b1b;
 }
 
-.hh-chat {
+.hh-phone {
   margin: 0;
-  background: #e9eef2;
-  border-radius: 18px;
-  padding: 14px;
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.16);
+  height: 740px;
+  background: #ece5dd;
+  border: 14px solid #1c1f24;
+  border-radius: 54px;
+  padding: 0 18px 18px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  overflow: hidden;
+  box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.55);
+  transform: rotate(-3deg);
+}
+
+.hh-phone-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 34px 8px;
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .hh-chat-title {
-  margin: 0 0 10px;
+  margin: 0 -18px 14px;
+  padding: 12px 22px;
+  background: #1f6f5c;
+  color: #fff;
+  font-size: 22px;
   font-weight: 700;
-  text-align: center;
+  line-height: 1.2;
 }
 
-.hh-chat ul {
+.hh-chat-count {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.hh-chat {
   list-style: none;
   margin: 0;
   padding: 0;
+  min-height: 0;
+  overflow: hidden;
   display: grid;
-  gap: 8px;
+  align-content: end;
+  gap: 10px;
 }
 
 .hh-msg {
   display: grid;
   gap: 4px;
-  padding: 8px 10px;
-  border-radius: 12px;
+  padding: 9px 12px 6px;
+  border-radius: 14px;
   background: #fff;
-  max-width: 88%;
+  max-width: 82%;
+  font-size: 20px;
+  line-height: 1.25;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.12);
 }
 
-.hh-msg:nth-child(even) {
+.hh-msg-mine {
   justify-self: end;
-  background: #d7f2cf;
+  background: #d8f6c4;
 }
 
 .hh-msg-who {
   font-weight: 700;
-  font-size: 12px;
-  color: #3b6fb6;
+  font-size: 16px;
+  color: #b0447b;
+}
+
+.hh-msg:nth-child(odd) .hh-msg-who {
+  color: #2d6fb5;
 }
 
 .hh-msg-photo {
-  height: 46px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #b9a48c, #6f6152);
+  width: 200px;
+  height: 96px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 42%, #e6c3a3 0 22px, transparent 23px),
+    radial-gradient(ellipse at 50% 100%, #3d4c63 0 58px, transparent 59px),
+    linear-gradient(135deg, #a99377, #6d604f);
+  filter: blur(0.6px) saturate(0.9);
 }
 
 .hh-msg-time {
   justify-self: end;
-  font-size: 11px;
-  color: #8a8a8a;
+  font-size: 13px;
+  color: #7a7a7a;
 }
 
 .hh-log {
   margin: 0;
-  background: #fdfbf4;
-  padding: 14px 16px;
-  transform: rotate(-2deg);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.18);
-  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
-  font-size: 14px;
-  background-image: repeating-linear-gradient(transparent 0 25px, #c9d8e8 25px 26px);
+  background-color: #fdfbf2;
+  background-image: repeating-linear-gradient(transparent 0 47px, #b9cde3 47px 48px);
+  background-position: 0 14px;
+  padding: 26px 34px 30px 58px;
+  transform: rotate(2deg);
+  box-shadow: 0 34px 60px -28px rgb(0 0 0 / 0.5);
+  font-family: var(--hh-hand);
+  font-size: 32px;
+  color: #283c6e;
+  position: relative;
+}
+
+.hh-log::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px;
+  width: 2px;
+  background: #e39a9a;
 }
 
 .hh-log-title {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 34px;
+  line-height: 48px;
 }
 
 .hh-log table {
@@ -493,119 +694,95 @@
   width: 100%;
 }
 
+.hh-log th {
+  text-align: left;
+  font-weight: 600;
+  height: 48px;
+  padding: 0 8px;
+  color: #5a6a8e;
+}
+
 .hh-log td {
-  height: 26px;
-  padding: 0 6px;
-  color: #283c6e;
+  height: 48px;
+  padding: 0 8px;
+  line-height: 1;
+}
+
+.hh-log td s {
+  color: #6c7a99;
+  margin-right: 4px;
 }
 
 .hh-log td.hh-log-q {
-  color: #b23a2a;
+  color: #a3291c;
 }
 
-/* The after, at a glance. */
-.hh-after {
-  height: 100%;
-  background: var(--hh-paper);
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 24px;
-  padding: 4% 4.5%;
-  align-items: center;
-}
-
-.hh-after-clock {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-}
-
-.hh-after-time {
+.hh-log-foot {
   margin: 0;
-  font-size: 22px;
-  font-weight: 650;
-}
-
-@media (max-width: 700px) {
-  .hh-after {
-    grid-template-columns: 1fr;
-  }
-  .hh-after-clock {
-    display: none;
-  }
+  line-height: 48px;
+  color: #a3291c;
+  text-align: right;
 }
 
 /* Slides */
+
 .hh-slide {
   width: 1920px;
   height: 1080px;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(900px 600px at 15% 90%, rgb(185 80 47 / 0.22), transparent 60%), #2e221c;
-}
-
-.hh-slide-window {
-  width: 1440px;
-  overflow: hidden;
-  border-radius: 14px;
-  box-shadow: 0 60px 140px rgb(0 0 0 / 0.5);
-  zoom: 1.15;
-}
-
-.hh-slide-split {
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  padding: 100px;
-  place-items: stretch;
+  background: var(--hh-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  font-family: var(--hh-sans);
 }
 
 .hh-slide-half {
-  position: relative;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #ddd6cd;
-  box-shadow: 0 50px 120px rgb(0 0 0 / 0.45);
-}
-
-.hh-slide-half > .hh-before {
-  padding: 120px 40px 40px;
-  zoom: 1.2;
-}
-
-.hh-slide-after {
-  background: var(--hh-paper);
-}
-
-.hh-slide-after > .hh-after {
-  padding-top: 110px;
-  grid-template-columns: 1fr;
-  align-content: start;
-  zoom: 1.1;
+  display: grid;
+  gap: 18px;
 }
 
 .hh-slide-tag {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  z-index: 1;
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: var(--hh-ink);
-  color: var(--hh-ticket);
-  font-family: "DM Serif Display", Georgia, serif;
   font-size: 22px;
+  font-weight: 600;
+  color: var(--hh-blue-soft);
 }
 
-.hh-slide-after .hh-slide-tag {
-  left: auto;
-  right: 22px;
-  background: var(--hh-brick);
+.hh-slide-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 50px 100px -40px rgb(0 0 0 / 0.6);
 }
 
-/* Focus rings for the controls, after their base rules. */
-.hh-app .hh-button:focus-visible,
-.hh-app .hh-step:focus-visible {
-  outline: 2px solid var(--hh-brick);
+.hh-slide-shot > div {
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-ac[data-draw],
+  .hh-note.hh-note-gone {
+    animation: none;
+  }
+  .hh-btn,
+  .hh-shift {
+    transition: none;
+  }
+}
+
+/* Focus last, so it wins over every state above. Ink on the paper and wall, marigold on blue. */
+
+[data-brand="attendance"] .hh-btn:focus-visible,
+[data-brand="attendance"] .hh-shift:focus-visible {
+  outline: 3px solid var(--hh-ink);
   outline-offset: 2px;
+  transition: none;
+}
+
+[data-brand="attendance"] .hh-shift:focus-visible {
+  outline-offset: -3px;
+}
+
+[data-brand="attendance"] .hh-detail .hh-btn:focus-visible {
+  outline-color: var(--hh-focus);
 }

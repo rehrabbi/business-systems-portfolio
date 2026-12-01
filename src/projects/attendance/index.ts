@@ -12,8 +12,8 @@ export const attendanceProject: Project = {
       'Payday, when clock-ins are scattered across selfies in a group chat and a paper logbook full of crossed-out times.',
     cost: 'An afternoon of payroll every two weeks, pay disputes that sour the team, and missing clock-outs nobody can prove.',
   },
-  fix: 'An attendance system where staff clock in on one screen, lateness is worked out against each shift, and a missing clock-out is corrected and approved instead of guessed.',
+  fix: 'A live rota wall that sets every planned shift against the real clock-in and clock-out, so late starts and missing clock-outs show at a glance and staff corrections are approved in one click.',
   brand: 'attendance',
-  accent: '#d9774f',
+  accent: '#f4b42a',
   load: () => import('./module').then((m) => m.default),
 }
