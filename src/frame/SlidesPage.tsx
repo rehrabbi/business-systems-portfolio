@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { projectBySlug } from '@/projects/registry'
+import { LoadFailed } from './LoadFailed'
 import { NotFound } from './NotFound'
 import { SlideStage } from './SlideStage'
-import { useProjectModule } from './useProjectModule'
+import { useProjectLoad } from './useProjectModule'
 
 const typing = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
@@ -17,7 +18,7 @@ export function SlidesPage() {
   const { slug, id } = useParams()
   const navigate = useNavigate()
   const project = projectBySlug(slug)
-  const module = useProjectModule(project)
+  const { module, failed } = useProjectLoad(project)
   const exporting = typeof window !== 'undefined' && window.location.search.includes('export')
 
   const slides = module?.slides ?? []
@@ -38,7 +39,15 @@ export function SlidesPage() {
   }, [project, prev, next, navigate])
 
   if (!project) return <NotFound />
-  if (!module) return <div className="slides" aria-busy="true" />
+  if (!module) {
+    return failed ? (
+      <div className="slides">
+        <LoadFailed />
+      </div>
+    ) : (
+      <div className="slides" aria-busy="true" />
+    )
+  }
   const slide = slides[index]
   if (!slide) return <NotFound />
 

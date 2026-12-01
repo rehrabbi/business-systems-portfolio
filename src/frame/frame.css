@@ -251,6 +251,22 @@
   background: var(--color-night-2);
 }
 
+.load-failed {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--color-night-2);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.load-failed p {
+  margin: 0;
+  max-width: 48ch;
+}
+
 .compare-box {
   position: relative;
   aspect-ratio: 16 / 9;

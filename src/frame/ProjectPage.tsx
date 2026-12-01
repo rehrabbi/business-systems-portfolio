@@ -7,14 +7,15 @@ import { Link, useParams } from 'react-router'
 import { labelFor, projectBySlug } from '@/projects/registry'
 import { BeforeAfter } from './BeforeAfter'
 import { ContactButton } from './ContactButton'
+import { LoadFailed } from './LoadFailed'
 import { NotFound } from './NotFound'
 import { ProblemStory } from './ProblemStory'
-import { useProjectModule } from './useProjectModule'
+import { useProjectLoad } from './useProjectModule'
 
 export function ProjectPage() {
   const { slug } = useParams()
   const project = projectBySlug(slug)
-  const module = useProjectModule(project)
+  const { module, failed } = useProjectLoad(project)
   const [full, setFull] = useState(false)
   const openButton = useRef<HTMLButtonElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
@@ -115,6 +116,8 @@ export function ProjectPage() {
               </div>
             </section>
           </>
+        ) : failed ? (
+          <LoadFailed />
         ) : (
           <div className="project-wait" aria-busy="true" />
         )}

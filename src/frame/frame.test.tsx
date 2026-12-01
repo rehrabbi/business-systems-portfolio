@@ -170,6 +170,27 @@ describe('project page', () => {
     scrollTo.mockRestore()
   })
 
+  test('a project that fails to load says so and offers a reload', async () => {
+    const load = vi.spyOn(fixture(), 'load').mockRejectedValue(new Error('chunk missing'))
+    try {
+      renderAt(`/p/${fixture().slug}`)
+      expect(await screen.findByRole('alert')).toHaveTextContent('This project did not load.')
+      expect(screen.getByRole('button', { name: 'Reload the page' })).toBeInTheDocument()
+    } finally {
+      load.mockRestore()
+    }
+  })
+
+  test('a slide whose project fails to load says so too', async () => {
+    const load = vi.spyOn(fixture(), 'load').mockRejectedValue(new Error('chunk missing'))
+    try {
+      renderAt(`/p/${fixture().slug}/slides/screen`)
+      expect(await screen.findByRole('alert')).toHaveTextContent('This project did not load.')
+    } finally {
+      load.mockRestore()
+    }
+  })
+
   test('an unknown project shows the not-found page', () => {
     renderAt('/p/missing')
     expect(screen.getByRole('heading', { name: 'Project not found' })).toBeInTheDocument()
