@@ -9,7 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - How we work: the second step is now Review. No price is given on the first call; we work out what the project needs, and the fixed price follows in a written proposal. Websites, stores and small systems are still priced from the standard packages.
-- The Pricing page says the same in its opening line.
+- The Pricing page is now a Services page with no prices. For each service it lists what you get, the rounds of changes, the free support and the usual timeline, plus what every project includes, how payment works and what is not included. Prices are sent in the written proposal. Old links to /pricing open the Services page.
+- Websites are designed and built by us only (Squarespace and WordPress are no longer offered); online stores are a Shopify store set up by us or a custom store built by us (WooCommerce is no longer offered).
 
 ## [1.2.0] - 2026-12-02
 
