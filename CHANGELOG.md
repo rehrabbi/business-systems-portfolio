@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-02
+
 ### Changed
 
 - How we work: the second step is now Review. No price is given on the first call; we work out what the project needs, and the fixed price follows in a written proposal. Websites, stores and small systems are still priced from the standard packages.
@@ -88,7 +90,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Browser tests that load every project page and its slides, scan each page for accessibility problems and check nothing scrolls sideways on a phone.
 - Repository setup: React, Vite, TypeScript and Tailwind CSS; Biome, Lefthook and commitlint; Vitest and Playwright with axe; continuous integration on a self-hosted runner; pull request and issue templates; the design and the build plan in `docs/`.
 
-[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.1...v1.0.2
