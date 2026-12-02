@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- A Pricing page with "starting from" prices in pesos and US dollars for websites, online stores, business systems, automations and care plans.
+- A How we work page with the ten steps every project follows, from the first call to care after launch.
+- Links to both pages in the home page's top bar.
+
 ## [1.1.0] - 2026-12-01
 
 ### Changed
