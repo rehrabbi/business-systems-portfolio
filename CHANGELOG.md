@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-02
+
 ### Added
 
 - A Pricing page with "starting from" prices in pesos and US dollars for websites, online stores, business systems, automations and care plans.
@@ -80,7 +82,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Browser tests that load every project page and its slides, scan each page for accessibility problems and check nothing scrolls sideways on a phone.
 - Repository setup: React, Vite, TypeScript and Tailwind CSS; Biome, Lefthook and commitlint; Vitest and Playwright with axe; continuous integration on a self-hosted runner; pull request and issue templates; the design and the build plan in `docs/`.
 
-[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.0.0...v1.0.1
