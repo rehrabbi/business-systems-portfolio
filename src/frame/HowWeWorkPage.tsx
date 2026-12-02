@@ -36,8 +36,8 @@ export function HowWeWorkPage() {
             launch after the final payment clears.
           </p>
           <p>
-            <Link to="/pricing" className="ol-link">
-              See pricing
+            <Link to="/services" className="ol-link">
+              See our services
             </Link>
           </p>
         </div>

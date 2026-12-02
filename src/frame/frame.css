@@ -934,7 +934,7 @@
   color: var(--color-mute);
 }
 
-/* Pricing and how we work: plain ink pages, one column of rows divided by rules */
+/* Services and how we work: plain ink pages, one column of rows divided by rules */
 
 .info {
   max-width: 880px;
@@ -986,24 +986,54 @@
   line-height: 1.5;
 }
 
-.offer-price {
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  display: grid;
-  align-content: start;
-  justify-items: end;
-  gap: 2px;
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.offer-includes,
+.info-list {
+  list-style: disc;
+  margin: 4px 0 0;
+  padding-left: 18px;
+  max-width: 60ch;
+  line-height: 1.5;
 }
 
-.offer-usd {
+.offer-includes li + li,
+.info-list li + li {
+  margin-top: 4px;
+}
+
+/* Rounds, free support and timeline sit in the right column on wide screens */
+.offer-facts {
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 15rem;
   color: var(--color-mute);
-  font-size: 15px;
-  font-weight: 450;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.offer-facts li + li {
+  margin-top: 6px;
+}
+
+.info-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+}
+
+.info-subheading {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.info-text {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--color-mute);
+  line-height: 1.5;
 }
 
 .steps {
@@ -1041,11 +1071,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .offer-price {
+  .offer-facts {
     grid-row: auto;
     grid-column: 1;
-    justify-items: start;
-    margin-top: 6px;
+    width: auto;
+    margin-top: 8px;
   }
 }
 

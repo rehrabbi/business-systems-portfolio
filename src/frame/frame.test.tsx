@@ -370,43 +370,71 @@ describe('slides', () => {
   })
 })
 
-describe('pricing and how we work', () => {
-  test('the home page links to pricing and to how we work', () => {
+describe('services and how we work', () => {
+  test('the home page links to services and to how we work', () => {
     renderAt('/')
     // The before copy is hidden from assistive tech, so each link is found once.
-    expect(screen.getByRole('link', { name: 'Pricing' })).toHaveAttribute('href', '/pricing')
+    expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/services')
     expect(screen.getByRole('link', { name: 'How we work' })).toHaveAttribute(
       'href',
       '/how-we-work',
     )
   })
 
-  test('pricing shows a starting price in pesos and in US dollars for every offer', () => {
-    renderAt('/pricing')
-    expect(screen.getByRole('heading', { level: 1, name: 'Pricing' })).toBeInTheDocument()
-    const offers = screen.getByRole('list', { name: 'Starting prices' })
-    const expected: Array<[string, string, string]> = [
-      ['Websites', '₱35,000', '$2,000'],
-      ['Online stores', '₱90,000', '$4,500'],
-      ['Business systems', '₱30,000', '$1,200'],
-      ['Automations and AI helpers', '₱24,000', '$900'],
-      ['Care plans', '₱3,500', '$95'],
-    ]
-    for (const [name, php, usd] of expected) {
-      const offer = within(offers)
+  test('services lists each service with what you get, rounds, support and timeline', () => {
+    renderAt('/services')
+    expect(screen.getByRole('heading', { level: 1, name: 'Services' })).toBeInTheDocument()
+    const list = screen.getByRole('list', { name: 'Our services' })
+    for (const name of [
+      'Websites',
+      'Online stores',
+      'Business systems',
+      'Automations and AI helpers',
+      'Care plans',
+    ]) {
+      const item = within(list)
         .getByRole('heading', { level: 2, name })
         .closest('li') as HTMLElement
-      expect(within(offer).getByText(`from ${php}`, { exact: false })).toBeInTheDocument()
-      expect(within(offer).getByText(`from ${usd}`, { exact: false })).toBeInTheDocument()
+      expect(within(item).getAllByRole('listitem').length, name).toBeGreaterThan(1)
     }
+    const websites = within(list)
+      .getByRole('heading', { level: 2, name: 'Websites' })
+      .closest('li') as HTMLElement
+    expect(websites).toHaveTextContent(/2 rounds of changes/)
+    expect(websites).toHaveTextContent(/30 days of free support/)
+    expect(websites).toHaveTextContent(/2 weeks \(Starter\) or 4 weeks \(Business\)/)
+    expect(screen.getByRole('heading', { level: 2, name: 'Every project includes' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 2, name: 'How payment works' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 2, name: 'Not included' })).toBeVisible()
     expect(screen.getByRole('link', { name: /how we work/i })).toHaveAttribute(
       'href',
       '/how-we-work',
     )
   })
 
-  test('pricing and how we work show no email address', () => {
-    for (const path of ['/pricing', '/how-we-work']) {
+  test('services shows no prices; the price comes in a written proposal', () => {
+    renderAt('/services')
+    const text = document.body.textContent ?? ''
+    expect(text).not.toMatch(/₱|\$\s?\d|US dollars|pesos/)
+    expect(text).not.toMatch(/starting price|from ₱|from \$/i)
+    expect(screen.getAllByText(/written proposal/).length).toBeGreaterThan(0)
+  })
+
+  test('services offers only our own builds and Shopify, with no other platforms named', () => {
+    renderAt('/services')
+    const text = screen.getByRole('list', { name: 'Our services' }).textContent ?? ''
+    expect(text).toMatch(/built by us/i)
+    expect(text).toMatch(/Shopify/)
+    expect(text).not.toMatch(/Squarespace|WordPress|WooCommerce/)
+  })
+
+  test('the old pricing address opens the services page', async () => {
+    renderAt('/pricing')
+    expect(await screen.findByRole('heading', { level: 1, name: 'Services' })).toBeInTheDocument()
+  })
+
+  test('services and how we work show no email address', () => {
+    for (const path of ['/services', '/how-we-work']) {
       const { container, unmount } = renderAt(path)
       expect(container.querySelector('a[href^="mailto:"]'), path).toBeNull()
       expect(container.textContent, path).not.toMatch(/@/)
@@ -422,7 +450,7 @@ describe('pricing and how we work', () => {
     expect(steps[0]).toHaveTextContent(/Discovery call/)
     expect(steps[7]).toHaveTextContent(/Launch/)
     expect(steps[9]).toHaveTextContent(/Support and care/)
-    expect(screen.getByRole('link', { name: /pricing/i })).toHaveAttribute('href', '/pricing')
+    expect(screen.getByRole('link', { name: /services/i })).toHaveAttribute('href', '/services')
   })
 
   test('no price is given on the first call; it follows in a written proposal', () => {
@@ -433,14 +461,13 @@ describe('pricing and how we work', () => {
     expect(steps[2]).toHaveTextContent(/fixed price in writing/)
     expect(document.body.textContent).not.toMatch(/priced from the call/)
     unmount()
-    renderAt('/pricing')
-    expect(screen.getByText(/send the fixed price in a written proposal/)).toBeInTheDocument()
+    renderAt('/services')
     expect(document.body.textContent).not.toMatch(/after a first call/)
   })
 
   test('both pages name themselves in the browser tab', async () => {
-    renderAt('/pricing')
-    await waitFor(() => expect(document.title).toBe('Pricing | Business Systems Portfolio'))
+    renderAt('/services')
+    await waitFor(() => expect(document.title).toBe('Services | Business Systems Portfolio'))
     renderAt('/how-we-work')
     await waitFor(() => expect(document.title).toBe('How we work | Business Systems Portfolio'))
   })

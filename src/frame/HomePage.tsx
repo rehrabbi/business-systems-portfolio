@@ -71,8 +71,8 @@ function Home({ side }: { side: Side }) {
       <header className="ol-top">
         <h1 className="ol-name">Business Systems Portfolio</h1>
         <span className="ol-top-actions">
-          <Link to="/pricing" className="ol-link">
-            Pricing
+          <Link to="/services" className="ol-link">
+            Services
           </Link>
           <Link to="/how-we-work" className="ol-link">
             How we work
