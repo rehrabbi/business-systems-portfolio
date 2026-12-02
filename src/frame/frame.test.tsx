@@ -369,3 +369,66 @@ describe('slides', () => {
     )
   })
 })
+
+describe('pricing and how we work', () => {
+  test('the home page links to pricing and to how we work', () => {
+    renderAt('/')
+    // The before copy is hidden from assistive tech, so each link is found once.
+    expect(screen.getByRole('link', { name: 'Pricing' })).toHaveAttribute('href', '/pricing')
+    expect(screen.getByRole('link', { name: 'How we work' })).toHaveAttribute(
+      'href',
+      '/how-we-work',
+    )
+  })
+
+  test('pricing shows a starting price in pesos and in US dollars for every offer', () => {
+    renderAt('/pricing')
+    expect(screen.getByRole('heading', { level: 1, name: 'Pricing' })).toBeInTheDocument()
+    const offers = screen.getByRole('list', { name: 'Starting prices' })
+    const expected: Array<[string, string, string]> = [
+      ['Websites', '₱35,000', '$2,000'],
+      ['Online stores', '₱90,000', '$4,500'],
+      ['Business systems', '₱30,000', '$1,200'],
+      ['Automations and AI helpers', '₱24,000', '$900'],
+      ['Care plans', '₱3,500', '$95'],
+    ]
+    for (const [name, php, usd] of expected) {
+      const offer = within(offers)
+        .getByRole('heading', { level: 2, name })
+        .closest('li') as HTMLElement
+      expect(within(offer).getByText(`from ${php}`, { exact: false })).toBeInTheDocument()
+      expect(within(offer).getByText(`from ${usd}`, { exact: false })).toBeInTheDocument()
+    }
+    expect(screen.getByRole('link', { name: /how we work/i })).toHaveAttribute(
+      'href',
+      '/how-we-work',
+    )
+  })
+
+  test('pricing and how we work show no email address', () => {
+    for (const path of ['/pricing', '/how-we-work']) {
+      const { container, unmount } = renderAt(path)
+      expect(container.querySelector('a[href^="mailto:"]'), path).toBeNull()
+      expect(container.textContent, path).not.toMatch(/@/)
+      unmount()
+    }
+  })
+
+  test('how we work lists the ten steps in order', () => {
+    renderAt('/how-we-work')
+    expect(screen.getByRole('heading', { level: 1, name: 'How we work' })).toBeInTheDocument()
+    const steps = within(screen.getByRole('list', { name: 'The steps' })).getAllByRole('listitem')
+    expect(steps).toHaveLength(10)
+    expect(steps[0]).toHaveTextContent(/Discovery call/)
+    expect(steps[7]).toHaveTextContent(/Launch/)
+    expect(steps[9]).toHaveTextContent(/Support and care/)
+    expect(screen.getByRole('link', { name: /pricing/i })).toHaveAttribute('href', '/pricing')
+  })
+
+  test('both pages name themselves in the browser tab', async () => {
+    renderAt('/pricing')
+    await waitFor(() => expect(document.title).toBe('Pricing | Business Systems Portfolio'))
+    renderAt('/how-we-work')
+    await waitFor(() => expect(document.title).toBe('How we work | Business Systems Portfolio'))
+  })
+})

@@ -29,7 +29,7 @@ test('the slide is marked ready once fonts and motion have settled', async ({ pa
   })
 })
 
-for (const path of ['/', '/p/fixture']) {
+for (const path of ['/', '/p/fixture', '/pricing', '/how-we-work']) {
   test(`no accessibility problems on ${path}`, async ({ page }) => {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
@@ -40,7 +40,7 @@ for (const path of ['/', '/p/fixture']) {
 
 test('the page never scrolls sideways on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 })
-  for (const path of ['/', '/p/fixture']) {
+  for (const path of ['/', '/p/fixture', '/pricing', '/how-we-work']) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const overflow = await page.evaluate(

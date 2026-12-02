@@ -674,6 +674,13 @@
   z-index: 101;
 }
 
+/* Mid-size windows: the top bar's links reach the line, so its Before and After labels step aside. */
+@media (max-width: 1100px) {
+  .ol-tag {
+    display: none;
+  }
+}
+
 /* Phones and narrow windows: everything stacks, and the line still cuts the whole page. */
 @media (max-width: 760px) {
   .ol-top {
@@ -925,6 +932,121 @@
 
 .all-slides-wait {
   color: var(--color-mute);
+}
+
+/* Pricing and how we work: plain ink pages, one column of rows divided by rules */
+
+.info {
+  max-width: 880px;
+}
+
+.info-heading {
+  margin: 36px 0 12px;
+  font-size: clamp(34px, 4vw, 54px);
+  font-stretch: 75%;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+}
+
+.info-lead {
+  margin: 0 0 32px;
+  max-width: 62ch;
+  color: var(--color-mute);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.offers,
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 32px;
+  padding: 22px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.offer-name,
+.step-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.offer-what,
+.step-what {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-mute);
+  line-height: 1.5;
+}
+
+.offer-price {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  gap: 2px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.offer-usd {
+  color: var(--color-mute);
+  font-size: 15px;
+  font-weight: 450;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.step {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.step::before {
+  content: counter(step, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  color: var(--color-cobalt);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-notes {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+  max-width: 62ch;
+  color: var(--color-mute);
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer-price {
+    grid-row: auto;
+    grid-column: 1;
+    justify-items: start;
+    margin-top: 6px;
+  }
 }
 
 /* Keyboard focus, last so it wins */
