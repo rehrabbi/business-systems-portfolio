@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { offers } from './offers'
 import { useDocumentTitle } from './useDocumentTitle'
 
-/** Starting prices only, in pesos and US dollars. The full rate card is sent after a first call. */
+/** Starting prices only, in pesos and US dollars. A project's own price follows in a written proposal. */
 export function PricingPage() {
   useDocumentTitle('Pricing')
   return (
@@ -16,7 +16,8 @@ export function PricingPage() {
         <h1 className="info-heading">Pricing</h1>
         <p className="info-lead">
           Every project has a fixed price, agreed in writing before work starts. These are starting
-          prices; the full rate card comes after a first call.
+          prices. We don't quote on the first call: we review what your project needs, then send the
+          fixed price in a written proposal.
         </p>
         <ul className="offers" aria-label="Starting prices">
           {offers.map((o) => (

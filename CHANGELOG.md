@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- How we work: the second step is now Review. No price is given on the first call; we work out what the project needs, and the fixed price follows in a written proposal. Websites, stores and small systems are still priced from the standard packages.
+- The Pricing page says the same in its opening line.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

@@ -425,6 +425,19 @@ describe('pricing and how we work', () => {
     expect(screen.getByRole('link', { name: /pricing/i })).toHaveAttribute('href', '/pricing')
   })
 
+  test('no price is given on the first call; it follows in a written proposal', () => {
+    const { unmount } = renderAt('/how-we-work')
+    const steps = within(screen.getByRole('list', { name: 'The steps' })).getAllByRole('listitem')
+    expect(steps[1]).toHaveTextContent(/^Review/)
+    expect(steps[1]).toHaveTextContent(/We don't give a price on the call/)
+    expect(steps[2]).toHaveTextContent(/fixed price in writing/)
+    expect(document.body.textContent).not.toMatch(/priced from the call/)
+    unmount()
+    renderAt('/pricing')
+    expect(screen.getByText(/send the fixed price in a written proposal/)).toBeInTheDocument()
+    expect(document.body.textContent).not.toMatch(/after a first call/)
+  })
+
   test('both pages name themselves in the browser tab', async () => {
     renderAt('/pricing')
     await waitFor(() => expect(document.title).toBe('Pricing | Business Systems Portfolio'))

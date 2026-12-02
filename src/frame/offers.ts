@@ -54,12 +54,12 @@ export const steps: Array<{ name: string; what: string }> = [
     what: 'We learn what is going wrong, who it affects and what fixed looks like. No charge.',
   },
   {
-    name: 'Scoping',
-    what: 'Websites, stores and small systems are priced from the call. Bigger systems start with paid scoping or a planning phase, credited to the build.',
+    name: 'Review',
+    what: "We don't give a price on the call. Afterwards we work out the parts and the process your project needs. Websites, stores and small systems are then priced from our standard packages. Bigger systems start with paid scoping or a planning phase, credited to the build.",
   },
   {
     name: 'Proposal',
-    what: 'A scope document that lists exactly what we build and what is left out, a fixed price, every running cost and the timeline.',
+    what: 'We send the fixed price in writing, with a scope document that lists exactly what we build and what is left out, every running cost and the timeline.',
   },
   {
     name: 'Start',
