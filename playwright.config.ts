@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// Port 4280: the office PC's CI runner serves other projects' test builds on 4180 to 4190.
+// Not Vite's usual port, so a dev server can stay open while the tests run.
 const PORT = 4280
 
 /** Browser tests run against the production build, on a phone and on a desktop. */

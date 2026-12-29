@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- A security policy, a scan for committed secrets on every push, and monthly dependency updates.
+
+### Changed
+
+- The repository is public. Checks now run on GitHub's own machines.
+
 ## [1.3.2] - 2026-12-29
 
 ### Fixed
@@ -100,7 +108,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - Atlas Field Labs: the equipment cage drawn as its shelves, where every empty slot shows who has the item and when it is due.
 - A shared screen canvas: every demo is designed at 1440 x 900 and scaled to fit, so it looks the same on a phone, a laptop and a slide.
 - Browser tests that load every project page and its slides, scan each page for accessibility problems and check nothing scrolls sideways on a phone.
-- Repository setup: React, Vite, TypeScript and Tailwind CSS; Biome, Lefthook and commitlint; Vitest and Playwright with axe; continuous integration on a self-hosted runner; pull request and issue templates; the design and the build plan in `docs/`.
+- Repository setup: React, Vite, TypeScript and Tailwind CSS; Biome, Lefthook and commitlint; Vitest and Playwright with axe; continuous integration; pull request and issue templates.
 
 [Unreleased]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.3.2...HEAD
 [1.3.2]: https://github.com/rehrabbi/business-systems-portfolio/compare/v1.3.1...v1.3.2

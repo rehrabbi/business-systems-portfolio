@@ -1,5 +1,11 @@
 # Business Systems Portfolio
 
+[![CI](https://github.com/rehrabbi/business-systems-portfolio/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/rehrabbi/business-systems-portfolio/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/rehrabbi/business-systems-portfolio)](https://github.com/rehrabbi/business-systems-portfolio/releases)
+[![Live site](https://img.shields.io/badge/live-business--systems--portfolio.vercel.app-1f6feb)](https://business-systems-portfolio.vercel.app)
+
+[![The home page: twelve business problems, each with the system that fixes it](public/brand/og-image.jpg)](https://business-systems-portfolio.vercel.app)
+
 Twelve business problems and the systems that fix them. Each project shows the mess first (a spreadsheet, a group chat, a paper notebook, a shared inbox), then the system that replaces it, as a working demo with its own made-up brand.
 
 The site is frontend only. Every person, business, price and record in it is made up, and nothing is saved to a server.
@@ -42,10 +48,16 @@ Requires Node 24 and pnpm 12.
 - Every change is made on a feature branch and merged into `develop` by pull request, after review and passing checks.
 - Releases go from `develop` into `main` with a version tag, a changelog entry and a GitHub release.
 - Commit messages follow Conventional Commits and are checked on every commit and pull request.
-- Checks run on every pull request: lint, types, unit tests, the build, commit messages, and browser tests on a phone and a desktop.
+- Checks run on every pull request: lint, types, unit tests, the build, commit messages, browser tests on a phone and a desktop, and a scan for committed secrets.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the details, and [docs/specs](docs/specs) and [docs/plans](docs/plans) for the design and the build plan.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the details and [CHANGELOG.md](CHANGELOG.md) for what each version changed.
 
 ## Stack
 
 React, Vite, TypeScript, Tailwind CSS, React Router and Motion, tested with Vitest, Testing Library, Playwright and axe.
+
+## Security and license
+
+Found a problem? See [SECURITY.md](SECURITY.md).
+
+The code is public to read and review, and all rights are reserved. See [LICENSE](LICENSE).
