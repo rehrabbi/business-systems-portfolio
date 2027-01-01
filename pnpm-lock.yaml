@@ -206,8 +206,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource-variable/geologica':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/golos-text':
         specifier: ^5.3.0
         version: 5.3.0
@@ -537,8 +537,8 @@ packages:
   '@fontsource-variable/geist@5.3.0':
     resolution: {integrity: sha512-j0m+vLQuG5XAYoHtGCVu0spvlGreR3EzpECUVzkFmI1mTVnAO38l/NEPDCFgZ177JxzYJCLSmTQibIiYPilGrA==}
 
-  '@fontsource-variable/geologica@5.3.0':
-    resolution: {integrity: sha512-N4pGIVYOXkyXDMooL/HeNYWbx7aMxRP+xABgkjZwi6bVeM/GM/cqHdO8UNFQiR5QR52yLI1RrzgKxm0DKWO2wQ==}
+  '@fontsource-variable/geologica@6.0.1':
+    resolution: {integrity: sha512-nVZ6QO0ghTG5O6bJ9v8mjVwcBAw8DyjD85TPYvz6KSwhKqXLdWcqiIAcg/ryjw1q78uAOGtXUjwEET6L0EUrkA==}
 
   '@fontsource-variable/golos-text@5.3.0':
     resolution: {integrity: sha512-D+Evz5yqXYh6tsalc537FS+cPDWn2FTdO8j/K1ZZuFAvA7ib6WnusTiihciq7mMnm6GBo6XTlh0JXPrhBsam2g==}
@@ -1983,7 +1983,7 @@ snapshots:
 
   '@fontsource-variable/geist@5.3.0': {}
 
-  '@fontsource-variable/geologica@5.3.0': {}
+  '@fontsource-variable/geologica@6.0.1': {}
 
   '@fontsource-variable/golos-text@5.3.0': {}
 
