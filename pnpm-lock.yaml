@@ -239,8 +239,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/gloock':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/spectral':
         specifier: ^5.3.0
         version: 5.3.0
@@ -570,8 +570,8 @@ packages:
   '@fontsource-variable/work-sans@5.3.0':
     resolution: {integrity: sha512-le8h/OIIuhm5Z7TdvuMw0yKg2gaCZUiMec8zaumsVVjzeJRBPEF0bQI/MkaZDHCVzZDvZoP/O2LiGOSfDLSbaw==}
 
-  '@fontsource/gloock@5.3.0':
-    resolution: {integrity: sha512-vGvBRavw/y3aTCsz1uTNydQjCfRLGNOnSpmn/Qs3EZDqPAKBg6Id4OdHGnWLWXQ57IkzuNk/e9+KdMze+azOxA==}
+  '@fontsource/gloock@6.0.0':
+    resolution: {integrity: sha512-zSyCOrd15rwNNJM1blPDBEmHiSJ30TGiUewlA1tY1ODgkLQmZpfHgN3BkFhY2E6HtnhbKHC1XhAi1zvRO6KDpA==}
 
   '@fontsource/spectral@5.3.0':
     resolution: {integrity: sha512-2TL5WWGOZj4SIsBmPFEzKeA60tXXd1Qp1OqaaVEWkJL8IfSGLk6YmiusmC441iFkdJDIuFelu1r8lhCmQUU3mw==}
@@ -2005,7 +2005,7 @@ snapshots:
 
   '@fontsource-variable/work-sans@5.3.0': {}
 
-  '@fontsource/gloock@5.3.0': {}
+  '@fontsource/gloock@6.0.0': {}
 
   '@fontsource/spectral@5.3.0': {}
 
